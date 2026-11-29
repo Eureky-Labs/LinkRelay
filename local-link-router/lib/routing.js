@@ -55,6 +55,22 @@ export function validateRouteSender(sender, runtimeId) {
   return null;
 }
 
+/** True only when a frame URL's effective host is a local-network host. */
+export function frameIsLocal(frameUrl) {
+  if (typeof frameUrl !== 'string') return false;
+  let host = pageHost(frameUrl);
+  if (!host) {
+    try {
+      const u = new URL(frameUrl);
+      // blob: URLs carry their creator's origin (blob:https://site/uuid).
+      if (u.protocol === 'blob:' && u.origin !== 'null') host = pageHost(`${u.origin}/`);
+    } catch {
+      host = null;
+    }
+  }
+  return host ? isLocalNetworkHost(host) : false;
+}
+
 export function createRouter({ chrome, store, readSites = async () => emptySiteLists(), now = () => Date.now() }) {
   const ruleLocks = new Map();
   const recentRequests = new Map();
@@ -181,8 +197,11 @@ export function createRouter({ chrome, store, readSites = async () => emptySiteL
     if (!Number.isInteger(tabId) || tabId < 0) return rejected('invalid-sender', false);
     const checked = E.validateDestinationUrl(linkUrl);
     if (!checked.ok) return rejected(checked.reason, false);
-    const frameHost = typeof frameUrl === 'string' ? pageHost(frameUrl) : null;
-    if (frameHost && !isLocalNetworkHost(frameHost) && crossesIntoLocalNetwork(frameUrl, checked.url)) {
+    // Fail closed: a link in a subframe may reach the local network only if
+    // that frame is provably local. Frames without a resolvable host
+    // (about:blank, srcdoc, data:, unparsable) count as public.
+    if (frameUrl !== undefined && frameUrl !== null && isLocalNetworkHost(pageHost(checked.url)) &&
+        !frameIsLocal(frameUrl)) {
       return rejected('local-network', false);
     }
     return dispatchFromTab(tabId, checked.url);

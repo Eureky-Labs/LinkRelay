@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createFakeChrome } from './helpers/fake-chrome.js';
 import { createController, MENU_OPEN_LINK, MENU_TOGGLE_PAUSE } from '../lib/controller.js';
+import { frameIsLocal } from '../lib/routing.js';
 
 async function setup({ grantMenu = true } = {}) {
   const f = createFakeChrome();
@@ -96,4 +97,31 @@ test('toolbar menu item toggles pause', async () => {
   assert.equal((await c.store.read()).paused, true);
   await c.onMenuClicked({ menuItemId: MENU_TOGGLE_PAUSE }, undefined);
   assert.equal((await c.store.read()).paused, false);
+});
+
+test('subframe guard fails closed for frames without a resolvable local host', async () => {
+  assert.equal(frameIsLocal('http://nas.local/ui'), true);
+  assert.equal(frameIsLocal('blob:http://192.168.1.5/0d3c-uuid'), true);
+  for (const f of ['about:blank', 'about:srcdoc', 'data:text/html,<a>', 'blob:https://ads.example/uuid', 'not a url', '', 42]) {
+    assert.equal(frameIsLocal(f), false, String(f));
+  }
+  // Intranet top page, public or opaque frame: local-network links are refused.
+  const f = createFakeChrome();
+  const A = f.addWindow({ focused: true });
+  const B = f.addWindow();
+  const intranet = f.addTab(A.id, 'http://intranet.local/home', { active: true, activeTabGrant: true });
+  const c = createController(f.chrome);
+  await c.ready();
+  await c.handleMessage({ type: 'setRoute', scope: 'tab', tabId: intranet.id, targetWindowId: B.id, mode: 'new-tab' }, f.extensionSender);
+  f.permissions.apis.push('contextMenus');
+  const open = (frameUrl) => c.onMenuClicked({ menuItemId: MENU_OPEN_LINK, linkUrl: 'http://10.0.0.9/admin', frameUrl }, { id: intranet.id });
+  for (const frame of ['about:srcdoc', 'about:blank', 'data:text/html,x', 'blob:https://ads.example/u', 'https://ads.example/f']) {
+    assert.equal((await open(frame)).reason, 'local-network', frame);
+  }
+  assert.equal(f.log.created.length, 0);
+  assert.equal((await open('http://intranet.local/frame')).status, 'dispatched', 'provably local frame is allowed');
+  assert.equal((await open(undefined)).status, 'dispatched', 'top-frame link on a local page is allowed');
+  // Public destinations are unaffected by opaque frames.
+  const pub = await c.onMenuClicked({ menuItemId: MENU_OPEN_LINK, linkUrl: 'https://dest.example/', frameUrl: 'about:srcdoc' }, { id: intranet.id });
+  assert.equal(pub.status, 'dispatched');
 });
