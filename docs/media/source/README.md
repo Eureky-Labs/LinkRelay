@@ -1,6 +1,6 @@
 # Media sources
 
-The demo video, the Chrome Web Store screenshots and promo tile, and the welcome-page video are React scenes built with the [Stageshow](https://github.com/benjitaylor/skills) kit (MIT License). This folder keeps the scenes so they can be re-rendered, for example in another language or after a UI change. The kit itself is not copied here.
+The demo video, the Chrome Web Store screenshots and promo tile, the welcome-page video and the GitHub social preview are React scenes built with the [Stageshow](https://github.com/benjitaylor/skills) kit (MIT License). This folder keeps the scenes so they can be re-rendered, for example in another language or after a UI change. The kit itself is not copied here.
 
 | Scene | Output |
 |---|---|
@@ -8,6 +8,7 @@ The demo video, the Chrome Web Store screenshots and promo tile, and the welcome
 | `examples/lr-welcome/` | `docs/media/lr-welcome.{mp4,webm}` and `lr-welcome-poster.png` (also in `linkrelay/media/`): 520×420 design, 10.33 s loop |
 | `examples/lr-store/` | `store-assets/store-1-overview.png`, `store-2-setup.png`: 1280×800 |
 | `examples/lr-tile/` | `store-assets/promo-tile-440x280.png` |
+| `examples/lr-social/` | `docs/media/social-preview.png`: the GitHub social preview, 1280×640 (upload it in the repository's Settings → General → Social preview) |
 | `examples/linkrelay-shared/` | The shared LinkRelay look (tokens from `linkrelay/ui.css`) and the popup, rebuilt as React parts |
 | `examples/linkrelay-popup/` | A specimen sheet of the shared popup |
 | `scripts/record.mjs` | Records a stage under a virtual clock to MP4, WebM and GIF |
