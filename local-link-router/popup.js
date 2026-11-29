@@ -11,7 +11,8 @@
 
 import { createTranslator } from './lib/i18n.js';
 import { errorText } from './lib/messages.js';
-import { $, send, el, loadLanguage, translateDocument, windowName, hostFromPattern, reveal } from './lib/page.js';
+import { $, send, el, loadLanguage, loadIconColor, translateDocument, windowName, hostFromPattern, reveal } from './lib/page.js';
+import { icon, decorateIcons } from './lib/icons.js';
 
 let t = createTranslator('en');
 let view = null; // last popup state from the worker
@@ -94,6 +95,10 @@ function stateCard() {
 function renderState() {
   const card = stateCard();
   $('state').dataset.tone = card.tone;
+  const dot = $('state').querySelector('.dot');
+  if (card.tone === 'on') dot.replaceChildren(icon('check'));
+  else if (card.tone === 'paused') dot.replaceChildren(icon('pause'));
+  else dot.textContent = card.tone === 'warn' ? '!' : '';
   $('state-title').textContent = t(`state.${card.key}.title`, card.params);
   $('state-body').textContent = t(`state.${card.key}.body`, card.params);
   const action = $('state-action');
@@ -159,7 +164,7 @@ function renderDestinations(rule) {
       el('span', {},
         el('span', { class: 'dest__name', text: windowName(t, d.number, d.alias) }),
         el('span', { class: 'dest__meta', text: meta.join(' · ') })),
-      el('span', { class: 'dest__tick', attrs: { 'aria-hidden': 'true' } }));
+      el('span', { class: 'dest__tick', attrs: { 'aria-hidden': 'true' } }, icon('check')));
   }));
   $('no-dests').hidden = list.length > 0;
   renderAlias();
@@ -197,7 +202,7 @@ function renderForm(rule) {
   renderOptionsSummary();
   renderDestinations(rule);
   $('window-note').hidden = !(scope === 'window' && !view.site.broad);
-  $('set').textContent = t(rule ? 'form.update' : 'form.start');
+  $('set').replaceChildren(icon('check'), el('span', { text: t(rule ? 'form.update' : 'form.start') }));
   $('set').disabled = view.destinations.length === 0;
   const secondary = $('cancel-edit');
   if (editing) setButton(secondary, t('common.cancel'), onCancelEdit);
@@ -267,7 +272,7 @@ function renderSite() {
 
 function render() {
   const pause = $('pause');
-  pause.textContent = t(view.paused ? 'common.resume' : 'common.pauseAll');
+  pause.replaceChildren(icon(view.paused ? 'play' : 'pause'), el('span', { text: t(view.paused ? 'common.resume' : 'common.pauseAll') }));
   pause.setAttribute('aria-pressed', String(view.paused));
   for (const input of document.querySelectorAll('input[name="scope"]')) input.checked = input.value === scope;
   renderState();
@@ -385,7 +390,14 @@ async function showShortcut() {
   try {
     const commands = await chrome.commands.getAll();
     const open = commands.find((c) => c.name === '_execute_action');
-    $('shortcut').textContent = open && open.shortcut ? t('footer.shortcut', { key: open.shortcut }) : '';
+    if (!open || !open.shortcut) {
+      $('shortcut').replaceChildren();
+      return;
+    }
+    const sentence = t('footer.shortcut', { key: open.shortcut });
+    $('shortcut').replaceChildren(
+      el('kbd', { text: open.shortcut, attrs: { title: sentence, 'aria-hidden': 'true' } }),
+      el('span', { class: 'visually-hidden', text: sentence }));
   } catch {
     $('shortcut').textContent = '';
   }
@@ -428,9 +440,10 @@ function bind() {
 async function main() {
   bind();
   try {
-    const language = await loadLanguage();
+    const [language] = await Promise.all([loadLanguage(), loadIconColor()]);
     t = createTranslator(language.locale);
     translateDocument(t);
+    decorateIcons();
     showShortcut();
 
     let tab;

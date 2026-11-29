@@ -1,12 +1,14 @@
 /* Welcome page (opened once, on install; also from the panel's "How it works"). */
 
 import { createTranslator } from './lib/i18n.js';
-import { $, loadLanguage, translateDocument, fillLanguageSelect, bindLanguageSelect, reveal } from './lib/page.js';
+import { $, loadLanguage, loadIconColor, translateDocument, fillLanguageSelect, bindLanguageSelect, reveal } from './lib/page.js';
+import { decorateIcons } from './lib/icons.js';
 
 const reduceMotion = () => globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function applyLanguage(t, language) {
   translateDocument(t);
+  decorateIcons();
   fillLanguageSelect($('language'), language, t);
   $('mini-dest-2').textContent = t('window.label', { n: 2 });
   $('mini-meta-2').textContent = `${t.count('tabs', 4)} · ${t('dest.lastUsed')}`;
@@ -33,7 +35,7 @@ function setupDuo() {
 
 async function main() {
   try {
-    const language = await loadLanguage();
+    const [language] = await Promise.all([loadLanguage(), loadIconColor()]);
     applyLanguage(createTranslator(language.locale), language);
     bindLanguageSelect($('language'), applyLanguage);
     $('open-settings').addEventListener('click', () => chrome.runtime.openOptionsPage());

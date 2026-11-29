@@ -7,11 +7,11 @@
   <link rel="stylesheet" href="ui.css">
   <script type="module" src="options.js"></script>
 </head>
-<body class="settings">
+<body class="settings canvas">
   <header class="pagebar">
     <div class="shell pagebar__inner">
-      <span class="brand"><img src="icons/icon-32.png" alt="" width="26" height="26"><span data-i18n="app.name">Local Link Router</span></span>
-      <button type="button" id="pause" class="btn" aria-pressed="false" data-i18n="common.pauseAll">Pause all</button>
+      <span class="brand"><img src="icons/colors/blue/tile.svg" data-brand alt="" width="26" height="26"><span data-i18n="app.name">Local Link Router</span></span>
+      <button type="button" id="pause" class="btn" aria-pressed="false">Pause all</button>
     </div>
   </header>
 
@@ -42,6 +42,15 @@
           <select id="language"></select>
           <p class="note" data-i18n="lang.note"></p>
         </div>
+        <fieldset class="field field--wide">
+          <legend class="label" data-i18n="iconColor.label">Icon color</legend>
+          <div id="icon-style" class="seg seg--inline" role="radiogroup" data-i18n-aria-label="iconStyle.label">
+            <label><input type="radio" name="icon-style" value="tile"><span data-i18n="iconStyle.tile">With background</span></label>
+            <label><input type="radio" name="icon-style" value="clear"><span data-i18n="iconStyle.clear">No background</span></label>
+          </div>
+          <div id="swatches" class="swatches"></div>
+          <p class="note" data-i18n="iconColor.note"></p>
+        </fieldset>
         <hr class="divider">
         <form id="defaults" class="options">
           <div class="card__head">
@@ -53,8 +62,8 @@
             <label class="check"><input type="radio" name="mode" value="new-tab"><span data-i18n="mode.newTab">A new tab for each link</span></label>
             <label class="check"><input type="radio" name="mode" value="reuse-tab"><span data-i18n="mode.reuse">One tab, reused for every link</span></label>
           </fieldset>
-          <label class="check"><input type="checkbox" id="activate"><span data-i18n="opt.activate">Switch to the new tab</span></label>
-          <label class="check"><input type="checkbox" id="focus"><span data-i18n="opt.focus">Bring that window to the front</span></label>
+          <label class="toggle"><span data-i18n="opt.activate">Switch to the new tab</span><input type="checkbox" class="switch" role="switch" id="activate"></label>
+          <label class="toggle"><span data-i18n="opt.focus">Bring that window to the front</span><input type="checkbox" class="switch" role="switch" id="focus"></label>
           <p id="saved" class="status-line" role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -112,24 +121,24 @@
         <div class="lists">
           <form id="block-form" aria-labelledby="block-heading">
             <h3 id="block-heading" data-i18n="lists.block.heading">Blocked sites</h3>
-            <ul id="block-list" class="list" aria-labelledby="block-heading"></ul>
-            <p id="no-block" class="empty" data-i18n="lists.block.empty" hidden></p>
             <label class="label" for="block-entry" data-i18n="lists.entry">Site</label>
             <div class="add-row">
               <input type="text" id="block-entry" maxlength="2048" autocomplete="off" spellcheck="false">
               <button type="submit" class="btn" data-i18n="lists.block.add">Block site</button>
             </div>
+            <ul id="block-list" class="list" aria-labelledby="block-heading"></ul>
+            <p id="no-block" class="empty" data-i18n="lists.block.empty" hidden></p>
           </form>
           <form id="allow-form" aria-labelledby="allow-heading">
             <h3 id="allow-heading" data-i18n="lists.allow.heading">Allowed sites</h3>
-            <p id="allow-unused" class="note" data-i18n="lists.allow.unused" hidden></p>
-            <ul id="allow-list" class="list" aria-labelledby="allow-heading"></ul>
-            <p id="no-allow" class="empty" data-i18n="lists.allow.empty" hidden></p>
             <label class="label" for="allow-entry" data-i18n="lists.entry">Site</label>
             <div class="add-row">
               <input type="text" id="allow-entry" maxlength="2048" autocomplete="off" spellcheck="false">
               <button type="submit" class="btn" data-i18n="lists.allow.add">Allow site</button>
             </div>
+            <ul id="allow-list" class="list" aria-labelledby="allow-heading"></ul>
+            <p id="no-allow" class="empty" data-i18n="lists.allow.empty" hidden></p>
+            <p id="allow-unused" class="note" data-i18n="lists.allow.unused" hidden></p>
           </form>
         </div>
       </section>
@@ -154,7 +163,7 @@
           <dt data-i18n="keys.pause">Pause or resume all routing</dt><dd id="key-pause"></dd>
         </dl>
         <div class="row">
-          <button type="button" id="change-keys" class="btn" data-i18n="keys.change">Change shortcuts</button>
+          <button type="button" id="change-keys" class="btn" data-icon="settings"><span data-i18n="keys.change">Change shortcuts</span></button>
         </div>
       </section>
 

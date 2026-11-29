@@ -4,6 +4,7 @@
  */
 
 import { createTranslator, LANGUAGES, languageName, matchLocale } from './i18n.js';
+import { tileIconPath, toolbarMarkPath } from './appearance.js';
 
 export const $ = (id) => document.getElementById(id);
 
@@ -82,6 +83,20 @@ export function windowName(t, number, alias) {
 export function hostFromPattern(pattern) {
   const m = /^[a-z]+:\/\/([^/]+)\//i.exec(pattern || '');
   return m ? m[1] : '';
+}
+
+/** Point img[data-brand] at the tiled mark and img[data-toolbar-icon] at the toolbar mark, in the chosen color and style. */
+export function applyIconColor(color, style) {
+  for (const img of document.querySelectorAll('img[data-brand]')) img.src = tileIconPath(color);
+  for (const img of document.querySelectorAll('img[data-toolbar-icon]')) img.src = toolbarMarkPath(color, style);
+}
+
+/** Resolves to { iconColor, iconStyle } and applies it to the page's marks. */
+export async function loadIconColor() {
+  const res = await send('getIconColor');
+  const appearance = res.ok ? { iconColor: res.iconColor, iconStyle: res.iconStyle } : { iconColor: 'blue', iconStyle: 'tile' };
+  applyIconColor(appearance.iconColor, appearance.iconStyle);
+  return appearance;
 }
 
 /** Show the page once its words are in place (avoids a flash of English). */

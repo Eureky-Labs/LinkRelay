@@ -162,3 +162,38 @@ test('content script shows notices in the language the worker sent', () => {
   onMessage({ type: 'notice', code: 'target-closed', notices: { targetClosed: 'x'.repeat(5000) } }, { id: 'ext' }, () => {});
   assert.equal(shown.at(-1).shadow.children[0].textContent, ja('notice.targetClosed'));
 });
+
+test('icon color: blue by default, a choice re-colors the toolbar, unknown values are rejected', async () => {
+  const { ICON_COLORS, toolbarIconPaths } = await import('../lib/appearance.js');
+  const { existsSync } = await import('node:fs');
+  for (const color of ICON_COLORS) {
+    for (const file of [...Object.values(toolbarIconPaths(color)), `icons/colors/${color}/tile.svg`, `icons/colors/${color}/clear.svg`]) {
+      assert.ok(existsSync(path.join(ROOT, file)), file);
+    }
+  }
+  const { f, c, ui, src } = await setup();
+  assert.deepEqual(f.icons.get('global'), toolbarIconPaths('blue'), 'applied on worker start');
+  assert.equal((await ui('getIconColor')).iconColor, 'blue');
+  assert.equal((await ui('setIconColor', { iconColor: 'pink' })).error, 'invalid-icon-color');
+  const res = await ui('setIconColor', { iconColor: 'teal' });
+  assert.equal(res.iconColor, 'teal');
+  assert.deepEqual(f.icons.get('global'), toolbarIconPaths('teal'));
+  assert.equal((await ui('getIconColor')).iconColor, 'teal');
+  const fromPage = await c.handleMessage({ type: 'setIconColor', iconColor: 'ink' }, f.senderFor(src.id));
+  assert.notEqual(fromPage.ok, true, 'web pages cannot change the icon color');
+  assert.equal((await ui('getIconColor')).iconColor, 'teal');
+
+  // Background or not: the tiled mark by default, the transparent one on request.
+  assert.equal((await ui('getIconColor')).iconStyle, 'tile');
+  assert.deepEqual(toolbarIconPaths('teal'), toolbarIconPaths('teal', 'tile'));
+  assert.equal((await ui('setIconStyle', { iconStyle: 'glossy' })).error, 'invalid-icon-style');
+  const clear = await ui('setIconStyle', { iconStyle: 'clear' });
+  assert.equal(clear.iconStyle, 'clear');
+  assert.deepEqual(f.icons.get('global'), toolbarIconPaths('teal', 'clear'));
+  for (const color of ICON_COLORS) {
+    for (const file of Object.values(toolbarIconPaths(color, 'clear'))) assert.ok(existsSync(path.join(ROOT, file)), file);
+  }
+  const fromPage2 = await c.handleMessage({ type: 'setIconStyle', iconStyle: 'tile' }, f.senderFor(src.id));
+  assert.notEqual(fromPage2.ok, true);
+  assert.equal((await ui('getIconColor')).iconStyle, 'clear', 'unchanged by the page');
+});

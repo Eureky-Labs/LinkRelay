@@ -22,6 +22,18 @@ export default Object.freeze({
   'lang.label': '语言',
   'lang.auto': '跟随浏览器（{language}）',
   'lang.note': '浏览器自身显示的扩展程序名称和菜单项，会跟随浏览器的语言。',
+  'iconColor.label': '图标颜色',
+  'iconColor.note': '更改工具栏上的图标。商店和扩展程序管理页仍使用有底色的蓝色图标。',
+  'iconColor.blue': '蓝色',
+  'iconColor.ink': '墨黑',
+  'iconColor.orange': '橙色',
+  'iconColor.teal': '青绿',
+  'iconColor.berry': '莓红',
+  'iconColor.violet': '紫色',
+  'iconColor.default': '默认',
+  'iconStyle.label': '工具栏图标',
+  'iconStyle.clear': '无底色',
+  'iconStyle.tile': '有底色',
 
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': '已开启：链接会在 {window} 中打开',
@@ -155,6 +167,8 @@ export default Object.freeze({
   'error.invalidList': '此列表无效。',
   'error.tooManySites': '列表已满，请先移除一个网站。',
   'error.invalidLanguage': '不支持该语言。',
+  'error.invalidIconColor': '不支持这个图标颜色。',
+  'error.invalidIconStyle': '不支持这个图标样式。',
   'error.internalError': '出现问题，请重试。',
   'error.noResponse': '扩展程序没有响应。请关闭此面板后再打开一次。',
 

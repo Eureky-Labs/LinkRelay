@@ -8,10 +8,10 @@
   <link rel="stylesheet" href="ui.css">
   <script type="module" src="welcome.js"></script>
 </head>
-<body class="welcome">
+<body class="welcome canvas">
   <header class="pagebar">
     <div class="shell pagebar__inner">
-      <span class="brand"><img src="icons/icon-32.png" alt="" width="26" height="26"><span data-i18n="app.name">Local Link Router</span></span>
+      <span class="brand"><img src="icons/colors/blue/tile.svg" data-brand alt="" width="26" height="26"><span data-i18n="app.name">Local Link Router</span></span>
       <span class="row">
         <label class="visually-hidden" for="language" data-i18n="lang.label">Language</label>
         <select id="language"></select>
@@ -26,7 +26,7 @@
         <p class="hero__lead enter" data-i18n="welcome.lead"></p>
         <p class="hero__fact enter"><span class="chip" data-tone="accent" data-i18n="welcome.fact"></span></p>
         <div class="hero__actions enter">
-          <a class="btn btn--primary" href="#steps" data-i18n="welcome.cta">See the three steps</a>
+          <a class="btn btn--primary" href="#steps" data-icon="chevron-down"><span data-i18n="welcome.cta">See the three steps</span></a>
         </div>
       </div>
 
@@ -90,7 +90,7 @@
             <div class="toolbar">
               <span class="toolbar__url"></span>
               <span class="toolbar__btn"><svg viewBox="0 0 24 24"><path d="M9 4h4v2.5a1.5 1.5 0 0 0 3 0V4h4v6h-2.5a1.5 1.5 0 0 0 0 3H20v7H9v-2.5a1.5 1.5 0 0 0-3 0V20H4V9h2.5a1.5 1.5 0 0 0 0-3H4"/></svg></span>
-              <span class="toolbar__btn toolbar__btn--pin"><img src="icons/icon-32.png" alt=""></span>
+              <span class="toolbar__btn toolbar__btn--pin"><img src="icons/colors/blue/clear.svg" data-toolbar-icon alt=""></span>
             </div>
           </div>
           <div>
@@ -102,7 +102,7 @@
         <li class="step">
           <div class="step__visual" aria-hidden="true">
             <div class="mini-page">
-              <div class="mini-page__bar"><img class="mini-page__icon" src="icons/icon-32.png" alt=""></div>
+              <div class="mini-page__bar"><img class="mini-page__icon" src="icons/colors/blue/clear.svg" data-toolbar-icon alt=""></div>
               <span class="bar-line bar-line--title"></span>
               <span class="bar-line bar-line--w90"></span>
               <span class="bar-link"></span>
@@ -127,15 +127,15 @@
                 <input type="radio" name="mini-dest" checked tabindex="-1">
                 <span class="dest__glyph"><span>2</span></span>
                 <span><span class="dest__name" id="mini-dest-2"></span><span class="dest__meta" id="mini-meta-2"></span></span>
-                <span class="dest__tick"></span>
+                <span class="dest__tick" data-icon="check"></span>
               </label>
               <label class="dest">
                 <input type="radio" name="mini-dest" tabindex="-1">
                 <span class="dest__glyph"><span>3</span></span>
                 <span><span class="dest__name" id="mini-dest-3"></span><span class="dest__meta" id="mini-meta-3"></span></span>
-                <span class="dest__tick"></span>
+                <span class="dest__tick" data-icon="check"></span>
               </label>
-              <span class="btn btn--primary btn--block" data-i18n="form.start">Start sending links</span>
+              <span class="btn btn--primary btn--block" data-icon="check"><span data-i18n="form.start">Start sending links</span></span>
             </div>
           </div>
           <div>
@@ -152,9 +152,9 @@
         <div class="card">
           <h2 id="icon-heading" data-i18n="icon.heading">What the icon shows</h2>
           <ul class="icon-rows">
-            <li><span class="badge-sample"><img src="icons/icon-48.png" alt=""><b data-badge="on">ON</b></span><span data-i18n="icon.on"></span></li>
-            <li><span class="badge-sample"><img src="icons/icon-48.png" alt=""><b data-badge="warn">!</b></span><span data-i18n="icon.warn"></span></li>
-            <li><span class="badge-sample"><img src="icons/icon-48.png" alt=""></span><span data-i18n="icon.none"></span></li>
+            <li><span class="badge-sample"><img src="icons/colors/blue/clear.svg" data-toolbar-icon alt=""><b data-badge="on">ON</b></span><span data-i18n="icon.on"></span></li>
+            <li><span class="badge-sample"><img src="icons/colors/blue/clear.svg" data-toolbar-icon alt=""><b data-badge="warn">!</b></span><span data-i18n="icon.warn"></span></li>
+            <li><span class="badge-sample"><img src="icons/colors/blue/clear.svg" data-toolbar-icon alt=""></span><span data-i18n="icon.none"></span></li>
           </ul>
         </div>
         <div class="card">
@@ -175,7 +175,7 @@
           <h2 id="close-heading" data-i18n="close.heading">Site lists, window names and shortcuts</h2>
           <p data-i18n="close.body"></p>
         </div>
-        <button type="button" id="open-settings" class="btn" data-i18n="common.openSettings">Open settings</button>
+        <button type="button" id="open-settings" class="btn" data-icon="settings"><span data-i18n="common.openSettings">Open settings</span></button>
       </div>
     </section>
   </main>

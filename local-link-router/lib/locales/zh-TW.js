@@ -22,6 +22,18 @@ export default Object.freeze({
   'lang.label': '語言',
   'lang.auto': '跟隨瀏覽器（{language}）',
   'lang.note': '瀏覽器本身顯示的擴充功能名稱與選單項目，會跟隨瀏覽器的語言。',
+  'iconColor.label': '圖示顏色',
+  'iconColor.note': '更改工具列上的圖示。商店和擴充功能管理頁仍使用有底色的藍色圖示。',
+  'iconColor.blue': '藍色',
+  'iconColor.ink': '墨黑',
+  'iconColor.orange': '橘色',
+  'iconColor.teal': '青綠',
+  'iconColor.berry': '莓紅',
+  'iconColor.violet': '紫色',
+  'iconColor.default': '預設',
+  'iconStyle.label': '工具列圖示',
+  'iconStyle.clear': '無底色',
+  'iconStyle.tile': '有底色',
 
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': '已開啟：連結會開到 {window}',
@@ -155,6 +167,8 @@ export default Object.freeze({
   'error.invalidList': '這份清單無效。',
   'error.tooManySites': '清單已滿，請先移除一個網站。',
   'error.invalidLanguage': '不支援這個語言。',
+  'error.invalidIconColor': '不支援這個圖示顏色。',
+  'error.invalidIconStyle': '不支援這個圖示樣式。',
   'error.internalError': '發生錯誤，請再試一次。',
   'error.noResponse': '擴充功能沒有回應。請關閉這個面板後再開一次。',
 

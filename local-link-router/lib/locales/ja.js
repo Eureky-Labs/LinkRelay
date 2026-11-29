@@ -22,6 +22,18 @@ export default Object.freeze({
   'lang.label': '言語',
   'lang.auto': 'ブラウザの言語（{language}）',
   'lang.note': 'ブラウザ自体が表示する拡張機能の名前とメニュー項目は、ブラウザの言語に従います。',
+  'iconColor.label': 'アイコンの色',
+  'iconColor.note': 'ツールバーのアイコンを変更します。ストアと拡張機能の管理ページでは背景ありの青いアイコンのままです。',
+  'iconColor.blue': 'ブルー',
+  'iconColor.ink': 'インク',
+  'iconColor.orange': 'オレンジ',
+  'iconColor.teal': 'ティール',
+  'iconColor.berry': 'ベリー',
+  'iconColor.violet': 'バイオレット',
+  'iconColor.default': 'デフォルト',
+  'iconStyle.label': 'ツールバーのアイコン',
+  'iconStyle.clear': '背景なし',
+  'iconStyle.tile': '背景あり',
 
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': 'オン：リンクは {window} で開きます',
@@ -155,6 +167,8 @@ export default Object.freeze({
   'error.invalidList': 'その一覧は無効です。',
   'error.tooManySites': '一覧がいっぱいです。先にサイトを 1 つ削除してください。',
   'error.invalidLanguage': 'その言語は利用できません。',
+  'error.invalidIconColor': 'そのアイコンの色は使用できません。',
+  'error.invalidIconStyle': 'そのアイコンのスタイルは使用できません。',
   'error.internalError': '問題が発生しました。もう一度お試しください。',
   'error.noResponse': '拡張機能が応答しませんでした。このパネルを閉じて、もう一度開いてください。',
 

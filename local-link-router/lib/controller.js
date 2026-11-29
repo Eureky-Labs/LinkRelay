@@ -21,6 +21,9 @@ import {
   LANGUAGE_PREFS, noticeStrings
 } from './i18n.js';
 import {
+  readIconColor, writeIconColor, readIconStyle, writeIconStyle, toolbarIconPaths, ICON_COLORS, ICON_STYLES
+} from './appearance.js';
+import {
   createSiteStore, emptySiteLists, siteProblem, matchingEntries, pageHost, normalizeSiteEntry,
   SITE_MODES, MAX_SITE_ENTRIES
 } from './sites.js';
@@ -267,6 +270,15 @@ export function createController(chrome) {
     await safe(chrome.storage.session.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' }));
     await safe(reconcileRegistrations(chrome));
     await safe(reconcileState());
+    await applyIconColor();
+  }
+
+  /** The toolbar icon follows the chosen color; blue is the manifest default. */
+  async function applyIconColor() {
+    const color = await readIconColor(chrome.storage.local);
+    const style = await readIconStyle(chrome.storage.local);
+    await safe(chrome.action.setIcon({ path: toolbarIconPaths(color, style) }));
+    return { iconColor: color, iconStyle: style };
   }
 
   function ready() {
@@ -789,6 +801,26 @@ export function createController(chrome) {
     return { ok: true, prefs };
   }
 
+  async function getIconColor() {
+    return {
+      ok: true,
+      iconColor: await readIconColor(chrome.storage.local),
+      iconStyle: await readIconStyle(chrome.storage.local)
+    };
+  }
+
+  async function setIconColor(msg) {
+    if (!ICON_COLORS.includes(msg.iconColor)) return { ok: false, error: 'invalid-icon-color' };
+    await writeIconColor(chrome.storage.local, msg.iconColor);
+    return { ok: true, ...(await applyIconColor()) };
+  }
+
+  async function setIconStyle(msg) {
+    if (!ICON_STYLES.includes(msg.iconStyle)) return { ok: false, error: 'invalid-icon-style' };
+    await writeIconStyle(chrome.storage.local, msg.iconStyle);
+    return { ok: true, ...(await applyIconColor()) };
+  }
+
   async function getLanguage() {
     return { ok: true, ...(await languageInfo()) };
   }
@@ -806,7 +838,8 @@ export function createController(chrome) {
   const PRIVILEGED = {
     getPopupState, setRoute, setRuleEnabled, clearRoute, clearAll, setPaused,
     createDestinationWindow, setAlias, getOptionsState, setPreferences,
-    setSiteMode, addSite, removeSite, setSiteForTab, getLanguage, setLanguage
+    setSiteMode, addSite, removeSite, setSiteForTab, getLanguage, setLanguage,
+    getIconColor, setIconColor, setIconStyle
   };
 
   // ------------------------------------------------------------ messages

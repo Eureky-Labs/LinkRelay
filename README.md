@@ -12,4 +12,4 @@ Copyright (C) 2026 Local Link Router contributors
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation (GPL-3.0-only). It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE).
 
-The bundled Funnel Sans and Funnel Display fonts are licensed under the SIL Open Font License 1.1 ([`local-link-router/fonts/OFL.txt`](local-link-router/fonts/OFL.txt)).
+The bundled Inter font is licensed under the SIL Open Font License 1.1 ([`local-link-router/fonts/OFL.txt`](local-link-router/fonts/OFL.txt)).

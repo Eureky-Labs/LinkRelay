@@ -9,8 +9,8 @@
 </head>
 <body class="popup">
   <header class="top">
-    <span class="brand"><img src="icons/icon-32.png" alt="" width="20" height="20"><span data-i18n="app.name">Local Link Router</span></span>
-    <button type="button" id="pause" class="btn" aria-pressed="false" data-i18n="common.pauseAll">Pause all</button>
+    <span class="brand"><img src="icons/colors/blue/tile.svg" data-brand alt="" width="20" height="20"><span data-i18n="app.name">Local Link Router</span></span>
+    <button type="button" id="pause" class="btn" aria-pressed="false">Pause all</button>
   </header>
 
   <main>
@@ -68,7 +68,7 @@
         <p id="no-dests" class="note" data-i18n="dest.none" hidden>No other window is open.</p>
       </fieldset>
       <button type="button" id="new-window" class="dest dest--new">
-        <span class="dest__glyph" aria-hidden="true"><span>+</span></span>
+        <span class="dest__glyph" aria-hidden="true" data-icon="plus"></span>
         <span data-i18n="dest.newWindow">New window</span>
       </button>
 
@@ -86,8 +86,8 @@
             <label class="check"><input type="radio" name="mode" value="reuse-tab"><span data-i18n="mode.reuse">One tab, reused for every link</span></label>
           </fieldset>
           <p id="reuse-warning" class="warn-note" data-i18n="mode.reuseWarning" hidden></p>
-          <label class="check"><input type="checkbox" id="activate" checked><span data-i18n="opt.activate">Switch to the new tab</span></label>
-          <label class="check"><input type="checkbox" id="focus"><span data-i18n="opt.focus">Bring that window to the front</span></label>
+          <label class="toggle"><span data-i18n="opt.activate">Switch to the new tab</span><input type="checkbox" class="switch" role="switch" id="activate" checked></label>
+          <label class="toggle"><span data-i18n="opt.focus">Bring that window to the front</span><input type="checkbox" class="switch" role="switch" id="focus"></label>
           <div id="alias-block">
             <label class="label" for="alias" id="alias-label"></label>
             <div class="alias">
@@ -99,7 +99,7 @@
       </details>
 
       <div class="row">
-        <button type="submit" id="set" class="btn btn--primary btn--block" data-i18n="form.start">Start sending links</button>
+        <button type="submit" id="set" class="btn btn--primary btn--block">Start sending links</button>
         <button type="button" id="cancel-edit" class="btn btn--text" data-i18n="common.cancel" hidden>Cancel</button>
       </div>
     </form>
@@ -127,8 +127,8 @@
 
   <footer class="foot">
     <span class="foot__links">
-      <button type="button" id="open-options" class="link" data-i18n="footer.settings">Settings</button>
-      <button type="button" id="open-guide" class="link" data-i18n="footer.guide">How it works</button>
+      <button type="button" id="open-options" class="link" data-icon="settings"><span data-i18n="footer.settings">Settings</span></button>
+      <button type="button" id="open-guide" class="link" data-icon="circle-help"><span data-i18n="footer.guide">How it works</span></button>
     </span>
     <span id="shortcut"></span>
   </footer>

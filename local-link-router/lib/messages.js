@@ -36,6 +36,8 @@ const ERROR_KEYS = Object.freeze({
   'invalid-list': 'error.invalidList',
   'too-many-sites': 'error.tooManySites',
   'invalid-language': 'error.invalidLanguage',
+  'invalid-icon-color': 'error.invalidIconColor',
+  'invalid-icon-style': 'error.invalidIconStyle',
   'internal-error': 'error.internalError',
   'no-response': 'error.noResponse'
 });

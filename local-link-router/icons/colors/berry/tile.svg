@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8366f"/>
+      <stop offset="1" stop-color="#b0174a"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="96" height="96" rx="22"/>
+    </clipPath>
+    <filter id="lift" filterUnits="userSpaceOnUse" x="0" y="0" width="96" height="96" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#5c0a26" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#tile)"/>
+  <rect width="96" height="96" rx="22" fill="url(#sheen)"/>
+  <g clip-path="url(#clip)">
+    <!-- back window: the one you picked, with the new tab already open -->
+    <rect x="10" y="10" width="54" height="44" rx="7" fill="#fde8ef" filter="url(#lift)"/>
+    <path d="M10 22V17A7 7 0 0 1 17 10H57A7 7 0 0 1 64 17V22Z" fill="#fad3e0"/>
+    <path d="M15 22Q18 22 18 19V17A3 3 0 0 1 21 14H35A3 3 0 0 1 38 17V19Q38 22 41 22Z" fill="#ffffff"/>
+    <circle cx="24" cy="18" r="2" fill="#c21d55"/>
+    <rect x="28" y="17" width="7" height="2" rx="1" fill="#fad3e0"/>
+    <!-- landing spot -->
+    <circle cx="27" cy="36" r="8" fill="#f6bed1"/>
+    <circle cx="27" cy="36" r="3.5" fill="#c21d55"/>
+    <!-- front window: stays put -->
+    <rect x="34" y="40" width="52" height="46" rx="8" fill="#ffffff" filter="url(#lift)"/>
+    <path d="M34 50V48A8 8 0 0 1 42 40H78A8 8 0 0 1 86 48V50Z" fill="#fde8ef"/>
+    <circle cx="42" cy="45" r="2" fill="#c21d55" fill-opacity="0.4"/>
+    <circle cx="48" cy="45" r="2" fill="#c21d55" fill-opacity="0.4"/>
+    <circle cx="54" cy="45" r="2" fill="#c21d55" fill-opacity="0.4"/>
+    <rect x="42" y="58" width="14" height="4" rx="2" fill="#fad3e0"/>
+    <rect x="42" y="66" width="9" height="4" rx="2" fill="#fad3e0"/>
+    <rect x="60" y="72" width="20" height="4" rx="2" fill="#c21d55"/>
+    <rect x="60" y="78" width="20" height="2" rx="1" fill="#c21d55" fill-opacity="0.45"/>
+    <g fill="#ffffff" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34.1 36.8L40.9 33.6L39.1 42.4Z" stroke-width="5"/>
+      <path d="M64.5 67a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z" stroke-width="5"/>
+      <path d="M68 67Q61 42 40 38" fill="none" stroke-width="8.5"/>
+    </g>
+    <g fill="#c21d55" stroke="#c21d55" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34.1 36.8L40.9 33.6L39.1 42.4Z" stroke-width="1"/>
+      <path d="M64.5 67a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0Z" stroke-width="1"/>
+      <path d="M68 67Q61 42 40 38" fill="none" stroke-width="4.5"/>
+    </g>
+  </g>
+</svg>

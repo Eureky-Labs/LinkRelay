@@ -43,6 +43,7 @@ export function createFakeChrome() {
   const log = { created: [], updated: [], focused: [], injected: [], messages: [] };
   const badges = new Map();
   const titles = new Map();
+  const icons = new Map();
   const ui = { language: 'en-US' };
   const failures = { focus: false, create: null, update: null };
 
@@ -186,7 +187,8 @@ export function createFakeChrome() {
     action: {
       async setBadgeText({ tabId, text }) { badges.set(tabId ?? 'global', text); },
       async setBadgeBackgroundColor() {},
-      async setTitle({ tabId, title }) { titles.set(tabId ?? 'global', title); }
+      async setTitle({ tabId, title }) { titles.set(tabId ?? 'global', title); },
+      async setIcon({ tabId, path }) { icons.set(tabId ?? 'global', path); }
     },
     i18n: { getUILanguage: () => ui.language }
   };
@@ -231,7 +233,7 @@ export function createFakeChrome() {
 
   return {
     chrome,
-    windows, tabs, log, badges, titles, ui, failures, permissions, menus,
+    windows, tabs, log, badges, titles, icons, ui, failures, permissions, menus,
     get registered() { return registered; },
     addWindow, addTab, removeTab, removeWindow, moveTab, senderFor, extensionSender,
     attachContent(tabId) { const t = tabs.get(tabId); t.listener = defaultContentListener(t); }

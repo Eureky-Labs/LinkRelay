@@ -5,11 +5,16 @@ import { statusText, errorText } from './lib/messages.js';
 import {
   $, send, el, loadLanguage, translateDocument, fillLanguageSelect, bindLanguageSelect, windowName, reveal
 } from './lib/page.js';
+import { icon, decorateIcons } from './lib/icons.js';
+import { ICON_COLORS, toolbarMarkPath } from './lib/appearance.js';
+import { applyIconColor as showIconColor, loadIconColor } from './lib/page.js';
 
 const BROAD_ORIGINS = ['http://*/*', 'https://*/*'];
 let t = createTranslator('en');
 let language = null;
 let view = null;
+let iconColor = 'blue';
+let iconStyle = 'tile';
 
 function showError(code) {
   $('error').hidden = !code;
@@ -120,6 +125,26 @@ function renderMenu() {
   $('revoke-menu').hidden = !view.contextMenu;
 }
 
+/** Icon color choices: the tiled mark in each colorway, blue first (the default). */
+function renderSwatches() {
+  for (const input of document.querySelectorAll('input[name="icon-style"]')) input.checked = input.value === iconStyle;
+  $('swatches').replaceChildren(...ICON_COLORS.map((color) => {
+    const input = el('input', { attrs: { type: 'radio', name: 'icon-color', value: color, checked: color === iconColor } });
+    input.addEventListener('change', async () => {
+      showError(null);
+      const res = await send('setIconColor', { iconColor: color });
+      if (!res.ok) { showError(res.error); return; }
+      iconColor = res.iconColor;
+      showIconColor(iconColor, iconStyle);
+    });
+    return el('label', { class: 'swatch' },
+      input,
+      el('img', { attrs: { src: toolbarMarkPath(color, iconStyle), alt: '', width: 44, height: 44 } }),
+      el('span', { class: 'swatch__name', text: t(`iconColor.${color}`) }),
+      color === 'blue' ? el('span', { class: 'swatch__note', text: t('iconColor.default') }) : null);
+  }));
+}
+
 function renderDefaults() {
   for (const input of document.querySelectorAll('input[name="mode"]')) input.checked = input.value === view.prefs.mode;
   $('activate').checked = view.prefs.activateTargetTab;
@@ -139,7 +164,7 @@ async function renderKeys() {
 
 function render() {
   $('status').textContent = view.paused ? statusText('paused', t) : t.count('routes.count', view.rules.length);
-  $('pause').textContent = t(view.paused ? 'common.resume' : 'common.pauseAll');
+  $('pause').replaceChildren(icon(view.paused ? 'play' : 'pause'), el('span', { text: t(view.paused ? 'common.resume' : 'common.pauseAll') }));
   $('pause').setAttribute('aria-pressed', String(view.paused));
   renderRules();
   renderWindows();
@@ -163,9 +188,11 @@ function applyLanguage(nextT, nextLanguage) {
   t = nextT;
   language = nextLanguage;
   translateDocument(t);
+  decorateIcons();
   fillLanguageSelect($('language'), language, t);
   $('version').textContent = t('common.version', { version: chrome.runtime.getManifest().version });
   $('saved').textContent = '';
+  renderSwatches();
   if (view) render();
 }
 
@@ -254,6 +281,16 @@ function bind() {
     });
   }
   bindLanguageSelect($('language'), applyLanguage);
+  for (const input of document.querySelectorAll('input[name="icon-style"]')) {
+    input.addEventListener('change', async () => {
+      showError(null);
+      const res = await send('setIconStyle', { iconStyle: input.value });
+      if (!res.ok) { showError(res.error); return; }
+      iconStyle = res.iconStyle;
+      showIconColor(iconColor, iconStyle);
+      renderSwatches();
+    });
+  }
   chrome.permissions.onAdded.addListener(refresh);
   chrome.permissions.onRemoved.addListener(refresh);
 }
@@ -261,6 +298,7 @@ function bind() {
 async function main() {
   bind();
   try {
+    ({ iconColor, iconStyle } = await loadIconColor());
     const lang = await loadLanguage();
     applyLanguage(createTranslator(lang.locale), lang);
     await refresh();

@@ -64,6 +64,7 @@ The popup state card shows the same status in words. The tooltip of the toolbar 
 ## Language and welcome page
 
 - **Language.** Settings → "Language and defaults" → **Language**: **Browser language (…)** (default; follows the browser UI language, with zh-HK, zh-MO and zh-Hant mapped to Traditional Chinese and other zh to Simplified Chinese), English, 繁體中文, 简体中文, 日本語. The choice changes the popup, the settings page, the welcome page, the toolbar tooltip, the right-click menu items and the in-page notices. It is stored in `chrome.storage.local` under `uiLanguage` (`auto`, `en`, `zh-TW`, `zh-CN` or `ja`).
+- **Icon color and background.** Settings → "Language and defaults" → **Icon color**: **With background** (default) or **No background**, and Blue (default), Ink, Orange, Teal, Berry or Violet. The choice changes the toolbar icon (applied with `chrome.action.setIcon`) and the icon shown inside the extension's pages. The Chrome Web Store listing and the extensions page always show the blue icon with its background, because an extension cannot change those at runtime. Stored in `chrome.storage.local` under `iconColor` and `iconStyle` (`tile` or `clear`).
 - **Browser-language-only strings.** The extension name, the store description and the shortcut descriptions come from `_locales/` and follow the browser language only (a Chrome limitation); the language setting does not change them.
 - **Defaults.** The defaults for new routes in the same Settings section are saved as soon as you change them. There is no Save button.
 - **Welcome page.** `welcome.html` opens once, on first install (not on update or reload), and shows the three setup steps. The popup footer link **How it works** opens it again.
@@ -165,7 +166,7 @@ local-link-router/
 ├── welcome.html/.js      first-install page with the three setup steps
 ├── ui.css                shared design system for all pages (replaces popup.css)
 ├── _locales/             manifest strings: en, zh_TW, zh_CN, ja (name, description, shortcuts)
-├── fonts/                Funnel Sans and Funnel Display (SIL Open Font License 1.1), OFL.txt
+├── fonts/                Inter (SIL Open Font License 1.1), OFL.txt
 ├── lib/
 │   ├── controller.js     worker logic: UI messages, handshake, lifecycle, badge
 │   ├── routing.js        validation and dispatch to the destination window
@@ -176,10 +177,12 @@ local-link-router/
 │   ├── messages.js       user-facing status and error text
 │   ├── i18n.js           translation runtime and language setting
 │   ├── page.js           helpers shared by the popup, settings and welcome pages
+│   ├── appearance.js     toolbar icon color and background setting
+│   ├── icons.js          Lucide UI icons (via better-icons), built with createElementNS
 │   └── locales/          en, zh-TW, zh-CN, ja dictionaries
-├── icons/
+├── icons/                "Depth Pass / Landing" mark (designed in OpenDesign): colors/<color>/ tile*.svg and clear*.svg in six colorways, rendered PNGs; icon-*.png = blue tile for the manifest
 ├── tests/                Node tests, browser/smoke.mjs (real-browser smoke test), fixtures/ (HTML pages for manual testing)
-├── tools/                icon generator; static checks
+├── tools/                render-icons.mjs (SVG -> PNG via a Chromium binary, CHROME_PATH); static checks
 ├── README.md  SECURITY.md  PRIVACY.md  TESTING.md  LICENSE   (LICENSE: GNU GPL v3.0)
 ```
 
@@ -228,7 +231,7 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 ## Verification status
 
-- **Automated Node suite:** 105 tests (`npm test`) pass on Node 24.22.3. They run against a fake `chrome` API; the content-script tests run the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM. They include `tests/i18n.test.js`: dictionary completeness and placeholders, locale matching, the language setting, and the localized badge tooltip, menus and in-page notices.
+- **Automated Node suite:** 106 tests (`npm test`) pass on Node 24.22.3. They run against a fake `chrome` API; the content-script tests run the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM. They include `tests/i18n.test.js`: dictionary completeness and placeholders, locale matching, the language setting, the localized badge tooltip, menus and in-page notices, and the toolbar icon color and background setting.
 - **Automated real-browser smoke test** (`tests/browser/smoke.mjs`), macOS (Apple Silicon), headless. Re-run on 2026-11-29 after the UI redesign: Chrome for Testing 152.0.7977.75, 28/28 checks passed. **Edge was not re-run after the redesign;** the earlier result (Microsoft Edge 158.0.4370.45, 28/28 checks passed) is from before it. It covers basic A to B routing, `target=_blank`, ineligible clicks staying native, reuse of the dedicated tab, pause/resume, the site blocklist (add and remove), a loopback link not being routed, both context-menu items being created when the permission is held, same-origin reload, routing after the service worker was stopped, a window rule, and a closed destination (native fallback, badge `!`). Test-only deviation: the copy of the extension under test gets `host_permissions: ["http://smoke.test/*"]` and the `contextMenus` permission pre-granted, because permission prompts and toolbar clicks cannot be automated. So it exercises the persistent-site-access path (registered content scripts plus `executeScript`) but **not** `activeTab`, permission prompts, or the popup and options page UI.
 - **Quick manual pass (user-reported, 2026-11-29, macOS, browser/version not recorded; done on the old UI, before the redesign):** the user reported that a short manual check worked: loading unpacked, an A to B route set from the popup via the toolbar click (`activeTab` path), the permission prompt for site access and revocation in the browser's extension settings, the options page, and the focus / background-tab options. The full manual checklist rows were not filled in.
 - **Redesigned UI, rendered but not hand-checked:** the popup, settings and welcome pages were rendered headless in Chrome for Testing for screenshots (en, zh-TW, zh-CN, ja; light and dark; 360px popup, 1440px and 390px pages).
@@ -245,4 +248,4 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 ## License
 
-GPL-3.0-only, see [LICENSE](LICENSE). The bundled Funnel fonts are under the SIL Open Font License 1.1 (`fonts/OFL.txt`).
+GPL-3.0-only, see [LICENSE](LICENSE). The bundled Inter font is under the SIL Open Font License 1.1 (`fonts/OFL.txt`); the UI icons in `lib/icons.js` are from Lucide (ISC License).

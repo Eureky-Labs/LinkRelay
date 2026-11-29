@@ -26,6 +26,18 @@ export default Object.freeze({
   'lang.label': 'Language',
   'lang.auto': 'Browser language ({language})',
   'lang.note': 'The name and menu items the browser itself shows follow the browser language.',
+  'iconColor.label': 'Icon color',
+  'iconColor.note': 'Changes the toolbar icon. The store and the extensions page keep the blue icon with its background.',
+  'iconColor.blue': 'Blue',
+  'iconColor.ink': 'Ink',
+  'iconColor.orange': 'Orange',
+  'iconColor.teal': 'Teal',
+  'iconColor.berry': 'Berry',
+  'iconColor.violet': 'Violet',
+  'iconColor.default': 'Default',
+  'iconStyle.label': 'Toolbar icon',
+  'iconStyle.clear': 'No background',
+  'iconStyle.tile': 'With background',
 
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': 'On: links go to {window}',
@@ -159,6 +171,8 @@ export default Object.freeze({
   'error.invalidList': 'That list is not valid.',
   'error.tooManySites': 'That list is full. Remove a site first.',
   'error.invalidLanguage': 'That language is not available.',
+  'error.invalidIconColor': 'That icon color is not available.',
+  'error.invalidIconStyle': 'That icon style is not available.',
   'error.internalError': 'Something went wrong. Try again.',
   'error.noResponse': 'The extension did not answer. Close this panel and open it again.',
 
