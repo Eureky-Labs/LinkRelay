@@ -31,51 +31,15 @@
       </div>
 
       <!-- A link clicked in Window 1 opens as a new tab in Window 2. -->
-      <div id="duo" class="duo enter enter--visual" aria-hidden="true">
-        <div class="win">
-          <div class="win__bar">
-            <span class="win__lights"><i></i><i></i><i></i></span>
-            <span class="win__tabs"><span class="win__tab win__tab--active"></span><span class="win__tab"></span></span>
-            <span class="win__name" data-i18n="welcome.mock.from">Window 1</span>
-          </div>
-          <div class="win__page">
-            <span class="bar-line bar-line--title"></span>
-            <span class="bar-line bar-line--w90"></span>
-            <span class="bar-line bar-line--w80"></span>
-            <span class="bar-link"></span>
-            <span class="bar-line bar-line--w60"></span>
-            <span class="bar-line bar-line--w90"></span>
-            <span class="bar-link bar-link--hot">
-              <svg class="cursor" viewBox="0 0 18 22"><path d="M1.5 1.5v16.2l4.3-4 2.9 6.6 3-1.3-2.9-6.5h5.9z"/></svg>
-            </span>
-            <span class="bar-line bar-line--w80"></span>
-            <span class="bar-link"></span>
-            <span class="bar-line bar-line--w60"></span>
-          </div>
-        </div>
-        <span class="pulse"></span>
-        <div class="win">
-          <div class="win__bar">
-            <span class="win__lights"><i></i><i></i><i></i></span>
-            <span class="win__tabs"><span class="win__tab"></span><span class="win__tab win__tab--new"></span></span>
-            <span class="win__name" data-i18n="welcome.mock.to">Window 2</span>
-          </div>
-          <div class="win__page">
-            <span class="bar-line bar-line--title"></span>
-            <span class="bar-line bar-line--w80"></span>
-            <span class="bar-line bar-line--w90"></span>
-            <span class="bar-line bar-line--w60"></span>
-          </div>
-          <div class="win__arrived">
-            <span class="bar-line bar-line--title"></span>
-            <span class="bar-line bar-line--w90"></span>
-            <span class="bar-line bar-line--w90"></span>
-            <span class="bar-line bar-line--w80"></span>
-            <span class="bar-line bar-line--w60"></span>
-            <span class="bar-line bar-line--w90"></span>
-            <span class="bar-line bar-line--w80"></span>
-          </div>
-        </div>
+      <div id="duo" class="duo-video enter enter--visual" aria-hidden="true">
+        <video class="duo-video__media" width="1040" height="840"
+               autoplay muted loop playsinline preload="auto"
+               poster="media/lr-welcome-poster.png"
+               disablepictureinpicture disableremoteplayback tabindex="-1">
+          <source src="media/lr-welcome.webm" type="video/webm">
+          <source src="media/lr-welcome.mp4" type="video/mp4">
+        </video>
+        <img class="duo-video__poster" src="media/lr-welcome-poster.png" width="1040" height="840" alt="">
       </div>
     </section>
 

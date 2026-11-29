@@ -4,8 +4,6 @@ import { createTranslator } from './lib/i18n.js';
 import { $, loadLanguage, loadIconColor, translateDocument, fillLanguageSelect, bindLanguageSelect, reveal } from './lib/page.js';
 import { decorateIcons } from './lib/icons.js';
 
-const reduceMotion = () => globalThis.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 function applyLanguage(t, language) {
   translateDocument(t);
   decorateIcons();
@@ -17,20 +15,17 @@ function applyLanguage(t, language) {
   $('version').textContent = t('common.version', { version: chrome.runtime.getManifest().version });
 }
 
-/** The two-window sequence: once after the hero settles, again on hover. */
+/** The hero video: loops on its own; paused under reduced motion. */
 function setupDuo() {
-  const duo = $('duo');
-  const finish = () => { duo.classList.remove('is-playing'); duo.classList.add('is-done'); };
-  const play = () => {
-    if (reduceMotion()) { finish(); return; }
-    if (duo.classList.contains('is-playing')) return;
-    duo.classList.remove('is-done');
-    void duo.offsetWidth; // restart the CSS animations
-    duo.classList.add('is-playing');
+  const video = $('duo').querySelector('video');
+  if (!video) return;
+  const query = globalThis.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const sync = () => {
+    if (query && query.matches) video.pause();
+    else video.play().catch(() => {});
   };
-  duo.querySelector('.win__arrived').addEventListener('animationend', finish);
-  duo.addEventListener('mouseenter', play);
-  setTimeout(play, reduceMotion() ? 0 : 1100);
+  query?.addEventListener('change', sync);
+  sync();
 }
 
 async function main() {

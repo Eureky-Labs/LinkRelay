@@ -45,6 +45,7 @@ test('extension page CSP forbids remote and inline code', () => {
   assert.match(csp, /script-src 'self'(;|$)/);
   assert.match(csp, /object-src 'none'/);
   assert.match(csp, /connect-src 'none'/);
+  assert.match(csp, /(^|; )media-src 'self'(;|$)/);
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|wasm-unsafe-eval|https?:|\*/);
 });
 
