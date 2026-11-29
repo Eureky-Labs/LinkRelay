@@ -76,6 +76,19 @@ These grants are extension-wide. They are not limited to Window A: the extension
 
 Revoking removes the registered content script for those sites; scripts already loaded in open pages become inert because the worker re-checks access before dispatching. Note: removing a single-site permission while all-sites access is granted may not reduce access; revoke broad access separately.
 
+## Site allowlist and blocklist
+
+Decide on which pages a click may be routed. The lists match the **page you click on**, not the link's destination.
+
+- **Popup:** on an accessible page, **Turn off routing on this site** adds the page's host name to the blocklist; **Turn routing back on for this site** removes every blocklist entry that matches it. In allowlist mode the popup also offers **Add this site to the allowlist** / **Remove this site from the allowlist**.
+- **Options page → Site allowlist and blocklist:** add or remove entries, and choose between **Every site the extension can access, except blocked sites** (default) and **Only allowlisted sites**.
+- An entry is a host name: `example.com` also covers `docs.example.com`, but not `badexample.com`. You can paste a full URL; only the host name is kept (scheme, port, path and query are dropped). Up to 200 entries per list.
+- The blocklist always wins over the allowlist. A listed site still needs site access (temporary or persistent) to be routed; the lists never grant access.
+- On a blocked or not-allowed page, links behave normally and the badge shows `!` with the reason in its tooltip.
+- The lists are saved in `chrome.storage.local` on this device until you remove them (see [PRIVACY.md](PRIVACY.md)).
+
+Separately, a link from a public page to a **local-network address** (`localhost`, `*.local`, loopback, private or link-local IP literals) is never routed; it keeps its native navigation. See [SECURITY.md](SECURITY.md).
+
 ## Resetting rules
 
 - **Clear route** in the popup removes the route for the selected scope.
@@ -134,6 +147,7 @@ local-link-router/
 │   ├── controller.js     worker logic: UI messages, handshake, lifecycle, badge
 │   ├── routing.js        validation and dispatch to the destination window
 │   ├── state.js          rule schema, rule selection, serialized session store
+│   ├── sites.js          site allowlist/blocklist, local-network guard
 │   ├── permissions.js    host access checks, content-script registration, injection
 │   ├── eligibility.js    click and URL eligibility (shared by content script and worker)
 │   └── messages.js       user-facing status and error text
@@ -151,8 +165,10 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 **Feature status**
 
-- Implemented (P1/P2): session-local window aliases, an options page managing multiple rules, keyboard shortcut (popup, plus a pause toggle command).
-- Not implemented: FR-13 site allowlist/blocklist (only per-site authorization grant/revoke exists); FR-16 context-menu action; FR-17 domain-based routing and import/export.
+- Implemented (P1/P2): FR-13 site allowlist/blocklist plus per-site grant/revoke, session-local window aliases, an options page managing multiple rules, keyboard shortcut (popup, plus a pause toggle command).
+- Not implemented: FR-16 context-menu action; FR-17 domain-based routing and import/export.
+- FR-13 matches host names (with subdomains) of the source page only. There are no wildcard paths, per-port or per-scheme entries, and no destination-based lists (that would be FR-17).
+- Links from a public page to literal local-network hosts are not routed (security guard, see SECURITY.md). Host names that merely resolve to private addresses are not detected.
 
 **What is not routed**
 
@@ -184,15 +200,16 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 ## Verification status
 
-- **Automated Node suite:** 80 tests (`npm test`) pass on Node 24.22.3. They run against a fake `chrome` API; the content-script tests run the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM.
-- **Automated real-browser smoke test** (`tests/browser/smoke.mjs`), run on 2026-11-29 on macOS (Apple Silicon), headless: Chrome for Testing 152.0.7977.75, 24/24 checks passed; Microsoft Edge 158.0.4370.45, 24/24 checks passed. It covers basic A to B routing, `target=_blank`, ineligible clicks staying native, reuse of the dedicated tab, pause/resume, same-origin reload, routing after the service worker was stopped, a window rule, and a closed destination (native fallback, badge `!`). Test-only deviation: the copy of the extension under test gets `host_permissions: ["http://smoke.test/*"]`, because permission prompts and toolbar clicks cannot be automated. So it exercises the persistent-site-access path (registered content scripts plus `executeScript`) but **not** `activeTab`, permission prompts, or the popup and options page UI.
+- **Automated Node suite:** 89 tests (`npm test`) pass on Node 24.22.3. They run against a fake `chrome` API; the content-script tests run the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM.
+- **Automated real-browser smoke test** (`tests/browser/smoke.mjs`), run on 2026-11-29 on macOS (Apple Silicon), headless: Chrome for Testing 152.0.7977.75, 27/27 checks passed; Microsoft Edge 158.0.4370.45, 27/27 checks passed. It covers basic A to B routing, `target=_blank`, ineligible clicks staying native, reuse of the dedicated tab, pause/resume, the site blocklist (add and remove), a loopback link not being routed, same-origin reload, routing after the service worker was stopped, a window rule, and a closed destination (native fallback, badge `!`). Test-only deviation: the copy of the extension under test gets `host_permissions: ["http://smoke.test/*"]`, because permission prompts and toolbar clicks cannot be automated. So it exercises the persistent-site-access path (registered content scripts plus `executeScript`) but **not** `activeTab`, permission prompts, or the popup and options page UI.
 - **Quick manual pass (user-reported, 2026-11-29, macOS, browser/version not recorded):** the user reported that a short manual check worked: loading unpacked, an A to B route set from the popup via the toolbar click (`activeTab` path), the permission prompt for site access and revocation in the browser's extension settings, the options page, and the focus / background-tab options. The full manual checklist rows were not filled in.
 - **Still unverified in a real browser:**
   - loss of temporary access after a cross-origin navigation, and reauthorization on reopening the popup;
   - browser restart behavior and prerendering;
   - SPA, shadow DOM, iframe and SSO sites;
   - which branded browser the manual pass used; Chrome and Edge not each confirmed manually;
-  - Windows and Linux.
+  - Windows and Linux;
+  - the FR-13 site-list controls in the popup and options page (added after the manual pass; covered by Node tests and, through worker messages, by the smoke test only).
 - Use the manual checklist in [TESTING.md](TESTING.md) to verify, and record results there. The manual Result cells there are still "Not run".
 - This is not a security certification; see [SECURITY.md](SECURITY.md).
 

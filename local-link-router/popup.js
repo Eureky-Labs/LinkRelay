@@ -145,9 +145,46 @@ function renderSite() {
     grant.hidden = false;
   }
   $('site-status').textContent = text;
+  renderSiteLists(site);
   $('grant-broad').hidden = site.broad;
   $('revoke-broad').hidden = !site.broad;
   $('grant-broad').disabled = !$('broad-confirm').checked;
+}
+
+/** FR-13 controls; only shown when the page's host is known (access granted). */
+function renderSiteLists(site) {
+  const ids = ['block-site', 'unblock-site', 'allow-site', 'disallow-site'];
+  for (const id of ids) $(id).hidden = true;
+  const note = $('list-status');
+  note.hidden = true;
+  if (!site.host) return;
+  const parts = [];
+  if (site.blockedBy && site.blockedBy.length) {
+    parts.push(`Routing is turned off here by the blocklist entry ${site.blockedBy.join(', ')}.`);
+    $('unblock-site').hidden = false;
+  } else {
+    $('block-site').hidden = false;
+  }
+  if (site.listMode === 'allowlist') {
+    if (site.allowedBy && site.allowedBy.length) {
+      parts.push(`Allowed by ${site.allowedBy.join(', ')}.`);
+      $('disallow-site').hidden = false;
+    } else {
+      parts.push('Allowlist mode is on and this site is not listed, so links here behave normally.');
+      $('allow-site').hidden = false;
+    }
+  }
+  if (parts.length) {
+    note.textContent = parts.join(' ');
+    note.hidden = false;
+  }
+}
+
+async function onSiteList(list, include) {
+  showError(null);
+  const res = await send('setSiteForTab', { tabId, list, include });
+  if (!res.ok) showError(res.error);
+  await refresh({ keepDestination: true });
 }
 
 function render(options) {
@@ -296,6 +333,10 @@ async function main() {
   $('revoke-site').addEventListener('click', onRevokeSite);
   $('grant-broad').addEventListener('click', onGrantBroad);
   $('revoke-broad').addEventListener('click', onRevokeBroad);
+  $('block-site').addEventListener('click', () => onSiteList('block', true));
+  $('unblock-site').addEventListener('click', () => onSiteList('block', false));
+  $('allow-site').addEventListener('click', () => onSiteList('allow', true));
+  $('disallow-site').addEventListener('click', () => onSiteList('allow', false));
   $('broad-confirm').addEventListener('change', () => { $('grant-broad').disabled = !$('broad-confirm').checked; });
   $('open-options').addEventListener('click', () => chrome.runtime.openOptionsPage());
   for (const input of document.querySelectorAll('input[name="scope"]')) {

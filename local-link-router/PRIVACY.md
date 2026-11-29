@@ -24,7 +24,8 @@ It is reset on extension install, update or reload, and at browser startup. Rule
 
 ### `chrome.storage.local` (persistent)
 
-Only your defaults for new routes: opening mode (new tab / reuse dedicated tab), activate destination tab, and focus destination window.
+- Your defaults for new routes: opening mode (new tab / reuse dedicated tab), activate destination tab, and focus destination window.
+- The site allowlist and blocklist, if you use them: the list mode and the **host names you added** (for example `example.com`). Entries are reduced to the host name before saving, so a pasted URL's path, query or fragment is never stored. "Turn off routing on this site" in the popup stores the current page's host name, and only when you click it. The lists stay on this device until you remove entries or uninstall the extension; they are never synced or sent anywhere.
 
 ### Never stored
 

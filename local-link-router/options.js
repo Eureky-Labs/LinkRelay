@@ -116,6 +116,29 @@ function renderOrigins() {
   $('grant-broad').disabled = !$('broad-confirm').checked;
 }
 
+function renderSiteLists() {
+  const lists = view.sites;
+  const mode = document.querySelector(`input[name="site-mode"][value="${lists.mode}"]`);
+  if (mode) mode.checked = true;
+  for (const name of ['block', 'allow']) {
+    const ul = $(`${name}-list`);
+    ul.replaceChildren();
+    $(`no-${name}`).hidden = lists[name].length > 0;
+    for (const host of lists[name]) {
+      const li = el('li');
+      li.append(el('code', host));
+      li.append(document.createTextNode(' '));
+      li.append(button('Remove', async () => {
+        showError(null);
+        const res = await send('removeSite', { list: name, entry: host });
+        if (!res.ok) showError(res.error);
+        await refresh();
+      }));
+      ul.append(li);
+    }
+  }
+}
+
 function renderDefaults() {
   document.querySelector(`input[name="mode"][value="${view.prefs.mode}"]`).checked = true;
   $('activate').checked = view.prefs.activateTargetTab;
@@ -135,6 +158,7 @@ async function refresh() {
   renderRules();
   renderWindows();
   renderOrigins();
+  renderSiteLists();
 }
 
 function main() {
@@ -170,6 +194,27 @@ function main() {
     const res = await send('setPreferences', { prefs });
     $('saved').textContent = res.ok ? 'Saved.' : errorText(res.error);
   });
+  for (const input of document.querySelectorAll('input[name="site-mode"]')) {
+    input.addEventListener('change', async () => {
+      showError(null);
+      const res = await send('setSiteMode', { mode: input.value });
+      if (!res.ok) showError(res.error);
+      await refresh();
+    });
+  }
+  for (const name of ['block', 'allow']) {
+    $(`${name}-form`).addEventListener('submit', async (event) => {
+      event.preventDefault();
+      showError(null);
+      const res = await send('addSite', { list: name, entry: $(`${name}-entry`).value });
+      if (!res.ok) {
+        showError(res.error);
+        return;
+      }
+      $(`${name}-entry`).value = '';
+      await refresh();
+    });
+  }
   chrome.permissions.onAdded.addListener(refresh);
   chrome.permissions.onRemoved.addListener(refresh);
   refresh().then(() => { if (view) renderDefaults(); });

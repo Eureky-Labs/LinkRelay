@@ -153,3 +153,9 @@ section.block { margin: 20px 0; }
 ul.plain { list-style: none; padding: 0; }
 ul.plain li { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+/* Site allowlist / blocklist (options page) */
+h3 { font-size: 13px; margin: 0 0 6px; }
+.lists { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.list-form { flex: 1 1 260px; min-width: 0; }
+.list-form input[type="text"] { width: 100%; box-sizing: border-box; margin: 4px 0; }

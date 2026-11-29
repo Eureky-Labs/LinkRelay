@@ -16,6 +16,10 @@ import {
 } from './permissions.js';
 import { createRouter } from './routing.js';
 import { statusText } from './messages.js';
+import {
+  createSiteStore, emptySiteLists, siteProblem, matchingEntries, pageHost, normalizeSiteEntry,
+  SITE_MODES, MAX_SITE_ENTRIES
+} from './sites.js';
 
 const PING_TIMEOUT_MS = 1000;
 const BADGE_COLORS = Object.freeze({ on: '#1a7f37', warn: '#b35900' });
@@ -24,7 +28,8 @@ const isId = (v) => Number.isInteger(v) && v >= 0;
 
 export function createController(chrome) {
   const store = createStore(chrome.storage.session);
-  const router = createRouter({ chrome, store });
+  const sites = createSiteStore(chrome.storage.local);
+  const router = createRouter({ chrome, store, readSites: sites.read });
   const extensionOrigin = chrome.runtime.getURL('');
   let initPromise = null;
 
@@ -51,12 +56,16 @@ export function createController(chrome) {
     return sender.origin === undefined || `${sender.origin}/` === extensionOrigin;
   }
 
+  /** Per-operation lookups: window objects and the site lists, read once. */
   function makeWindowCache() {
     const cache = new Map();
-    return async (windowId) => {
+    let lists = null;
+    const getWindow = async (windowId) => {
       if (!cache.has(windowId)) cache.set(windowId, safe(chrome.windows.get(windowId)));
       return cache.get(windowId);
     };
+    getWindow.sites = () => (lists ||= safe(sites.read(), emptySiteLists()));
+    return getWindow;
   }
 
   /**
@@ -78,6 +87,8 @@ export function createController(chrome) {
     const access = tabAccess(tab);
     if (access === 'unsupported') return { rule, source: rule, active: false, code: 'unsupported-page' };
     if (access !== 'granted') return { rule, source: rule, active: false, code: 'no-permission' };
+    const listProblem = siteProblem(await getWindow.sites(), tab.url);
+    if (listProblem) return { rule, source: rule, active: false, code: listProblem };
     return { rule, source: rule, active: true, code: 'ok' };
   }
 
@@ -367,7 +378,15 @@ export function createController(chrome) {
     }
     const pattern = originPatternFor(tab.url);
     const persistent = pattern ? await safe(chrome.permissions.contains({ origins: [pattern] }), false) : false;
-    return { access, kind: broad ? 'broad' : persistent ? 'persistent' : 'temporary', pattern, origins, broad };
+    const lists = await safe(sites.read(), emptySiteLists());
+    return {
+      access, kind: broad ? 'broad' : persistent ? 'persistent' : 'temporary', pattern, origins, broad,
+      host: pageHost(tab.url),
+      listMode: lists.mode,
+      blockedBy: matchingEntries(lists.block, tab.url),
+      allowedBy: matchingEntries(lists.allow, tab.url),
+      listCode: siteProblem(lists, tab.url)
+    };
   }
 
   async function getPopupState({ tabId }) {
@@ -599,8 +618,76 @@ export function createController(chrome) {
       windows: windows.map((w) => describeWindow(w, state, null)),
       origins: httpOrigins(all.origins),
       broad: hasBroadAccess(all.origins),
-      prefs: await readPreferences(chrome.storage.local)
+      prefs: await readPreferences(chrome.storage.local),
+      sites: await safe(sites.read(), emptySiteLists())
     };
+  }
+
+  // ------------------------------------------------ site lists (FR-13)
+
+  const LISTS = Object.freeze({ allow: 'allow', block: 'block' });
+
+  async function applySiteChange(fn) {
+    const lists = await sites.mutate(fn);
+    await injectRelevantTabs();
+    await syncAll();
+    return { ok: true, sites: lists };
+  }
+
+  async function setSiteMode(msg) {
+    if (!SITE_MODES.includes(msg.mode)) return { ok: false, error: 'invalid-list' };
+    return applySiteChange((lists) => { lists.mode = msg.mode; });
+  }
+
+  function addEntry(lists, list, host) {
+    if (lists[list].includes(host)) return null;
+    if (lists[list].length >= MAX_SITE_ENTRIES) return 'too-many-sites';
+    lists[list].push(host);
+    return null;
+  }
+
+  async function addSite(msg) {
+    if (!Object.hasOwn(LISTS, msg.list)) return { ok: false, error: 'invalid-list' };
+    const host = normalizeSiteEntry(msg.entry);
+    if (!host) return { ok: false, error: 'invalid-site' };
+    const current = await sites.read();
+    if (!current[msg.list].includes(host) && current[msg.list].length >= MAX_SITE_ENTRIES) {
+      return { ok: false, error: 'too-many-sites' };
+    }
+    return applySiteChange((lists) => { addEntry(lists, msg.list, host); });
+  }
+
+  async function removeSite(msg) {
+    if (!Object.hasOwn(LISTS, msg.list)) return { ok: false, error: 'invalid-list' };
+    const host = normalizeSiteEntry(msg.entry);
+    if (!host) return { ok: false, error: 'invalid-site' };
+    return applySiteChange((lists) => { lists[msg.list] = lists[msg.list].filter((e) => e !== host); });
+  }
+
+  /**
+   * Popup shortcut: add the current tab's host to a list, or remove every
+   * entry of that list that matches it. The host comes from the browser's
+   * tab object, never from the message.
+   */
+  async function setSiteForTab(msg) {
+    if (!Object.hasOwn(LISTS, msg.list) || !isId(msg.tabId)) return { ok: false, error: 'invalid-list' };
+    const tab = await safe(chrome.tabs.get(msg.tabId));
+    if (!tab || tab.incognito) return { ok: false, error: 'invalid-tab' };
+    const host = pageHost(tab.url);
+    if (!host) return { ok: false, error: 'unsupported-page' };
+    if (msg.include === true) {
+      const current = await sites.read();
+      if (!matchingEntries(current[msg.list], tab.url).length && current[msg.list].length >= MAX_SITE_ENTRIES) {
+        return { ok: false, error: 'too-many-sites' };
+      }
+      return applySiteChange((lists) => {
+        if (!matchingEntries(lists[msg.list], tab.url).length) addEntry(lists, msg.list, host);
+      });
+    }
+    return applySiteChange((lists) => {
+      const matched = new Set(matchingEntries(lists[msg.list], tab.url));
+      lists[msg.list] = lists[msg.list].filter((e) => !matched.has(e));
+    });
   }
 
   async function setPreferences(msg) {
@@ -610,7 +697,8 @@ export function createController(chrome) {
 
   const PRIVILEGED = {
     getPopupState, setRoute, setRuleEnabled, clearRoute, clearAll, setPaused,
-    createDestinationWindow, setAlias, getOptionsState, setPreferences
+    createDestinationWindow, setAlias, getOptionsState, setPreferences,
+    setSiteMode, addSite, removeSite, setSiteForTab
   };
 
   // ------------------------------------------------------------ messages

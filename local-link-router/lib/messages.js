@@ -11,7 +11,9 @@ export const STATUS_TEXT = Object.freeze({
   'same-window': 'Destination is the source window — choose another window',
   'no-permission': 'Site access missing — links on this page behave normally',
   'unsupported-page': 'This page cannot be routed (browser or non-HTTP(S) page)',
-  'not-ready': 'Route set, but not yet active on this page (reload or reopen the popup)'
+  'not-ready': 'Route set, but not yet active on this page (reload or reopen the popup)',
+  'site-blocked': 'Routing is turned off for this site — links behave normally',
+  'site-not-allowed': 'This site is not on the allowlist — links behave normally'
 });
 
 export const ERROR_TEXT = Object.freeze({
@@ -27,6 +29,9 @@ export const ERROR_TEXT = Object.freeze({
   'unsupported-page': 'This page cannot be routed.',
   'create-window-failed': 'Could not create a new window.',
   'permission-denied': 'Site access was not granted.',
+  'invalid-site': 'Enter a host name such as example.com.',
+  'invalid-list': 'Invalid site list.',
+  'too-many-sites': 'That list is full. Remove an entry first.',
   'internal-error': 'Something went wrong. Try again.',
   'no-response': 'The extension background did not respond. Try reopening the popup.'
 });

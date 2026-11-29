@@ -61,6 +61,13 @@
       <button type="button" id="grant-site" hidden>Grant persistent access</button>
       <button type="button" id="revoke-site" hidden>Revoke site access</button>
     </div>
+    <p id="list-status" class="note" hidden></p>
+    <div class="row">
+      <button type="button" id="block-site" hidden>Turn off routing on this site</button>
+      <button type="button" id="unblock-site" hidden>Turn routing back on for this site</button>
+      <button type="button" id="allow-site" hidden>Add this site to the allowlist</button>
+      <button type="button" id="disallow-site" hidden>Remove this site from the allowlist</button>
+    </div>
     <details id="broad">
       <summary>Access to all HTTP(S) sites (optional)</summary>
       <p class="note">Needed only if a window rule should cover every site you open in that window. The browser will show a warning that the extension can “read and change” data on all websites: the code is designed only to read clicked link addresses, but the permission technically allows more.</p>

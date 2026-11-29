@@ -13,12 +13,13 @@ node --test "tests/**/*.test.js"   # same thing
 npm run check                      # runs tools/check.mjs: JSON + syntax + classic-script checks
 ```
 
-Status: 80 tests across five files, all passing on Node 24.22.3. The browser API is replaced by a fake `chrome` object in `tests/helpers/fake-chrome.js`.
+Status: 89 tests across six files, all passing on Node 24.22.3. The browser API is replaced by a fake `chrome` object in `tests/helpers/fake-chrome.js`.
 
 - **`tests/eligibility.test.js` (13)**: event checks (trusted, primary button, no modifiers, not prevented), link checks (`href`, fragments, `download`, `target` values including inherited `<base target>`, schemes, credentials in URLs, form controls and editable content), URL validation, `findLink` over the composed path, and the frozen API object.
 - **`tests/routing.test.js` (22)**: rule selection (precedence of pause, tab rule, disabled tab exception and window rule; static rule problems; state sanitization) and dispatch with the fake chrome API: sender validation (top frame, incognito, http(s) only), request-ID de-duplication, new tab versus dedicated tab, serialization of concurrent clicks, closed or invalid destination, focus failure not treated as a failed dispatch, `rejected` versus `uncertain` results, IDs in the message being ignored in favor of `sender.tab`, revoked access.
 - **`tests/lifecycle.test.js` (26)**: setRoute validation, the privileged-message boundary (content scripts and foreign senders refused; the options page opened in a tab is privileged), end-to-end set/disable/enable/clear, the "Disable for this tab" exception, window rules (injection into accessible tabs only, newly opened tabs, `hello` on unrelated windows), tab/window removal, tab moves, dedicated tab dragged out, worker restart and reconcile, reset on fresh session, pause and the keyboard command, permission grant/revoke and registration, restricted-mode reload and cross-origin loss, popup/options state, and a check that storage never contains URLs.
 - **`tests/content.test.js` (12)**: runs the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM (and no `crypto.randomUUID`, as on plain `http://` pages): passthrough until handshake, one prevented and routed click, duplicate injection, ineligible interactions, state pushes and stale sequence numbers, messages from other senders ignored, rejection fallback, uncertain results, delivery failures, orphaned script after an extension reload, reinjection taking over from the orphan, and prerendered documents handshaking only after activation.
+- **`tests/sites.test.js` (9)**: FR-13 entry normalization (host names only, punycode, rejected schemes and credentials), list sanitizing and caps, subdomain matching without lookalikes, blocklist-over-allowlist precedence, the local-network guard (literal loopback, private, link-local, IPv4-mapped IPv6 and decimal IPv4), the router refusing public-to-local routing with a native fallback, the popup blocklist toggle (content script told to go inert, badge `!`, restored on removal), allowlist mode, input validation and the privileged-only boundary, and that persistent storage holds only host names.
 - **`tests/manifest.test.js` (7)**: permission set and absence of forbidden permissions, CSP string, referenced files exist, icon sizes, a static source audit (no network APIs, `eval`/`new Function`, `innerHTML`, `storage.sync`, console logging or remote URLs), no inline scripts or handlers in the HTML pages, and session storage restricted to trusted contexts.
 
 These tests show the logic is consistent against a fake browser. They do not prove that real Chrome or Edge behaves the same way.
@@ -43,10 +44,10 @@ Results obtained on 2026-11-29, macOS (Apple Silicon), headless:
 
 | Browser | Result |
 | --- | --- |
-| Chrome for Testing 152.0.7977.75 | 24/24 checks passed |
-| Microsoft Edge 158.0.4370.45 | 24/24 checks passed |
+| Chrome for Testing 152.0.7977.75 | 27/27 checks passed |
+| Microsoft Edge 158.0.4370.45 | 27/27 checks passed |
 
-The 24 checks: extension loads unpacked without a build step; source page is an insecure context; `setRoute` accepted with badge `ON`; basic A to B creates exactly one tab in B with the link URL; source page unchanged; `target=_blank` routed; Cmd-click (macOS) / Ctrl-click not routed; fragment link, `download` attribute, `target=_top`, page `preventDefault` and credential URL not routed; synthetic `element.click()` not routed; reuse dedicated tab creates one tab then reuses it; duplicate injection still gives one destination tab per click; paused gives native navigation; resume routes again; same-origin reload still routes; after stopping the service worker (CDP `Target.closeTarget` on the worker) routing continues from session state; window rule accepted; a newly opened authorized tab in the window routes; badge `!` after the destination window closed; destination closed gives native navigation in the source (no link loss).
+The 27 checks: extension loads unpacked without a build step; source page is an insecure context; `setRoute` accepted with badge `ON`; basic A to B creates exactly one tab in B with the link URL; source page unchanged; `target=_blank` routed; Cmd-click (macOS) / Ctrl-click not routed; fragment link, `download` attribute, `target=_top`, page `preventDefault` and credential URL not routed; synthetic `element.click()` not routed; reuse dedicated tab creates one tab then reuses it; duplicate injection still gives one destination tab per click; paused gives native navigation; resume routes again; a blocklisted source site keeps native navigation and routing resumes after removing it; a link to a loopback address is not routed and navigates natively; same-origin reload still routes; after stopping the service worker (CDP `Target.closeTarget` on the worker) routing continues from session state; window rule accepted; a newly opened authorized tab in the window routes; badge `!` after the destination window closed; destination closed gives native navigation in the source (no link loss).
 
 **Quick manual pass (user-reported, 2026-11-29):** the user ran a short manual check on macOS and reported that it worked: loading unpacked, an A to B route set from the popup on an `https://` site via the toolbar click (`activeTab` path), granting site access from the popup (permission prompt) and revoking it from the browser's extension settings (routing stops), the options page rules table and buttons, and the focus / background-tab options. Browser and version were not recorded, and the individual rows in the checklist below were not filled in.
 
@@ -58,6 +59,7 @@ The 24 checks: extension loads unpacked without a build step; source page is an 
 - SPA, shadow DOM, iframe and SSO sites.
 - Which branded browser and version the manual pass used (not recorded); Chrome and Edge were not each confirmed manually.
 - Windows and Linux (macOS only).
+- The FR-13 site-list buttons in the popup and options page (added after the quick manual pass; the smoke test drives the lists through worker messages, not the UI).
 
 ## B. Manual browser checklist
 
@@ -124,6 +126,9 @@ Mark each manual Result cell Pass / Fail / Skipped, with browser version and OS 
 | 32 | Permission prompt | In the popup click **Grant persistent access** and **Grant access to all sites**. | The browser prompt appears (the popup may close); after accepting, reopening the popup shows the grant and routing works after a reload. Revoke buttons work. | Not run | Not run | Not covered |
 | 33 | Options page | Open **Manage rules and permissions**. Check the rule list; use **Disable**/**Enable** (or **Remove exception** on a tab exception) and **Delete** per rule; **Clear all rules**; edit aliases; change defaults; revoke origins. | Actions take effect and the badge/popup update. | Not run | Not run | Not covered |
 | 34 | Aliases and new window | Save an alias for a destination; click **New window**. | The alias shows in the list; a new window is created and selected; check whether it takes focus on your platform. | Not run | Not run | Not covered |
+| 35 | Site blocklist (popup) | With a route active on a site, open the popup and click **Turn off routing on this site**; click a link. Reopen the popup and click **Turn routing back on for this site**; click again. | First click navigates natively in A, badge `!` with "Routing is turned off for this site"; after turning it back on, the click routes to B. | Not run | Not run | Automated smoke: partial (same builds; blocklist add/remove via worker messages, not the popup buttons) |
+| 36 | Allowlist mode (options) | Options page: choose **Only allowlisted sites**, add a site you have routed, then try a routed tab on another site. Paste a full URL (`https://example.com/a?b=1`) into an add box. | Only the allowlisted site routes; the other shows `!` "not on the allowlist"; the pasted URL is stored as `example.com`. | Not run | Not run | Not covered |
+| 37 | Local-network link | On a routed **public** site, click a link to `http://192.168.1.1/` or `http://localhost/` (e.g. via DevTools add an `<a>`). | Not routed; the source tab navigates natively (the browser's own protections apply). | Not run | Not run | Automated smoke: partial (same builds; loopback `127.0.0.1` link) |
 
 ### Worker suspend and browser restart: how to
 

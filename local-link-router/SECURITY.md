@@ -10,7 +10,7 @@ Declared in `manifest.json`:
 | --- | --- |
 | `activeTab` | When the user opens the popup (toolbar click or Alt+Shift+L), the browser grants temporary access to the current tab. This lets the worker see that tab's URL and inject the content script, without any standing host permission. |
 | `scripting` | `chrome.scripting.executeScript` (inject the content script into an authorized tab) and `registerContentScripts` (register the content script for origins the user explicitly granted). |
-| `storage` | `storage.session` for session-only routing rules; `storage.local` for three non-sensitive defaults (opening mode, activate tab, focus window). |
+| `storage` | `storage.session` for session-only routing rules; `storage.local` for three non-sensitive defaults (opening mode, activate tab, focus window) and the site allowlist/blocklist (host names only). |
 | `optional_host_permissions`: `http://*/*`, `https://*/*` | Never granted at install. Requested at runtime only on a user gesture, either for one origin pattern or, after an explicit "I understand" confirmation, for all HTTP(S) sites. Grants are extension-wide, not limited to the source window. |
 
 Explicitly **not** requested: `tabs`, `history`, `cookies`, `webRequest`, `debugger`, `nativeMessaging`, `unlimitedStorage`, `contextMenus`, `externally_connectable`, and any mandatory `host_permissions`.
@@ -54,20 +54,21 @@ There are no inline scripts, no `eval`, no `new Function`, and no remote code. T
 ## Storage
 
 - `chrome.storage.session` holds routing state (see [PRIVACY.md](PRIVACY.md)). The worker sets its access level to `TRUSTED_CONTEXTS`, so content scripts cannot read it.
-- `chrome.storage.local` holds only the three default preferences.
+- `chrome.storage.local` holds only the three default preferences and the site allowlist/blocklist, which contains only host names you added. Entries are normalized to bare host names, so pasted URLs never leave their path or query behind.
 - `chrome.storage.sync` is never used. Link URLs, query strings, titles and click or browsing history are never stored.
 
 ## Limits of this design
 
 - **A granted host permission technically enables access to website contents**, even though this code only reads link attributes. Permissions are an access boundary, not a sandbox against future code changes: a modified or malicious version of the extension that holds the same permissions could do more. Grant the narrowest access you need and revoke it afterwards; avoid all-sites access unless you need window-wide routing on arbitrary sites. Review the source before loading it.
 - **Navigation differs from native clicks.** Destination pages are opened with `tabs.create` / `tabs.update`, which can differ from a native click in referrer, opener relationship, `rel`, `ping`, user activation and site-specific session or SSO flows. The destination website receives an ordinary navigation request. The best-effort fallback after a definitive failure (`location.assign` / `window.open(..., 'noopener')`) has the same caveats.
+- **Initiator-less navigation.** Because `tabs.create` / `tabs.update` navigations have no page initiator, the browser treats them like a navigation the user started: `SameSite=Strict` cookies of the destination are sent, and protections for requests from public pages into the local network do not apply. Two mitigations: only trusted, unmodified clicks on real links are routed (a page cannot trigger routing by script), and a link from a public page to a literal local-network host (`localhost`, `*.localhost`, `*.local`, loopback, private, link-local and CGNAT IPv4 literals, `::1`, `fc00::/7`, `fe80::/10`) is refused and falls back to the page's own navigation. Residual risk: a routed page could still lure a click on a link to a public site whose state-changing GET endpoint relies on `SameSite=Strict`, and host names that resolve to private addresses are not detected. Use the blocklist (or allowlist mode) to keep routing off untrusted sites.
 - No self-updater: updates are manual, so you decide when new code runs.
 - Routes depend on session IDs; they are never restored after a restart.
-- Other known limitations (SPA handlers, shadow DOM, iframes, focus behavior, etc.) are listed in the README under "Known limitations and deviations". Not-implemented features (site allow/blocklist, context menu, domain routing, import/export) are listed there too.
+- Other known limitations (SPA handlers, shadow DOM, iframes, focus behavior, etc.) are listed in the README under "Known limitations and deviations". Not-implemented features (context menu, domain routing, import/export) are listed there too.
 
 ## Static review is not a certification
 
-The code was written to a security-minded specification and covered by 80 automated unit and mock tests (including a static audit of the extension sources for network APIs, `eval`, `innerHTML`, `storage.sync`, console logging and remote URLs) and a headless real-browser smoke test (24 checks, Chrome for Testing 152 and Edge 158, macOS, using test-only host permissions). No independent security audit or penetration test has been done. The `activeTab` path, permission prompts, the popup and options UI, branded Chrome stable, Windows and Linux have not been verified in a real browser (see the README "Verification status"). Do not treat the absence of known issues as proof that none exist.
+The code was written to a security-minded specification and covered by 89 automated unit and mock tests (including a static audit of the extension sources for network APIs, `eval`, `innerHTML`, `storage.sync`, console logging and remote URLs) and a headless real-browser smoke test (27 checks, Chrome for Testing 152 and Edge 158, macOS, using test-only host permissions). No independent security audit or penetration test has been done. A quick manual pass of the popup, `activeTab`, permission prompts and options page was reported working by the user (macOS, browser not recorded); the full manual checklist, the site-list UI, Windows and Linux have not been verified in a real browser (see the README "Verification status"). Do not treat the absence of known issues as proof that none exist.
 
 ## Reporting issues
 

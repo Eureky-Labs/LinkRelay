@@ -48,6 +48,34 @@
     </div>
   </section>
 
+  <section class="block" aria-labelledby="lists-heading">
+    <h2 id="lists-heading">Site allowlist and blocklist</h2>
+    <p class="note">These lists decide on which pages a click may be routed, based on the page you click on (not the link's destination). An entry such as <code>example.com</code> also covers its subdomains. The blocklist always wins. Listed sites still need site access to be routed. These lists are saved on this device until you remove them; only the host names you add are stored.</p>
+    <fieldset>
+      <legend>Route clicks on</legend>
+      <label><input type="radio" name="site-mode" value="all"> Every site the extension can access, except blocked sites</label>
+      <label><input type="radio" name="site-mode" value="allowlist"> Only allowlisted sites (except blocked sites)</label>
+    </fieldset>
+    <div class="lists">
+      <form id="block-form" class="list-form">
+        <h3 id="block-heading">Blocklist (never route)</h3>
+        <ul id="block-list" class="plain" aria-labelledby="block-heading"></ul>
+        <p id="no-block" class="note" hidden>No blocked sites.</p>
+        <label for="block-entry">Add site</label>
+        <input type="text" id="block-entry" placeholder="example.com" maxlength="2048" autocomplete="off" spellcheck="false">
+        <button type="submit">Add to blocklist</button>
+      </form>
+      <form id="allow-form" class="list-form">
+        <h3 id="allow-heading">Allowlist (used in allowlist mode)</h3>
+        <ul id="allow-list" class="plain" aria-labelledby="allow-heading"></ul>
+        <p id="no-allow" class="note" hidden>No allowed sites.</p>
+        <label for="allow-entry">Add site</label>
+        <input type="text" id="allow-entry" placeholder="example.com" maxlength="2048" autocomplete="off" spellcheck="false">
+        <button type="submit">Add to allowlist</button>
+      </form>
+    </div>
+  </section>
+
   <section class="block" aria-labelledby="defaults-heading">
     <h2 id="defaults-heading">Defaults for new routes</h2>
     <form id="defaults">

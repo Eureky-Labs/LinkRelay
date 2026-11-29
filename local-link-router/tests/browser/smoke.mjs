@@ -49,8 +49,10 @@ const PAGE = `<!doctype html><meta charset="utf-8"><title>smoke source</title>
 <a id="top" href="/dest?n=top" target="_top">top</a>
 <a id="prevented" href="/dest?n=prevented">prevented by page</a>
 <a id="creds" href="http://u:p@127.0.0.1/dest?n=creds">credentials</a>
+<a id="lan" href="/dest?n=lan">loopback address</a>
 <p id="here">here</p>
-<script>document.getElementById('prevented').addEventListener('click', e => e.preventDefault());</script>`;
+<script>document.getElementById('prevented').addEventListener('click', e => e.preventDefault());
+document.getElementById('lan').href = 'http://127.0.0.1:' + location.port + '/dest?n=lan';</script>`;
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   res.setHeader('content-type', 'text/html; charset=utf-8');
@@ -293,6 +295,32 @@ try {
   await clickLink('#rel');
   after = await tabsInB();
   record('resumed: routing works again', after.length === before.length + 1);
+
+  // ---- FR-13: blocklist turns routing off for the source site, then back on
+  const blocked = await send({ type: 'addSite', list: 'block', entry: HOST });
+  await sleep(300);
+  before = await tabsInB();
+  await clickLink('#rel');
+  after = await tabsInB();
+  src = await P('location.href');
+  record('blocklisted source site: native navigation, nothing routed',
+    blocked.ok === true && after.length === before.length && src === `${BASE}/dest?n=1`, src);
+  await resetSource();
+  await send({ type: 'removeSite', list: 'block', entry: HOST });
+  await sleep(300);
+  before = await tabsInB();
+  await clickLink('#rel');
+  after = await tabsInB();
+  record('removed from blocklist: routing works again', after.length === before.length + 1);
+
+  // ---- public page → loopback link is not laundered through tabs.create
+  before = await tabsInB();
+  await clickLink('#lan');
+  after = await tabsInB();
+  src = await P('location.href');
+  record('link to a loopback address: not routed, native fallback in source',
+    after.length === before.length && src.startsWith('http://127.0.0.1:') && src.endsWith('/dest?n=lan'), src);
+  await resetSource();
 
   // ---- same-origin reload keeps routing (registered script / reinjection)
   await cdp.send('Page.reload', {}, page);

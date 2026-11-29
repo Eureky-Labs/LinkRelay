@@ -20,6 +20,7 @@
 import './eligibility.js';
 import { selectRule, ruleProblem } from './state.js';
 import { tabAccess } from './permissions.js';
+import { emptySiteLists, siteProblem, crossesIntoLocalNetwork } from './sites.js';
 
 const E = globalThis.LocalLinkRouterEligibility;
 
@@ -54,7 +55,7 @@ export function validateRouteSender(sender, runtimeId) {
   return null;
 }
 
-export function createRouter({ chrome, store, now = () => Date.now() }) {
+export function createRouter({ chrome, store, readSites = async () => emptySiteLists(), now = () => Date.now() }) {
   const ruleLocks = new Map();
   const recentRequests = new Map();
 
@@ -177,6 +178,14 @@ export function createRouter({ chrome, store, now = () => Date.now() }) {
     if (tab.incognito) return rejected('incognito', false);
     const access = tabAccess(tab);
     if (access !== 'granted') return rejected(access === 'unsupported' ? 'unsupported-page' : 'no-permission', true);
+
+    // FR-13: site lists are checked against the browser-reported page URL.
+    const lists = await readSites().catch(() => emptySiteLists());
+    const listProblem = siteProblem(lists, tab.url);
+    if (listProblem) return rejected(listProblem, true);
+    // A public page's link must not become an initiator-less navigation into
+    // the local network; the native fallback keeps browser protections.
+    if (crossesIntoLocalNetwork(tab.url, checked.url)) return rejected('local-network', true);
 
     const sourceWindow = await chrome.windows.get(tab.windowId).catch(() => null);
     if (!sourceWindow || sourceWindow.type !== 'normal' || sourceWindow.incognito) {
