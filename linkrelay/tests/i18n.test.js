@@ -16,6 +16,19 @@ import { createController, MENU_OPEN_LINK, MENU_TOGGLE_PAUSE } from '../lib/cont
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const tokens = (s) => (s.match(/\{\w+\}/g) || []).sort();
 
+test('every language has its own flag emoji: two regional-indicator letters', () => {
+  const RI = 0x1f1e6;
+  for (const l of LANGUAGES) {
+    const points = [...l.flag].map((c) => c.codePointAt(0));
+    assert.equal(points.length, 2, `${l.code}: two code points`);
+    for (const p of points) assert.ok(p >= RI && p <= RI + 25, `${l.code}: regional indicator`);
+  }
+  assert.equal(new Set(LANGUAGES.map((l) => l.flag)).size, LANGUAGES.length, 'no two languages share a flag');
+  const region = (l) => [...l.flag].map((c) => String.fromCharCode(c.codePointAt(0) - RI + 65)).join('');
+  assert.equal(region(LANGUAGES.find((l) => l.code === 'pt-BR')), 'BR');
+  assert.equal(region(LANGUAGES.find((l) => l.code === 'zh-TW')), 'TW');
+});
+
 test('every locale has exactly the English keys, with the same placeholders and no empty strings', async () => {
   assert.deepEqual(LOCALES, ['en', 'id', 'de', 'es', 'fr', 'it', 'pt-BR', 'ru', 'ja', 'ko', 'zh-CN', 'zh-TW']);
   assert.deepEqual(LANGUAGES.map((l) => l.code), LOCALES);

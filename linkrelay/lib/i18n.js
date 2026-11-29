@@ -23,21 +23,23 @@ export const LANGUAGE_KEY = 'uiLanguage';
 
 /**
  * Offered languages, each named in its own language: English first, then
- * Latin-script names alphabetically, then Cyrillic, then CJK.
+ * Latin-script names alphabetically, then Cyrillic, then CJK. `flag` is the
+ * flag of the locale's usual country, shown beside the name as a visual cue
+ * where the system can draw flag emoji (see fillLanguageSelect in page.js).
  */
 export const LANGUAGES = Object.freeze([
-  Object.freeze({ code: 'en', name: 'English' }),
-  Object.freeze({ code: 'id', name: 'Bahasa Indonesia' }),
-  Object.freeze({ code: 'de', name: 'Deutsch' }),
-  Object.freeze({ code: 'es', name: 'Español' }),
-  Object.freeze({ code: 'fr', name: 'Français' }),
-  Object.freeze({ code: 'it', name: 'Italiano' }),
-  Object.freeze({ code: 'pt-BR', name: 'Português (Brasil)' }),
-  Object.freeze({ code: 'ru', name: 'Русский' }),
-  Object.freeze({ code: 'ja', name: '日本語' }),
-  Object.freeze({ code: 'ko', name: '한국어' }),
-  Object.freeze({ code: 'zh-CN', name: '简体中文' }),
-  Object.freeze({ code: 'zh-TW', name: '繁體中文' })
+  Object.freeze({ code: 'en', name: 'English', flag: '🇺🇸' }),
+  Object.freeze({ code: 'id', name: 'Bahasa Indonesia', flag: '🇮🇩' }),
+  Object.freeze({ code: 'de', name: 'Deutsch', flag: '🇩🇪' }),
+  Object.freeze({ code: 'es', name: 'Español', flag: '🇪🇸' }),
+  Object.freeze({ code: 'fr', name: 'Français', flag: '🇫🇷' }),
+  Object.freeze({ code: 'it', name: 'Italiano', flag: '🇮🇹' }),
+  Object.freeze({ code: 'pt-BR', name: 'Português (Brasil)', flag: '🇧🇷' }),
+  Object.freeze({ code: 'ru', name: 'Русский', flag: '🇷🇺' }),
+  Object.freeze({ code: 'ja', name: '日本語', flag: '🇯🇵' }),
+  Object.freeze({ code: 'ko', name: '한국어', flag: '🇰🇷' }),
+  Object.freeze({ code: 'zh-CN', name: '简体中文', flag: '🇨🇳' }),
+  Object.freeze({ code: 'zh-TW', name: '繁體中文', flag: '🇹🇼' })
 ]);
 
 const DICTIONARIES = Object.freeze({

@@ -51,11 +51,38 @@ export function translateDocument(t, root = document) {
   document.documentElement.lang = t.locale;
 }
 
-/** A <select> of "Browser language (…)" plus every language in its own name. */
+let flagSupport;
+
+/**
+ * Whether this system draws flag emoji as flags. A flag is one glyph about as
+ * wide as a single regional-indicator letter; without flag support (Chrome on
+ * Windows, or no emoji font) the two letters are drawn side by side.
+ */
+export function canDrawFlags() {
+  if (flagSupport !== undefined) return flagSupport;
+  try {
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = '32px sans-serif';
+    const pair = ctx.measureText('\u{1F1FA}\u{1F1F8}').width;
+    const one = ctx.measureText('\u{1F1FA}').width;
+    flagSupport = one > 0 && pair < one * 1.5;
+  } catch {
+    flagSupport = false;
+  }
+  return flagSupport;
+}
+
+/**
+ * A <select> of "Browser language (…)" plus every language in its own name,
+ * each after its flag (and the automatic choice after a globe) where the
+ * system can draw flags. Elsewhere the names stand alone.
+ */
 export function fillLanguageSelect(select, language, t) {
+  const flags = canDrawFlags();
+  const auto = t('lang.auto', { language: languageName(language.browser) });
   select.replaceChildren(
-    el('option', { text: t('lang.auto', { language: languageName(language.browser) }), attrs: { value: 'auto' } }),
-    ...LANGUAGES.map((l) => el('option', { text: l.name, attrs: { value: l.code, lang: l.code } }))
+    el('option', { text: flags ? `\u{1F310} ${auto}` : auto, attrs: { value: 'auto' } }),
+    ...LANGUAGES.map((l) => el('option', { text: flags ? `${l.flag} ${l.name}` : l.name, attrs: { value: l.code, lang: l.code } }))
   );
   select.value = language.pref;
 }
