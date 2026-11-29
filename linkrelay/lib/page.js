@@ -8,6 +8,9 @@ import { tileIconPath, toolbarMarkPath } from './appearance.js';
 
 export const $ = (id) => document.getElementById(id);
 
+/** True in the Firefox build (its extension pages are served from moz-extension:). */
+export const IS_FIREFOX = globalThis.location?.protocol === 'moz-extension:';
+
 export async function send(type, payload = {}) {
   try {
     const response = await chrome.runtime.sendMessage({ type, ...payload });

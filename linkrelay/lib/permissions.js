@@ -17,6 +17,53 @@ export const CONTENT_SCRIPT_ID = 'linkrelay-content';
 export const CONTENT_FILES = Object.freeze(['lib/eligibility.js', 'content.js']);
 export const BROAD_ORIGINS = Object.freeze(['http://*/*', 'https://*/*']);
 
+/**
+ * The right-click menu permission. Chrome and Edge call it `contextMenus` and
+ * LinkRelay asks for it only when the user turns the menu on. Firefox calls it
+ * `menus` and can't make it optional, so the Firefox build holds it from
+ * install (no prompt, no page access). The running build's manifest says which.
+ */
+function manifestPermissions(chrome) {
+  try {
+    const m = chrome.runtime.getManifest();
+    return { required: m.permissions || [], optional: m.optional_permissions || [] };
+  } catch {
+    return { required: [], optional: [] };
+  }
+}
+
+export function menuPermission(chrome) {
+  const { required, optional } = manifestPermissions(chrome);
+  return [...required, ...optional].includes('menus') ? 'menus' : 'contextMenus';
+}
+
+/**
+ * True when granting the permission is what turns the menu on (Chrome, Edge).
+ * Otherwise (Firefox) the stored `menuEnabled` setting does; it defaults to off.
+ */
+export function menuSwitchIsPermission(chrome) {
+  return manifestPermissions(chrome).optional.includes(menuPermission(chrome));
+}
+
+const MENU_PREF = 'menuEnabled';
+
+export async function readMenuPref(storage) {
+  try {
+    return (await storage.get(MENU_PREF))[MENU_PREF] === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function writeMenuPref(storage, enabled) {
+  await storage.set({ [MENU_PREF]: enabled === true });
+}
+
+/** The menu API once the permission is held: `menus` in Firefox, `contextMenus` elsewhere. */
+export function menusApi(chrome) {
+  return chrome.menus || chrome.contextMenus;
+}
+
 /** Origin match pattern ("https://example.com/*") for an http(s) URL, or null. */
 export function originPatternFor(url) {
   let parsed;

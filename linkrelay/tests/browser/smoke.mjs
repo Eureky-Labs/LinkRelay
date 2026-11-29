@@ -78,7 +78,9 @@ for (const f of ['manifest.json', 'background.js', 'content.js', 'popup.html', '
 const manifest = JSON.parse(readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
 manifest.host_permissions = [`http://${HOST}/*`];
 // FR-16: grant the optional contextMenus permission up front in the copy
-// (the permission prompt cannot be automated).
+// (the permission prompt cannot be automated). Once the menu permission is
+// required, a stored setting is the menu's on/off switch (as in the Firefox
+// build), so the test turns it on with setMenuEnabled below.
 manifest.permissions = [...manifest.permissions, 'contextMenus'];
 delete manifest.optional_permissions;
 writeFileSync(path.join(extDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
@@ -201,14 +203,15 @@ try {
   record('source page is an insecure context (like a plain http:// site)', (await P('window.isSecureContext')) === false);
 
   // ---- FR-16: the worker created both context-menu items (update() rejects for unknown ids)
-  let menuCheck = '';
-  for (let i = 0; i < 20; i++) {
+  const menuOn = await X(`return await chrome.runtime.sendMessage({ type: 'setMenuEnabled', enabled: true });`);
+  let menuCheck = menuOn && menuOn.ok ? '' : `setMenuEnabled: ${JSON.stringify(menuOn)}`;
+  for (let i = 0; i < 20 && !menuCheck.startsWith('setMenuEnabled'); i++) {
     menuCheck = await X(`try { await chrome.contextMenus.update('lr-open-link', {});
       await chrome.contextMenus.update('lr-toggle-pause', {}); return 'ok'; } catch (e) { return String(e.message || e); }`);
     if (menuCheck === 'ok') break;
     await sleep(200);
   }
-  record('context menu items created when the optional permission is held', menuCheck === 'ok', menuCheck);
+  record('context menu items created when the permission is held and the menu is on', menuCheck === 'ok', menuCheck);
 
   const tabsInB = () => X(`return (await chrome.tabs.query({ windowId: ${ids.B} })).map(t => t.url);`);
   const send = (msg) => X(`return await chrome.runtime.sendMessage(${JSON.stringify(msg)});`);

@@ -6,6 +6,7 @@
  */
 
 import { createController } from './lib/controller.js';
+import { menusApi } from './lib/permissions.js';
 
 const controller = createController(chrome);
 
@@ -42,13 +43,15 @@ chrome.tabs.onActivated.addListener(({ tabId }) => run(() => controller.onTabAct
 chrome.windows.onRemoved.addListener((windowId) => run(() => controller.onWindowRemoved(windowId)));
 chrome.windows.onFocusChanged.addListener((windowId) => run(() => controller.onWindowFocused(windowId)));
 
-// FR-16: `contextMenus` is an optional permission, so the API only exists
-// once granted. Register the click listener at top level when available,
-// and again right after the permission is granted while this worker lives.
+// FR-16: the menu permission (`contextMenus`, or `menus` in Firefox) is
+// optional, so the API only exists once granted. Register the click listener
+// at top level when available, and again right after the permission is
+// granted while this worker lives.
 let menuListening = false;
 function listenForMenuClicks() {
-  if (menuListening || !chrome.contextMenus) return;
-  chrome.contextMenus.onClicked.addListener((info, tab) => run(() => controller.onMenuClicked(info, tab)));
+  const menus = menusApi(chrome);
+  if (menuListening || !menus) return;
+  menus.onClicked.addListener((info, tab) => run(() => controller.onMenuClicked(info, tab)));
   menuListening = true;
 }
 listenForMenuClicks();

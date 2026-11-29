@@ -7,7 +7,8 @@ import {
 } from './lib/page.js';
 import { icon, decorateIcons } from './lib/icons.js';
 import { ICON_COLORS, toolbarMarkPath } from './lib/appearance.js';
-import { applyIconColor as showIconColor, loadIconColor } from './lib/page.js';
+import { IS_FIREFOX, applyIconColor as showIconColor, loadIconColor } from './lib/page.js';
+import { menuPermission } from './lib/permissions.js';
 
 const BROAD_ORIGINS = ['http://*/*', 'https://*/*'];
 let t = createTranslator('en');
@@ -236,19 +237,25 @@ function bind() {
     showError(null);
     chrome.permissions.remove({ origins: BROAD_ORIGINS }).then(refresh, () => showError('internal-error'));
   });
+  // Chrome and Edge: the menu is an optional permission, asked for on click.
+  // Firefox: the permission is held from install; a setting turns it on.
   $('grant-menu').addEventListener('click', () => {
     showError(null);
-    chrome.permissions.request({ permissions: ['contextMenus'] }).then(
+    if (view && view.menuSwitch === 'setting') return act('setMenuEnabled', { enabled: true });
+    chrome.permissions.request({ permissions: [menuPermission(chrome)] }).then(
       (granted) => { if (!granted) showError('permission-denied'); return refresh(); },
       () => showError('permission-denied')
     );
   });
   $('revoke-menu').addEventListener('click', () => {
     showError(null);
-    chrome.permissions.remove({ permissions: ['contextMenus'] }).then(refresh, () => showError('internal-error'));
+    if (view && view.menuSwitch === 'setting') return act('setMenuEnabled', { enabled: false });
+    chrome.permissions.remove({ permissions: [menuPermission(chrome)] }).then(refresh, () => showError('internal-error'));
   });
   $('change-keys').addEventListener('click', () => {
-    chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }).catch(() => {});
+    // Firefox (137+) opens its own shortcut manager; Chrome and Edge have a page for it.
+    if (typeof chrome.commands.openShortcutSettings === 'function') chrome.commands.openShortcutSettings().catch(() => {});
+    else chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }).catch(() => {});
   });
 
   // Defaults save as soon as they change.
@@ -296,6 +303,8 @@ function bind() {
 }
 
 async function main() {
+  // Firefox asks for no menu permission (it is held from install); say so.
+  if (IS_FIREFOX) document.querySelector('[data-i18n="menu.note"]')?.setAttribute('data-i18n', 'menu.noteFirefox');
   bind();
   try {
     ({ iconColor, iconStyle } = await loadIconColor());

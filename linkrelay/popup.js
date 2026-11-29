@@ -150,7 +150,8 @@ function renderDestinations(rule) {
   if (!ids.includes(chosen)) {
     const focused = list.find((d) => d.focused);
     chosen = rule && ids.includes(rule.targetWindowId) ? rule.targetWindowId
-      : focused ? focused.id : list.length ? list[0].id : null;
+      : ids.includes(view.newWindowId) ? view.newWindowId
+        : focused ? focused.id : list.length ? list[0].id : null;
   }
   const box = $('dests');
   box.replaceChildren(...list.map((d) => {

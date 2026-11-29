@@ -2,6 +2,12 @@
  * Minimal in-memory model of the chrome.* APIs used by the service worker.
  * It mimics the important permission semantics: without the `tabs`
  * permission, `tab.url` is only present for tabs the extension has access to.
+ *
+ * createFakeChrome({ firefox: true }) models the Firefox differences that
+ * matter here: no storage.session.setAccessLevel, the menu permission and API
+ * are `menus` and the permission is required (held from install, as the
+ * manifest says), and windows.create ignores `focused: false` (the new window
+ * takes focus).
  */
 
 const clone = (v) => (v === undefined ? v : structuredClone(v));
@@ -35,7 +41,7 @@ function originMatches(pattern, url) {
   return u.hostname === host;
 }
 
-export function createFakeChrome() {
+export function createFakeChrome({ firefox = false } = {}) {
   let nextWindowId = 1;
   let nextTabId = 100;
   const windows = new Map();
@@ -47,7 +53,7 @@ export function createFakeChrome() {
   const ui = { language: 'en-US' };
   const failures = { focus: false, create: null, update: null };
 
-  const permissions = { origins: [], apis: [] };
+  const permissions = { origins: [], apis: firefox ? ['menus'] : [] };
   const menus = new Map();
   const menusApi = {
     create(props, callback) {
@@ -82,7 +88,10 @@ export function createFakeChrome() {
   const chrome = {
     runtime: {
       id: 'test-extension-id',
-      getURL: (p) => `chrome-extension://test-extension-id/${p}`
+      getURL: (p) => `chrome-extension://test-extension-id/${p}`,
+      getManifest: () => (firefox
+        ? { permissions: ['activeTab', 'scripting', 'storage', 'menus'] }
+        : { permissions: ['activeTab', 'scripting', 'storage'], optional_permissions: ['contextMenus'] })
     },
     storage: { session: storageArea(), local: storageArea() },
     windows: {
@@ -101,14 +110,19 @@ export function createFakeChrome() {
         return publicWindow(w, false);
       },
       async create(props = {}) {
-        const w = addWindow(props);
+        const focus = firefox || props.focused !== false;
+        if (focus) for (const other of windows.values()) other.focused = false;
+        const w = addWindow({ ...props, focused: focus });
         addTab(w.id, 'chrome://newtab/');
         return publicWindow(w, true);
       },
       async update(id, props) {
         if (!windows.has(id)) throw new Error(`No window with id: ${id}.`);
         if (props.focused && failures.focus) throw new Error('Focus failed');
-        if (props.focused) log.focused.push(id);
+        if (props.focused) {
+          log.focused.push(id);
+          for (const w of windows.values()) w.focused = w.id === id;
+        }
         return publicWindow(windows.get(id), false);
       }
     },
@@ -183,7 +197,8 @@ export function createFakeChrome() {
         registered = registered.filter((s) => ids && !ids.includes(s.id));
       }
     },
-    get contextMenus() { return permissions.apis.includes('contextMenus') ? menusApi : undefined; },
+    get contextMenus() { return !firefox && permissions.apis.includes('contextMenus') ? menusApi : undefined; },
+    get menus() { return firefox && permissions.apis.includes('menus') ? menusApi : undefined; },
     action: {
       async setBadgeText({ tabId, text }) { badges.set(tabId ?? 'global', text); },
       async setBadgeBackgroundColor() {},
@@ -230,6 +245,8 @@ export function createFakeChrome() {
   }
 
   const extensionSender = { id: chrome.runtime.id, url: 'chrome-extension://test-extension-id/popup.html' };
+
+  if (firefox) delete chrome.storage.session.setAccessLevel;
 
   return {
     chrome,

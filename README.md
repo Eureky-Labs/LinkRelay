@@ -17,6 +17,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome and Edge 116 or later">
+  <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140 or later">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 interface languages">
 </p>
@@ -40,18 +41,26 @@
   <img src="docs/media/lr-demo.gif" width="720" alt="LinkRelay in action: in Window 1 the LinkRelay panel is set to send links to Window 2; clicking “How tide tables are made” in Window 1 opens it as a new tab in Window 2 while Window 1 stays put.">
 </p>
 
-Keep search results, a reading list or documentation in one window and read every link in another: on a second monitor, beside your notes, or in the window you're already working in. LinkRelay is an extension for Chrome and Microsoft Edge. It runs entirely in your browser: no account, no analytics, and no network requests of its own.
+Keep search results, a reading list or documentation in one window and read every link in another: on a second monitor, beside your notes, or in the window you're already working in. LinkRelay is an extension for Chrome, Microsoft Edge and Firefox on desktop. It runs entirely in your browser: no account, no analytics, and no network requests of its own.
 
 ## Install
 
-**Chrome Web Store:** coming soon.
+**Chrome Web Store / Firefox Add-ons:** coming soon.
 
-**From source** (Chrome or Edge 116+):
+**From source, Chrome or Edge 116+:**
 
 1. Download this repository (Code → Download ZIP) and unzip it, or `git clone` it.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Click **Load unpacked** and select the `linkrelay` folder (the one with `manifest.json`).
 4. Pin LinkRelay from the puzzle-piece menu in the toolbar.
+
+**From source, Firefox 140+:** Firefox needs its own manifest, so build the package first (Node.js 22 or later).
+
+1. Run `cd linkrelay && npm run package`. It writes `dist/linkrelay-firefox-<version>.zip`.
+2. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on…**, then pick that zip.
+3. Pin LinkRelay from the extensions (puzzle-piece) menu in the toolbar.
+
+A temporary add-on is removed when Firefox quits. Until LinkRelay is on addons.mozilla.org, that's the only way to load it in release Firefox.
 
 ## How to use it
 
@@ -86,7 +95,7 @@ LinkRelay never stores the links you click or your browsing history, and sends n
 | `activeTab` | Clicking the icon gives temporary access to that one tab, so its link clicks can be sent. |
 | `scripting` | Adds the click listener to the tab you set up. It reads only the address of a link you click. |
 | `storage` | Keeps routes in session memory and saves your settings on this device. |
-| `contextMenus` *(optional)* | Only if you turn on the right-click menu in Settings. |
+| `contextMenus` *(optional)* | Only if you turn on the right-click menu in Settings. Firefox calls it `menus` and can't make it optional, so there it's held from install. It shows no prompt and gives no access to pages, and the menu still stays off until you turn it on. |
 | Site access *(optional)* | Never requested at install. Only when you choose **Always allow** for a site, or **Allow all websites** in Settings, so that every tab in a window can send links. You can remove it at any time. |
 
 ## Languages
@@ -101,24 +110,28 @@ There is no build step and there are no runtime dependencies: the `linkrelay` fo
 cd linkrelay
 npm test          # unit and integration tests (node:test, a fake chrome.* API)
 npm run check     # syntax and manifest checks
-npm run package   # dist/linkrelay-<version>.zip for the Chrome Web Store
+npm run package   # dist/linkrelay-<version>.zip (Chrome Web Store, Edge Add-ons)
+                  # and dist/linkrelay-firefox-<version>.zip (addons.mozilla.org)
 ```
+
+The Firefox build uses the same files with a manifest derived by `linkrelay/tools/firefox-manifest.mjs`: an event page instead of a service worker, the add-on ID and minimum version, and the `menus` permission.
 
 `linkrelay/TESTING.md` lists what the automated tests cover and the manual checklist for a real browser. The detailed user guide (badge states, site access, rule precedence, known limitations) is in [`linkrelay/README.md`](linkrelay/README.md), and the original product specification is in [`LinkRelay.md`](LinkRelay.md).
 
 ```
 linkrelay/            the extension (load this folder unpacked)
 ├── manifest.json
-├── background.js     service worker
+├── background.js     service worker (an event page in Firefox)
 ├── content.js        click listener injected into routed tabs
 ├── popup.*  options.*  welcome.*  ui.css
 ├── lib/              routing, state, permissions, i18n and locales/
 ├── _locales/         manifest strings in 12 languages
 ├── tests/            node:test suites and a real-browser smoke test
-└── tools/            check and package scripts
-store-assets/         Chrome Web Store screenshots and promo tile
+└── tools/            check and package scripts, Firefox manifest
+store-assets/         store screenshots, promo tile and translated descriptions
 docs/media/           demo and welcome videos, and their sources
-CHROMEWEBSTORE.md     store listing, permission justifications, privacy answers
+CHROMEWEBSTORE.md     Chrome Web Store listing, permission justifications, privacy answers
+FIREFOX_ADDONS.md     the same for addons.mozilla.org
 ```
 
 ## Contributing

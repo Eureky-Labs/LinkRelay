@@ -1,6 +1,6 @@
 # Testing
 
-Three parts: automated tests (Node, mocked browser APIs), an automated real-browser smoke test (headless, dev-only), and a manual checklist for real Chrome and Edge. **The full manual checklist has not been run;** only a quick user-reported manual pass (see A2, done on the old UI before the redesign) was done. The redesigned popup, settings and welcome pages have not been checked by hand in a real browser. Every manual "Result" cell below is still pre-filled with "Not run"; the separate "Automated smoke" column records only what the smoke test covered.
+Three parts: automated tests (Node, mocked browser APIs), automated real-browser smoke tests (headless, dev-only; Chromium and Firefox), and a manual checklist for real Chrome and Edge, plus a short one for Firefox (B2). **The full manual checklist has not been run;** only a quick user-reported manual pass (see A2, done on the old UI before the redesign) was done. The redesigned popup, settings and welcome pages have not been checked by hand in a real browser. Every manual "Result" cell below is still pre-filled with "Not run"; the separate "Automated smoke" column records only what the smoke test covered.
 
 ## A. Automated tests
 
@@ -13,7 +13,7 @@ node --test "tests/**/*.test.js"   # same thing
 npm run check                      # runs tools/check.mjs: JSON + syntax + classic-script checks
 ```
 
-Status: 106 tests across eight files, all passing on Node 24.22.3. The browser API is replaced by a fake `chrome` object in `tests/helpers/fake-chrome.js`.
+Status: 117 tests across nine files, all passing on Node 24.22.3. The browser API is replaced by a fake `chrome` object in `tests/helpers/fake-chrome.js`.
 
 - **`tests/eligibility.test.js` (13)**: event checks (trusted, primary button, no modifiers, not prevented), link checks (`href`, fragments, `download`, `target` values including inherited `<base target>`, schemes, credentials in URLs, form controls and editable content), URL validation, `findLink` over the composed path, and the frozen API object.
 - **`tests/routing.test.js` (22)**: rule selection (precedence of pause, tab rule, disabled tab exception and window rule; static rule problems; state sanitization) and dispatch with the fake chrome API: sender validation (top frame, incognito, http(s) only), request-ID de-duplication, new tab versus dedicated tab, serialization of concurrent clicks, closed or invalid destination, focus failure not treated as a failed dispatch, `rejected` versus `uncertain` results, IDs in the message being ignored in favor of `sender.tab`, revoked access.
@@ -22,6 +22,7 @@ Status: 106 tests across eight files, all passing on Node 24.22.3. The browser A
 - **`tests/sites.test.js` (9)**: FR-13 entry normalization (host names only, punycode, rejected schemes and credentials), list sanitizing and caps, subdomain matching without lookalikes, blocklist-over-allowlist precedence, the local-network guard (literal loopback, private, link-local, IPv4-mapped IPv6 and decimal IPv4), the router refusing public-to-local routing with a native fallback, the popup blocklist toggle (content script told to go inert, badge `!`, restored on removal), allowlist mode, input validation and the privileged-only boundary, and that persistent storage holds only host names.
 - **`tests/menu.test.js` (7)**: FR-16 menu items created only while the optional permission is held (link item limited to HTTP(S) pages and links; pause item on the toolbar icon), idempotent recreation and recreation on startup, dispatch through the active rule, pause / no route / blocklist / invalid URLs refused with an in-page notice, the local-network guard for the page and for a subframe (failing closed for frames without a resolvable local host: `about:`, `srcdoc`, `data:`, foreign `blob:`), clicks ignored without the permission, and the pause toggle.
 - **`tests/i18n.test.js` (10)**: dictionary completeness and placeholders for all twelve locales (en, id, de, es, fr, it, pt-BR, ru, ja, ko, zh-CN, zh-TW), the `_locales` manifest strings for each, locale matching (including zh-HK / zh-MO / zh-Hant to Traditional Chinese, other zh to Simplified, every pt variant to pt-BR, and the legacy `in` code to Indonesian), the language setting (`uiLanguage`) and its validation, the localized badge tooltip, right-click menu items and in-page notices, and the toolbar icon color and background setting (`iconColor`, `iconStyle`): defaults, `setIcon` paths, validation, and that web pages cannot change it.
+- **`tests/firefox.test.js` (8)**: the Firefox manifest derived by `tools/firefox-manifest.mjs` (event page, add-on ID, `strict_min_version` 140.0, no data collection, `menus` as a required permission, everything else identical to `manifest.json`), and the controller against the fake's Firefox mode (`createFakeChrome({ firefox: true })`): starting without `storage.session.setAccessLevel`, the menu permission name read from the manifest, the menu staying off until `setMenuEnabled` turns it on (and surviving a restart; refused from web pages and in Chrome), and **New window** refocusing the user's window only when the new one took focus, with the panel offering the new window first.
 - **`tests/manifest.test.js` (7)**: permission set and absence of forbidden permissions, CSP string, referenced files exist, icon sizes, a static source audit (no network APIs, `eval`/`new Function`, `innerHTML`, `storage.sync`, console logging or remote URLs), no inline scripts or handlers in the HTML pages, and session storage restricted to trusted contexts.
 
 These tests show the logic is consistent against a fake browser. They do not prove that real Chrome or Edge behaves the same way.
@@ -46,16 +47,36 @@ Results obtained on 2026-11-29, macOS (Apple Silicon), headless:
 
 | Browser | Result |
 | --- | --- |
-| Chrome for Testing 152.0.7977.75 | 28/28 checks passed (re-run after the UI redesign) |
-| Microsoft Edge 158.0.4370.45 | 28/28 checks passed (before the UI redesign; not re-run since) |
+| Chrome for Testing 152.0.7977.75 | 28/28 checks passed (re-run after the UI redesign, and again on 2026-11-30 after the Firefox changes) |
+| Microsoft Edge 158.0.4370.45 | 28/28 checks passed (re-run on 2026-11-30 after the UI redesign and the Firefox changes) |
 
-The 28 checks: extension loads unpacked without a build step; source page is an insecure context; both context-menu items exist (the test copy pre-grants `contextMenus`; checked with `contextMenus.update`, menus are not clicked); `setRoute` accepted with badge `ON`; basic A to B creates exactly one tab in B with the link URL; source page unchanged; `target=_blank` routed; Cmd-click (macOS) / Ctrl-click not routed; fragment link, `download` attribute, `target=_top`, page `preventDefault` and credential URL not routed; synthetic `element.click()` not routed; reuse dedicated tab creates one tab then reuses it; duplicate injection still gives one destination tab per click; paused gives native navigation; resume routes again; a blocklisted source site keeps native navigation and routing resumes after removing it; a link to a loopback address is not routed and navigates natively; same-origin reload still routes; after stopping the service worker (CDP `Target.closeTarget` on the worker) routing continues from session state; window rule accepted; a newly opened authorized tab in the window routes; badge `!` after the destination window closed; destination closed gives native navigation in the source (no link loss).
+The 28 checks: extension loads unpacked without a build step; source page is an insecure context; both context-menu items exist (the test copy pre-grants `contextMenus` as a required permission, so, as in the Firefox build, the stored setting is the switch and the test turns it on with `setMenuEnabled`; checked with `contextMenus.update`, menus are not clicked); `setRoute` accepted with badge `ON`; basic A to B creates exactly one tab in B with the link URL; source page unchanged; `target=_blank` routed; Cmd-click (macOS) / Ctrl-click not routed; fragment link, `download` attribute, `target=_top`, page `preventDefault` and credential URL not routed; synthetic `element.click()` not routed; reuse dedicated tab creates one tab then reuses it; duplicate injection still gives one destination tab per click; paused gives native navigation; resume routes again; a blocklisted source site keeps native navigation and routing resumes after removing it; a link to a loopback address is not routed and navigates natively; same-origin reload still routes; after stopping the service worker (CDP `Target.closeTarget` on the worker) routing continues from session state; window rule accepted; a newly opened authorized tab in the window routes; badge `!` after the destination window closed; destination closed gives native navigation in the source (no link loss).
+
+### Firefox (`tests/browser/smoke-firefox.mjs`)
+
+```sh
+FIREFOX_PATH=/Applications/Firefox.app/Contents/MacOS/firefox node tests/browser/smoke-firefox.mjs   # --headed for visible windows
+```
+
+Firefox has no CDP, so this one drives Firefox over WebDriver BiDi (`--remote-debugging-port`, Node's built-in WebSocket, no dependencies):
+
+- Installs a copy of the extension with the **derived Firefox manifest** as a temporary add-on (`webExtension.install`). The copy gets the same test-only `host_permissions: ["http://smoke.test/*"]`.
+- BiDi won't navigate a tab to a `moz-extension:` URL, so privileged calls run in the welcome page the extension opens on install. Evaluating script there needs `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1` (set for the child process only).
+- Profile prefs: `network.dns.localDomains` maps `smoke.test` to the loopback address (pages stay insecure contexts); HTTPS-First/Only off; a fixed extension UUID; `extensions.background.idle.timeout` lowered to 2 s so the event page can unload between clicks throughout the run.
+- Trusted clicks come from `input.performActions`; Firefox's "log in with credentials?" prompt is dismissed.
+- `SMOKE_SCREENSHOTS=<dir>` also saves the welcome, settings and panel pages as PNGs. BiDi can't capture extension pages, so for this the copy also gets `<all_urls>` (for `tabs.captureVisibleTab`). The pages then show broad site access, so use a run without it for check results.
+
+Result obtained on 2026-11-30, macOS (Apple Silicon), headless: **Firefox 161.0, 37/37 checks passed.** The same 28 routing checks as above, except that the worker-stop check becomes "routing continues after 6 s idle with a 2 s event-page timeout" and the context-menu check goes through the Settings page. Plus these Firefox checks: the add-on installs; the welcome page opens on install and names Firefox 140 (not Chrome and Edge); `chrome.*` returns promises; the copy holds its test host access; content scripts see no `storage.session`; the menu is off after install; the Settings note mentions no permission prompt; **Turn on right-click menu** (a trusted click) creates both items; **Change shortcuts** opens `about:addons`; after **New window** the user's window is back in front.
+
+Not covered on Firefox: the toolbar panel as a real panel (only rendered in a tab for screenshots), `activeTab`, the site-access prompt, real window focus (headless reports focus but shows no windows), browser restart.
+
+Also on 2026-11-30: Mozilla's add-on linter (`npx web-ext lint` on the unzipped Firefox package) reported 0 errors, 0 warnings, 0 notices.
 
 **Quick manual pass (user-reported, 2026-11-29, on the old UI before the redesign):** the user ran a short manual check on macOS and reported that it worked: loading unpacked, an A to B route set from the popup on an `https://` site via the toolbar click (`activeTab` path), granting site access from the popup (permission prompt) and revoking it from the browser's extension settings (routing stops), the options page rules table and buttons, and the focus / background-tab options. Browser and version were not recorded, and the individual rows in the checklist below were not filled in.
 
 **Still unverified in a real browser** (not exercised by the smoke test or the quick manual pass above):
 
-- The redesigned popup, settings and welcome pages by hand in a real browser session. They were only rendered headless in Chrome for Testing for screenshots (en, zh-TW, zh-CN, ja; light and dark; 360px popup, 1440px and 390px pages). Edge was not re-run after the redesign.
+- The redesigned popup, settings and welcome pages by hand in a real browser session. They were only rendered headless in Chrome for Testing for screenshots (en, zh-TW, zh-CN, ja; light and dark; 360px popup, 1440px and 390px pages). (Edge passed the automated smoke test after the redesign on 2026-11-30 but was not used for screenshots.)
 - Loss of temporary access after a cross-origin navigation, and reauthorization on reopening the popup.
 - Browser restart behavior.
 - Prerendering in a real browser (covered only by the Node content-script test).
@@ -137,6 +158,21 @@ Mark each manual Result cell Pass / Fail / Skipped, with browser version and OS 
 | 40 | Language switch | Settings → Language and defaults → **Language**: pick 繁體中文, then 简体中文, 日本語, English. After each choice check the popup, the Settings page, the welcome page, the toolbar icon tooltip (hover), the right-click menu items (enable the right-click menu first), and an in-page notice (e.g. close the destination window and click a link; or right-click a link on an unrouted page). | All of these switch to the chosen language without reloading the extension. The extension name on the extensions page and the shortcut descriptions at `chrome://extensions/shortcuts` do not change (they follow the browser language only). | Not run | Not run | Not covered |
 | 41 | Browser language follows a zh-TW browser | Start the browser with a Traditional Chinese UI (for example `--lang=zh-TW`, or the OS/browser language setting). Leave Language on **Browser language (…)**. Open the popup and Settings. Repeat with zh-HK or zh-CN if you can. | Traditional Chinese for zh-TW (also zh-HK, zh-MO, zh-Hant); Simplified for other zh; the Language list shows **Browser language (…)** naming the matched language. | Not run | Not run | Not covered |
 | 42 | Popup on a browser page hides the form | Open the popup on `chrome://extensions` / `edge://extensions`, a new-tab page, the web store and a `file://` page. Once, also with an existing route in another tab of the same window. | The state card says "This page can’t send links"; the setup form (window cards, **Start sending links**) is hidden; only existing routes are shown. | Not run | Not run | Not covered |
+
+## B2. Firefox manual checks
+
+Setup: build with `npm run package`, then in Firefox 140 or later open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → `dist/linkrelay-firefox-<version>.zip`. Serve the fixtures as in B. Run the routing rows of B in Firefox as well. These rows cover what's different:
+
+| # | Test | Steps | Expected result | Firefox | Automated smoke |
+|---|------|-------|-----------------|---------|-----------------|
+| F1 | Install | Load the zip. | A welcome tab opens and says it runs in Firefox 140 or later. No permission prompt appears. | Not run | Covered (welcome text) |
+| F2 | Toolbar panel and `activeTab` | On `http://localhost:8000/links.html` in Window A, click the LinkRelay icon. Pick Window B, **Start sending links**, click a link. | The panel works like in Chrome; the link opens in B, A stays put. | Not run | Not covered |
+| F3 | New window | In the panel click **New window**. | A new window opens; Firefox closes the panel; Window A comes back to the front. Click the icon again: the new window is already selected. | Not run | Partial (focus only, headless) |
+| F4 | Site access prompt | In the panel click **Always allow <host>**; later revoke it in `about:addons` → LinkRelay → Permissions. | Firefox asks once; after revoking, routing in that site stops after a reload. | Not run | Not covered |
+| F5 | Right-click menu | Settings → **Turn on right-click menu**. Right-click a link on a routed tab, and right-click the toolbar icon. Then **Turn off right-click menu**. | No prompt; both items appear and work; turning off removes them. | Not run | Covered (items created, not clicked) |
+| F6 | Shortcuts | Settings → **Change shortcuts**. Assign a key to **Pause or resume all routing**. | Opens Firefox's **Manage Extension Shortcuts**; the key toggles pause. | Not run | Partial (page opens) |
+| F7 | Event page idle | Set a route, leave Firefox idle for over a minute, click a routed link. | Routes as before. | Not run | Covered (2 s timeout) |
+| F8 | Private window | Open a private window and the panel there. | LinkRelay isn't available in private windows (`incognito: not_allowed`). | Not run | Not covered |
 
 ### Worker suspend and browser restart: how to
 

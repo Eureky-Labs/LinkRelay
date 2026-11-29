@@ -29,7 +29,9 @@ export function emptyState() {
     rules: {},
     labels: {},
     nextLabel: 1,
-    aliases: {}
+    aliases: {},
+    // The last window made with the panel's "New window"; the panel offers it first.
+    newWindowId: null
   };
 }
 
@@ -88,6 +90,7 @@ export function sanitizeState(raw) {
     }
   }
   state.nextLabel = Number.isInteger(raw.nextLabel) && raw.nextLabel > 0 ? raw.nextLabel : 1;
+  state.newWindowId = isId(raw.newWindowId) ? raw.newWindowId : null;
   if (raw.aliases && typeof raw.aliases === 'object') {
     for (const [k, v] of Object.entries(raw.aliases)) {
       const alias = sanitizeAlias(v);

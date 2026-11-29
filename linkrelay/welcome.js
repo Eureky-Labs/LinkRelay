@@ -1,7 +1,7 @@
 /* Welcome page (opened once, on install; also from the panel's "How it works"). */
 
 import { createTranslator } from './lib/i18n.js';
-import { $, loadLanguage, loadIconColor, translateDocument, fillLanguageSelect, bindLanguageSelect, fillVersionLine, reveal } from './lib/page.js';
+import { $, IS_FIREFOX, loadLanguage, loadIconColor, translateDocument, fillLanguageSelect, bindLanguageSelect, fillVersionLine, reveal } from './lib/page.js';
 import { decorateIcons } from './lib/icons.js';
 
 function applyLanguage(t, language) {
@@ -29,6 +29,8 @@ function setupDuo() {
 }
 
 async function main() {
+  // The supported-browsers line names the browser this build is for.
+  if (IS_FIREFOX) document.querySelector('[data-i18n="welcome.fact"]')?.setAttribute('data-i18n', 'welcome.factFirefox');
   try {
     const [language] = await Promise.all([loadLanguage(), loadIconColor()]);
     applyLanguage(createTranslator(language.locale), language);

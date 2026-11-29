@@ -28,6 +28,7 @@ It is reset on extension install, update or reload, and at browser startup. Rule
 - Your defaults for new routes: opening mode (new tab / reuse dedicated tab), switch to the new tab, and bring the destination window to the front. They are saved as soon as you change them on the Settings page.
 - Your language setting, under the key `uiLanguage`: one of `auto` (follow the browser language), `en`, `id`, `de`, `es`, `fr`, `it`, `pt-BR`, `ru`, `ja`, `ko`, `zh-CN` or `zh-TW`. It holds only that choice.
 - Your toolbar icon look, under the keys `iconColor` (`blue`, `ink`, `orange`, `teal`, `berry` or `violet`) and `iconStyle` (`tile` or `clear`). They hold only those choices.
+- Firefox only: whether the right-click menu is on, under the key `menuEnabled` (`true` or `false`). In Chrome and Edge the browser's permission records this instead.
 - The site allowlist and blocklist, if you use them: the list mode and the **host names you added** (for example `example.com`). Entries are reduced to the host name before saving, so a pasted URL's path, query or fragment is never stored. "Turn off on this site" in the popup stores the current page's host name, and only when you click it. The lists stay on this device until you remove entries or uninstall the extension; they are never synced or sent anywhere.
 
 ### Never stored
@@ -48,7 +49,7 @@ The extension requests no site access at install. The bundled fonts load from th
 
 ## Deleting your data
 
-Remove the extension from `chrome://extensions` or `edge://extensions`. This deletes everything it stored. To clear only the session data without removing it, use **Remove** / **Remove all routes**, or reload the extension.
+Remove the extension from `chrome://extensions`, `edge://extensions` or Firefox's `about:addons`. This deletes everything it stored. To clear only the session data without removing it, use **Remove** / **Remove all routes**, or reload the extension.
 
 ## Contact
 

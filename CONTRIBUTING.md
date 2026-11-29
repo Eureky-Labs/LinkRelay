@@ -18,7 +18,7 @@ LinkRelay exists to be focused and trustworthy, so a few things are not up for c
 
 Open an issue with:
 
-- the browser and version (`chrome://version` or `edge://version`) and your OS;
+- the browser and version (`chrome://version`, `edge://version` or Firefox's `about:support`) and your OS;
 - what you did, what you expected, and what happened;
 - the text of the popup's status card, and the badge you saw (`ON`, `!` or none).
 
@@ -60,7 +60,7 @@ npm run check   # must pass
 - Load the folder unpacked and try your change in a real browser. `linkrelay/TESTING.md` has the manual checklist, and `tests/browser/smoke.mjs` is an optional headless check.
 - Add or update tests in `linkrelay/tests/` for behavior changes.
 - Keep each pull request to one change, and say in the description what you tested by hand.
-- If you change permissions, stored data or what a page script can see, update `linkrelay/PRIVACY.md`, `linkrelay/SECURITY.md` and `CHROMEWEBSTORE.md` in the same pull request.
+- If you change permissions, stored data or what a page script can see, update `linkrelay/PRIVACY.md`, `linkrelay/SECURITY.md`, `CHROMEWEBSTORE.md` and `FIREFOX_ADDONS.md` in the same pull request. A manifest change also has to work in Firefox: `tools/firefox-manifest.mjs` derives the Firefox manifest, and `tests/firefox.test.js` checks it.
 
 ## License
 

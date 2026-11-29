@@ -12,7 +12,8 @@ import {
   readPreferences, writePreferences, SCOPES, MODES
 } from './state.js';
 import {
-  reconcileRegistrations, tabAccess, injectInto, originPatternFor, hasBroadAccess, httpOrigins
+  reconcileRegistrations, tabAccess, injectInto, originPatternFor, hasBroadAccess, httpOrigins,
+  menuPermission, menusApi, menuSwitchIsPermission, readMenuPref, writeMenuPref
 } from './permissions.js';
 import { createRouter } from './routing.js';
 import { statusText } from './messages.js';
@@ -267,7 +268,13 @@ export function createController(chrome) {
   }
 
   async function initialize() {
-    await safe(chrome.storage.session.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' }));
+    // Chrome and Edge open session storage to content scripts unless told not
+    // to. Firefox has no setAccessLevel, and never exposes session storage to
+    // content scripts, so there is nothing to restrict there. Check before
+    // calling: a missing method would throw here, before safe() could catch it.
+    if (typeof chrome.storage.session.setAccessLevel === 'function') {
+      await safe(chrome.storage.session.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' }));
+    }
     await safe(reconcileRegistrations(chrome));
     await safe(reconcileState());
     await applyIconColor();
@@ -377,15 +384,30 @@ export function createController(chrome) {
 
   // ------------------------------------------- context menu (FR-16)
 
-  async function menuGranted() {
-    return !!chrome.contextMenus &&
-      await safe(chrome.permissions.contains({ permissions: ['contextMenus'] }), false);
+  const MENU_PERMISSION = menuPermission(chrome);
+  // Chrome and Edge: holding the optional permission means the menu is on.
+  // Firefox: the permission is always held; a stored setting is the switch.
+  const MENU_SWITCH = menuSwitchIsPermission(chrome) ? 'permission' : 'setting';
+
+  async function menuEnabled() {
+    if (!menusApi(chrome)) return false;
+    if (!(await safe(chrome.permissions.contains({ permissions: [MENU_PERMISSION] }), false))) return false;
+    return MENU_SWITCH === 'permission' || await readMenuPref(chrome.storage.local);
+  }
+
+  /** Firefox only: turn the menu on or off (in Chrome and Edge the permission does this). */
+  async function setMenuEnabled(msg) {
+    if (MENU_SWITCH !== 'setting') return { ok: false, error: 'invalid-message' };
+    if (typeof msg.enabled !== 'boolean') return { ok: false, error: 'invalid-message' };
+    await writeMenuPref(chrome.storage.local, msg.enabled);
+    await ensureMenus();
+    return { ok: true, contextMenu: await menuEnabled() };
   }
 
   function createMenu(props) {
     return new Promise((resolve) => {
       try {
-        chrome.contextMenus.create(props, () => { void chrome.runtime.lastError; resolve(); });
+        menusApi(chrome).create(props, () => { void chrome.runtime.lastError; resolve(); });
       } catch {
         resolve();
       }
@@ -394,9 +416,10 @@ export function createController(chrome) {
 
   /** Idempotently (re)create the menu items when the optional permission is held. */
   async function ensureMenus() {
-    if (!chrome.contextMenus) return false;
-    await safe(chrome.contextMenus.removeAll());
-    if (!(await menuGranted())) return false;
+    const menus = menusApi(chrome);
+    if (!menus) return false;
+    await safe(menus.removeAll());
+    if (!(await menuEnabled())) return false;
     const t = await translator();
     await createMenu({
       id: MENU_OPEN_LINK,
@@ -411,7 +434,7 @@ export function createController(chrome) {
 
   async function onMenuClicked(info, tab) {
     await ready();
-    if (!info || !(await menuGranted())) return null;
+    if (!info || !(await menuEnabled())) return null;
     if (info.menuItemId === MENU_TOGGLE_PAUSE) return togglePause();
     if (info.menuItemId !== MENU_OPEN_LINK || !tab || !isId(tab.id)) return null;
     const result = await router.openLink(tab.id, info.linkUrl, info.frameUrl);
@@ -521,6 +544,7 @@ export function createController(chrome) {
       destinations: windows
         .filter((w) => w.id !== tab.windowId)
         .map((w) => describeWindow(w, state, focused && focused.id)),
+      newWindowId: windows.some((w) => w.id === state.newWindowId && w.id !== tab.windowId) ? state.newWindowId : null,
       site: await siteAccessInfo(tab),
       prefs,
       language: await languageInfo()
@@ -669,8 +693,18 @@ export function createController(chrome) {
   }
 
   async function createDestinationWindow() {
+    const before = await safe(chrome.windows.getLastFocused({ windowTypes: ['normal'] }));
     const win = await safe(chrome.windows.create({ type: 'normal', focused: false }));
     if (!win || !isId(win.id)) return { ok: false, error: 'create-window-failed' };
+    // Firefox ignores `focused: false`: the new window comes to the front and
+    // the panel closes with it. Put the user's window back in front. (Only
+    // then: in Chrome and Edge the panel is still open, and focusing its
+    // window would close it.) The reopened panel offers the new window first.
+    if (before && before.focused && isId(before.id) && before.id !== win.id) {
+      const now = win.focused ? win : await safe(chrome.windows.getLastFocused({ windowTypes: ['normal'] }));
+      if (now && now.id === win.id) await safe(chrome.windows.update(before.id, { focused: true }));
+    }
+    await store.mutate((state) => { state.newWindowId = win.id; });
     await assignLabels([win]);
     return { ok: true, windowId: win.id };
   }
@@ -724,7 +758,8 @@ export function createController(chrome) {
       broad: hasBroadAccess(all.origins),
       prefs: await readPreferences(chrome.storage.local),
       sites: await safe(sites.read(), emptySiteLists()),
-      contextMenu: await safe(chrome.permissions.contains({ permissions: ['contextMenus'] }), false),
+      contextMenu: await menuEnabled(),
+      menuSwitch: MENU_SWITCH,
       language: await languageInfo()
     };
   }
@@ -839,7 +874,7 @@ export function createController(chrome) {
     getPopupState, setRoute, setRuleEnabled, clearRoute, clearAll, setPaused,
     createDestinationWindow, setAlias, getOptionsState, setPreferences,
     setSiteMode, addSite, removeSite, setSiteForTab, getLanguage, setLanguage,
-    getIconColor, setIconColor, setIconStyle
+    getIconColor, setIconColor, setIconStyle, setMenuEnabled
   };
 
   // ------------------------------------------------------------ messages

@@ -4,17 +4,17 @@ This document describes the permissions, trust boundaries and known limits of Li
 
 ## Permissions and rationale
 
-Declared in `manifest.json`:
+Declared in `manifest.json` (the Firefox build's manifest differs only where noted below):
 
 | Permission | Why it is needed |
 | --- | --- |
 | `activeTab` | When the user opens the popup (toolbar click or Alt+Shift+L), the browser grants temporary access to the current tab. This lets the worker see that tab's URL and inject the content script, without any standing host permission. |
 | `scripting` | `chrome.scripting.executeScript` (inject the content script into an authorized tab) and `registerContentScripts` (register the content script for origins the user explicitly granted). |
 | `storage` | `storage.session` for session-only routing rules; `storage.local` for three non-sensitive defaults (opening mode, activate tab, focus window) and the site allowlist/blocklist (host names only). |
-| `optional_permissions`: `contextMenus` | Never granted at install. Requested only when you click **Enable context menu** on the options page (FR-16). It adds menu items and gives no access to page contents. A menu click grants `activeTab` for that tab, like opening the popup. Revoke it with **Disable context menu** or from the browser's extension details page. |
+| `optional_permissions`: `contextMenus` | Never granted at install. Requested only when you click **Enable context menu** on the options page (FR-16). It adds menu items and gives no access to page contents. A menu click grants `activeTab` for that tab, like opening the popup. Revoke it with **Disable context menu** or from the browser's extension details page. **Firefox:** the permission is called `menus`, and Firefox can't make it optional, so the Firefox build declares it in `permissions`. Firefox shows no install prompt for it and it gives no access to pages; the menu items are still created only after the user turns them on in Settings (stored as `menuEnabled`). |
 | `optional_host_permissions`: `http://*/*`, `https://*/*` | Never granted at install. Requested at runtime only on a user gesture, either for one origin pattern or, after an explicit "I understand" confirmation, for all HTTP(S) sites. Grants are extension-wide, not limited to the source window. |
 
-Explicitly **not** requested: `tabs`, `history`, `cookies`, `webRequest`, `debugger`, `nativeMessaging`, `unlimitedStorage`, `externally_connectable`, any mandatory `host_permissions`, and `contextMenus` as a mandatory permission (it is optional only).
+Explicitly **not** requested: `tabs`, `history`, `cookies`, `webRequest`, `debugger`, `nativeMessaging`, `unlimitedStorage`, `externally_connectable`, any mandatory `host_permissions`, and `contextMenus` as a mandatory permission (it is optional only; Firefox's `menus` is the one exception, explained above).
 
 ### Access check without the `tabs` permission
 
@@ -54,7 +54,7 @@ There are no inline scripts, no `eval`, no `new Function`, and no remote code. T
 
 ## Storage
 
-- `chrome.storage.session` holds routing state (see [PRIVACY.md](PRIVACY.md)). The worker sets its access level to `TRUSTED_CONTEXTS`, so content scripts cannot read it.
+- `chrome.storage.session` holds routing state (see [PRIVACY.md](PRIVACY.md)). The worker sets its access level to `TRUSTED_CONTEXTS`, so content scripts cannot read it. Firefox has no `setAccessLevel` and never exposes session storage to content scripts; the Firefox smoke test confirms a content script sees no `storage.session`.
 - `chrome.storage.local` holds only the three default preferences and the site allowlist/blocklist, which contains only host names you added. Entries are normalized to bare host names, so pasted URLs never leave their path or query behind.
 - `chrome.storage.sync` is never used. Link URLs, query strings, titles and click or browsing history are never stored.
 
@@ -69,7 +69,7 @@ There are no inline scripts, no `eval`, no `new Function`, and no remote code. T
 
 ## Static review is not a certification
 
-The code was written to a security-minded specification and covered by 96 automated unit and mock tests (including a static audit of the extension sources for network APIs, `eval`, `innerHTML`, `storage.sync`, console logging and remote URLs) and a headless real-browser smoke test (28 checks, Chrome for Testing 152 and Edge 158, macOS, using test-only host permissions). No independent security audit or penetration test has been done. A quick manual pass of the popup, `activeTab`, permission prompts and options page was reported working by the user (macOS, browser not recorded); the user also reported manual checks of the site lists and context menu done without failures; the full manual checklist, Windows and Linux have not been verified in a real browser (see the README "Verification status"). Do not treat the absence of known issues as proof that none exist.
+The code was written to a security-minded specification and covered by 117 automated unit and mock tests (including a static audit of the extension sources for network APIs, `eval`, `innerHTML`, `storage.sync`, console logging and remote URLs) and headless real-browser smoke tests (28 checks on Chrome for Testing 152 and Edge 158; 37 checks on Firefox 161; macOS, using test-only host permissions). No independent security audit or penetration test has been done. A quick manual pass of the popup, `activeTab`, permission prompts and options page was reported working by the user (macOS, browser not recorded); the user also reported manual checks of the site lists and context menu done without failures; the full manual checklist, Windows and Linux have not been verified in a real browser (see the README "Verification status"). Do not treat the absence of known issues as proof that none exist.
 
 ## Reporting issues
 

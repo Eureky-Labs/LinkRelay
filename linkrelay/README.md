@@ -1,15 +1,15 @@
 # LinkRelay
 
-A Manifest V3 extension for Chrome and Microsoft Edge (desktop) that routes ordinary link clicks from a source tab or window into another existing browser window. The source page stays unchanged: a plain left click on a link in Window A opens it in Window B instead.
+A Manifest V3 extension for Chrome, Microsoft Edge and Firefox (desktop) that routes ordinary link clicks from a source tab or window into another existing browser window. The source page stays unchanged: a plain left click on a link in Window A opens it in Window B instead.
 
 Everything runs locally. There is no backend, account, analytics, or network access of its own. See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
-> **Verification status:** see [Verification status](#verification-status). Automated mock tests and a headless real-browser smoke test (Chrome for Testing and Edge, macOS) exist. The smoke test was re-run on Chrome for Testing after the UI redesign; Edge was not. A quick manual pass (popup, `activeTab`, permission prompt, options page) was reported working by the user on the old UI. The redesigned popup, settings and welcome pages have not been checked by hand in a real browser, and the full manual checklist has not been run.
+> **Verification status:** see [Verification status](#verification-status). Automated mock tests and headless real-browser smoke tests (Chrome for Testing, Edge and Firefox, macOS) exist. The Firefox build has been checked only by its automated smoke test; nobody has used it by hand yet. The Chromium smoke test was re-run on Chrome for Testing and Edge after the UI redesign. A quick manual pass (popup, `activeTab`, permission prompt, options page) was reported working by the user on the old UI. The redesigned popup, settings and welcome pages have not been checked by hand in a real browser, and the full manual checklist has not been run.
 
 ## Requirements
 
-- Chrome or Microsoft Edge on desktop, version 116 or later (`minimum_chrome_version` is 116).
-- No build step, no runtime dependencies. The folder is loaded as-is.
+- Chrome or Microsoft Edge on desktop, version 116 or later (`minimum_chrome_version` is 116), or Firefox on desktop, version 140 or later (`strict_min_version` in the Firefox manifest). Firefox for Android is not supported: it has no windows to route between.
+- No build step, no runtime dependencies. Chrome and Edge load the folder as-is. Firefox needs a different `manifest.json`, which `npm run package` writes into the Firefox zip (see [Firefox](#firefox)).
 - Node.js 22 or later, only to run the tests (optional). The test script uses a glob pattern, which needs Node 21+.
 
 ## Install (Load unpacked)
@@ -27,6 +27,16 @@ The extension is installed manually from this folder (`linkrelay/`, the director
 1. Open `edge://extensions`.
 2. Turn on the **Developer mode** toggle (left pane or bottom of the page, depending on the Edge version).
 3. Click **Load unpacked** and select the `linkrelay` folder.
+
+### Firefox
+
+Firefox can't use `manifest.json` as it is: it has no extension service worker (it runs the same `background.js` as an event page), and it needs an add-on ID. `tools/firefox-manifest.mjs` derives the Firefox manifest, and `npm run package` builds the Firefox package with it (Node.js 22 or later).
+
+1. `cd linkrelay && npm run package`. This writes `dist/linkrelay-firefox-<version>.zip` at the repository root.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and select that zip.
+
+A temporary add-on is removed when Firefox quits. Release Firefox installs permanent add-ons only when Mozilla has signed them, which happens on addons.mozilla.org (see `FIREFOX_ADDONS.md` at the repository root). After changing the source, rebuild and click **Reload** on the add-on in `about:debugging`.
 
 ### Pin the toolbar icon
 
@@ -102,12 +112,12 @@ Separately, a link from a public page to a **local-network address** (`localhost
 
 ## Context menu (optional)
 
-Off by default. On the Settings page, **Right-click menu and shortcuts → Right-click menu → Turn on right-click menu** asks the browser for the optional "context menus" permission. Once granted:
+Off by default. On the Settings page, **Right-click menu and shortcuts → Right-click menu → Turn on right-click menu** asks the browser for the optional "context menus" permission. Firefox can't make that permission optional, so the Firefox build holds `menus` from install (Firefox shows no prompt for it, and it gives no access to pages). There the button only switches the menu on, a setting stored as `menuEnabled` in `chrome.storage.local`. Once it's on:
 
 - Right-click a link → **Open link in the route’s window**. The link opens in the destination window of the route that applies to the current tab (tab route, else window route), with the same checks as a routed click: pause, the site lists, site access, the local-network guard, and the destination window still existing. Links in iframes work through this menu (normal clicks route only in the top frame). If the link cannot be sent, nothing opens and the page shows a short notice explaining why.
 - Right-click the toolbar icon → **Pause or resume all routing**.
 
-**Turn off right-click menu** removes the permission again. The keyboard shortcuts are described under [Pause and resume](#pause-and-resume).
+**Turn off right-click menu** removes the permission again (in Firefox, switches the menu off). The keyboard shortcuts are described under [Pause and resume](#pause-and-resume).
 
 ## Resetting rules
 
@@ -119,7 +129,7 @@ Off by default. On the Settings page, **Right-click menu and shortcuts → Right
 
 - The **Pause all** / **Resume** button in the popup header (also on the Settings page) stops all routing without deleting routes. While paused, the popup state card offers **Resume**.
 - **Alt+Shift+L** opens the popup (the `_execute_action` command; Alt+Shift+L is the suggested default and may be changed or conflict with other shortcuts).
-- The command **Pause or resume all routing** has no default key. Assign one at `chrome://extensions/shortcuts` or `edge://extensions/shortcuts`.
+- The command **Pause or resume all routing** has no default key. Assign one at `chrome://extensions/shortcuts` or `edge://extensions/shortcuts`, or in Firefox at `about:addons` → gear menu → **Manage Extension Shortcuts**. The **Change shortcuts** button on the Settings page opens the right one.
 
 ## Rule precedence
 
@@ -133,7 +143,7 @@ Rules are removed or invalidated automatically when their source tab/window clos
 
 ## Updating manually
 
-There is no auto-updater. To update: replace the files in the folder, then click **Reload** on the extension's card in `chrome://extensions` or `edge://extensions`. Routes must be reconfigured afterwards, and site permissions you granted stay with the extension.
+There is no auto-updater. To update: replace the files in the folder, then click **Reload** on the extension's card in `chrome://extensions` or `edge://extensions` (in Firefox: rebuild the zip and load it again in `about:debugging`). Routes must be reconfigured afterwards, and site permissions you granted stay with the extension.
 
 ## Running tests
 
@@ -150,6 +160,7 @@ There is also a dev-only real-browser smoke test (`tests/browser/smoke.mjs`, no 
 
 ```sh
 CHROME_PATH="/path/to/Google Chrome for Testing" node tests/browser/smoke.mjs   # add --headed for a visible window
+FIREFOX_PATH=/Applications/Firefox.app/Contents/MacOS/firefox node tests/browser/smoke-firefox.mjs   # Firefox, over WebDriver BiDi
 ```
 
 See [TESTING.md](TESTING.md) for what is covered and for the manual browser checklist.
@@ -159,7 +170,7 @@ See [TESTING.md](TESTING.md) for what is covered and for the manual browser chec
 ```text
 linkrelay/
 ├── manifest.json        MV3 manifest (permissions, CSP incl. font-src 'self', commands)
-├── background.js         service worker entry; registers listeners synchronously
+├── background.js         service worker entry (event page in Firefox); registers listeners synchronously
 ├── content.js            top-frame content script (classic script, inert until handshake)
 ├── popup.html/.js        toolbar popup
 ├── options.html/.js      Settings page: language, defaults, routes, window names, site access, site lists, menu
@@ -172,7 +183,7 @@ linkrelay/
 │   ├── routing.js        validation and dispatch to the destination window
 │   ├── state.js          rule schema, rule selection, serialized session store
 │   ├── sites.js          site allowlist/blocklist, local-network guard
-│   ├── permissions.js    host access checks, content-script registration, injection
+│   ├── permissions.js    host access checks, content-script registration, injection, menu permission
 │   ├── eligibility.js    click and URL eligibility (shared by content script and worker)
 │   ├── messages.js       user-facing status and error text
 │   ├── i18n.js           translation runtime and language setting
@@ -181,8 +192,8 @@ linkrelay/
 │   ├── icons.js          Lucide UI icons (via better-icons), built with createElementNS
 │   └── locales/          12 dictionaries: en, id, de, es, fr, it, pt-BR, ru, ja, ko, zh-CN, zh-TW
 ├── icons/                "Depth Pass / Landing" mark (designed in OpenDesign): colors/<color>/ tile*.svg and clear*.svg in six colorways, rendered PNGs; icon-*.png = blue tile for the manifest
-├── tests/                Node tests, browser/smoke.mjs (real-browser smoke test), fixtures/ (HTML pages for manual testing)
-├── tools/                render-icons.mjs (SVG -> PNG via a Chromium binary, CHROME_PATH); static checks
+├── tests/                Node tests, browser/smoke.mjs and smoke-firefox.mjs (real-browser smoke tests), fixtures/ (HTML pages for manual testing)
+├── tools/                render-icons.mjs (SVG -> PNG via a Chromium binary, CHROME_PATH); static checks; package.mjs (both store zips); firefox-manifest.mjs
 ├── README.md  SECURITY.md  PRIVACY.md  TESTING.md  LICENSE   (LICENSE: GNU GPL v3.0)
 ```
 
@@ -223,6 +234,14 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 - **Bring that window to the front** uses `chrome.windows.update({focused: true})`. OS window managers (notably macOS Spaces and Windows focus-stealing prevention) may ignore it or behave differently. Reported working on macOS in the quick manual pass; not checked with Spaces, other OSes or full-screen windows.
 - A new destination window is created with `windows.create({focused: false})`; some platforms may still focus it.
 
+**Firefox differences**
+
+- **New window.** Firefox ignores `windows.create({ focused: false })`, so a window made with the panel's **New window** comes to the front and the panel closes. LinkRelay brings your window back to the front, and the next time you open the panel the new window is already selected: click **Start sending links** to finish.
+- **Right-click menu permission.** `menus` is held from install instead of being optional (see [Context menu](#context-menu-optional)).
+- **Session storage.** Chrome and Edge are told to keep `storage.session` away from content scripts (`setAccessLevel`). Firefox has no such call and never exposes session storage to content scripts, so the routes are private there too. The Firefox smoke test checks this.
+- **Background.** The same `background.js` runs as an event page instead of a service worker. Firefox unloads it when idle and starts it again on the next event, as Chrome does with the worker.
+- **Not supported:** Firefox for Android (no windows API).
+
 **Internals**
 
 - Request-ID de-duplication is in memory only (the worker stays alive while a message is in flight).
@@ -231,8 +250,9 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 ## Verification status
 
-- **Automated Node suite:** 106 tests (`npm test`) pass on Node 24.22.3. They run against a fake `chrome` API; the content-script tests run the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM. They include `tests/i18n.test.js`: dictionary completeness and placeholders, locale matching, the language setting, the localized badge tooltip, menus and in-page notices, and the toolbar icon color and background setting.
-- **Automated real-browser smoke test** (`tests/browser/smoke.mjs`), macOS (Apple Silicon), headless. Re-run on 2026-11-29 after the UI redesign: Chrome for Testing 152.0.7977.75, 28/28 checks passed. **Edge was not re-run after the redesign;** the earlier result (Microsoft Edge 158.0.4370.45, 28/28 checks passed) is from before it. It covers basic A to B routing, `target=_blank`, ineligible clicks staying native, reuse of the dedicated tab, pause/resume, the site blocklist (add and remove), a loopback link not being routed, both context-menu items being created when the permission is held, same-origin reload, routing after the service worker was stopped, a window rule, and a closed destination (native fallback, badge `!`). Test-only deviation: the copy of the extension under test gets `host_permissions: ["http://smoke.test/*"]` and the `contextMenus` permission pre-granted, because permission prompts and toolbar clicks cannot be automated. So it exercises the persistent-site-access path (registered content scripts plus `executeScript`) but **not** `activeTab`, permission prompts, or the popup and options page UI.
+- **Automated Node suite:** 117 tests (`npm test`) pass on Node 24.22.3, including `tests/firefox.test.js` (the derived Firefox manifest, and the controller with Firefox's API differences). They run against a fake `chrome` API; the content-script tests run the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM. They include `tests/i18n.test.js`: dictionary completeness and placeholders, locale matching, the language setting, the localized badge tooltip, menus and in-page notices, and the toolbar icon color and background setting.
+- **Automated real-browser smoke test** (`tests/browser/smoke.mjs`), macOS (Apple Silicon), headless. Re-run on 2026-11-30 after the UI redesign and the Firefox changes: Chrome for Testing 152.0.7977.75 and Microsoft Edge 158.0.4370.45, 28/28 checks passed on each. It covers basic A to B routing, `target=_blank`, ineligible clicks staying native, reuse of the dedicated tab, pause/resume, the site blocklist (add and remove), a loopback link not being routed, both context-menu items being created when the permission is held, same-origin reload, routing after the service worker was stopped, a window rule, and a closed destination (native fallback, badge `!`). Test-only deviation: the copy of the extension under test gets `host_permissions: ["http://smoke.test/*"]` and the `contextMenus` permission pre-granted, because permission prompts and toolbar clicks cannot be automated. So it exercises the persistent-site-access path (registered content scripts plus `executeScript`) but **not** `activeTab`, permission prompts, or the popup and options page UI.
+- **Automated Firefox smoke test** (`tests/browser/smoke-firefox.mjs`), macOS (Apple Silicon), headless, 2026-11-30: Firefox 161.0, 37/37 checks passed. It runs the same routing checks as the Chrome test over WebDriver BiDi, installs the Firefox package's manifest as a temporary add-on, and also checks that `chrome.*` returns promises in Firefox, that content scripts can't read session storage, that the welcome page names Firefox, that the menu is off after install and the Settings button turns it on, that **Change shortcuts** opens Firefox's shortcut manager, that **New window** leaves the user's window in front, and that routing continues after the event page has been idle past its (lowered) timeout. Same test-only deviation: `host_permissions: ["http://smoke.test/*"]` in the copy under test. Mozilla's linter (`web-ext lint`) reports no errors, warnings or notices for the Firefox package. Firefox renders the panel, settings and welcome pages correctly in headless screenshots (zh-TW, dark).
 - **Quick manual pass (user-reported, 2026-11-29, macOS, browser/version not recorded; done on the old UI, before the redesign):** the user reported that a short manual check worked: loading unpacked, an A to B route set from the popup via the toolbar click (`activeTab` path), the permission prompt for site access and revocation in the browser's extension settings, the options page, and the focus / background-tab options. The full manual checklist rows were not filled in.
 - **Redesigned UI, rendered but not hand-checked:** the popup, settings and welcome pages were rendered headless in Chrome for Testing for screenshots (en, zh-TW, zh-CN, ja; light and dark; 360px popup, 1440px and 390px pages).
 - **Still unverified in a real browser:**
@@ -241,6 +261,7 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
   - browser restart behavior and prerendering;
   - SPA, shadow DOM, iframe and SSO sites;
   - which branded browser the manual pass used; Chrome and Edge not each confirmed manually;
+  - Firefox by hand: the toolbar panel itself (rendered only as a tab), `activeTab`, the site-access prompt, and the **New window** flow with real window focus (the headless test checks only which window reports focus);
   - Windows and Linux;
   - nothing beyond the above for FR-13 / FR-16: manual checks #35–38 (site blocklist in the popup, allowlist mode, local-network link, context menu) were reported done by the user on 2026-11-29 with no failures reported (macOS, browser not recorded; result cells not filled in).
 - Use the manual checklist in [TESTING.md](TESTING.md) to verify, and record results there. The manual Result cells there are still "Not run".
