@@ -1,0 +1,167 @@
+/* LinkRelay store screenshots. Everything is scoped under .lrs. */
+
+.lrs-set { display: grid; gap: 40px; }
+.lrs-set > div { width: 1280px; margin-inline: auto; }
+
+.lrs {
+  & .ss-stage {
+    --g: 64px;
+    overflow: hidden;
+    border-radius: 0;
+    /* A pale wash of the brand blue with LinkRelay's graph-paper grid */
+    background-color: #e9effb;
+    background-image:
+      linear-gradient(rgba(29, 74, 192, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29, 74, 192, 0.05) 1px, transparent 1px),
+      linear-gradient(180deg, #e6eefc 0%, #eef2fa 100%);
+    background-size: 32px 32px, 32px 32px, 100% 100%;
+    background-position: -1px -1px, -1px -1px, 0 0;
+  }
+
+  /* ------------------------------------------------------------ copy */
+  .lrs-copy {
+    position: absolute;
+    left: var(--g);
+    top: 56px;
+    display: grid;
+    gap: 12px;
+  }
+  .lrs-h {
+    color: #16161a;
+    font-size: 50px;
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .lrs-sub {
+    text-wrap: balance;
+    color: #4a4a52;
+    font-size: 22px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+
+  /* ------------------------------------------------------- window names */
+  .lrs-label {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #2b2b31;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  /* The popup's own window glyph */
+  .lrs-label__glyph {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--lr-ink);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: var(--lr-shadow-xs), 0 0 0 1px var(--lr-line);
+  }
+  .lrs-label__glyph[data-to] {
+    background: var(--lr-accent-soft);
+    color: var(--lr-accent-text);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--lr-accent) 30%, transparent);
+  }
+
+  /* ------------------------------------------------------ browser chrome */
+  .ss-window {
+    box-shadow: 0 0 0 1px rgba(16, 24, 48, 0.08), 0 2px 6px rgba(16, 24, 48, 0.06), 0 24px 56px rgba(16, 24, 48, 0.14);
+  }
+  .ss-window__body { background: #fff; }
+  .lrs-tools { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; }
+  .lrs-tool {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    color: #5f6368;
+  }
+  .lrs-tool svg { width: 16px; height: 16px; }
+
+  /* Tab title and Chrome's close button, one inset at both ends */
+  .ss-window__tab-label { flex: 1; min-width: 0; }
+  .lrs-tab { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .lrs-tab__title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .lrs-tab__x { flex: none; width: 12px; height: 12px; color: #7a7a82; stroke-width: 2.2; }
+
+  /* ----------------------------------------------------- the reading list */
+  .lrs-page { padding: 30px 28px; }
+  .lrs-page__head { display: grid; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--lr-line); }
+  .lrs-page__title { color: var(--lr-ink); font-size: 24px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+  .lrs-links { display: grid; }
+  .lrs-link {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f3;
+  }
+  .lrs-link__title {
+    color: #1a56c9;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .lrs-link[data-hot] .lrs-link__title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .lrs-link__line { display: flex; align-items: center; height: 21px; }
+
+  /* ---------------------------------------------------------- the popup */
+  .lrs-popup {
+    position: absolute;
+    top: 4px;
+    right: 66px;
+    z-index: 2;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.08), 0 18px 44px rgba(16, 24, 48, 0.2);
+  }
+}
+
+/* -------------------------------------------------------------- overview */
+.lrs-ov {
+  .lrs-label--1 { left: var(--g); top: 170px; }
+  .lrs-w1 { position: absolute; left: var(--g); top: 212px; width: 680px; height: 700px; z-index: 1; }
+
+  .lrs-label--2 { left: 776px; top: 170px; }
+  .lrs-w2 { position: absolute; left: 776px; top: 212px; width: 440px; height: 700px; }
+
+  /* New tabs are added at the end of the strip and become the active one */
+  .lrs-w2 .ss-window__tab { width: 118px; }
+
+  /* The relay: one dashed accent line with its head at Window 2 */
+  .lrs-flow { --ss-accent: #2f6fed; }
+  .lrs-flow path { stroke-width: 2px; }
+  .lrs-w2 .ss-window__tab[data-active] { background: transparent; color: var(--ss-text-faint); }
+  .lrs-w2 .ss-window__tab[data-active] .ss-window__favicon { background: var(--ss-ink-4); }
+  .lrs-w2 .ss-window__tab:last-child { background: var(--ss-chrome); color: var(--ss-text-strong); }
+  .lrs-w2 .ss-window__tab:last-child .ss-window__favicon { background: var(--ss-accent); }
+
+  .lrs-article { display: grid; gap: 14px; padding: 30px 32px; justify-items: start; }
+  .lrs-article__title { color: var(--lr-ink); font-size: 30px; font-weight: 650; line-height: 1.15; letter-spacing: -0.025em; }
+  .lrs-article__by { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .lrs-article__body { display: grid; gap: 11px; width: 100%; margin-top: 10px; }
+}
+
+/* ----------------------------------------------------------------- setup */
+.lrs-su {
+  /* Copy in the left column, centered on the stage's height, on the set's 64px gutter */
+  .lrs-copy--side { top: 50%; left: var(--g); width: 340px; gap: 20px; transform: translateY(-50%); }
+  .lrs-copy--side .lrs-h { font-size: 50px; line-height: 1.06; white-space: normal; }
+  .lrs-copy--side .lrs-sub { font-size: 23px; }
+
+  /* The window at true size on the same gutter, top and right, off the
+     bottom: 744 wide, wider than the 736 of it that shows; the popup, whole,
+     ends 68px above the stage's foot */
+  .lrs-zoom { position: absolute; top: var(--g); right: var(--g); }
+  .lrs-w1--su { width: 744px; height: 760px; }
+}

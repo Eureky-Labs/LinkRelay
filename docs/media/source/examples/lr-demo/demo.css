@@ -1,0 +1,467 @@
+/* LinkRelay core-flow demo. Everything is scoped under .lr-demo; the
+   desktop (.lr-world) is laid out in "world" px and drawn at 0.72. */
+
+.lr-demo {
+  & .ss-stage {
+    overflow: hidden;
+    border-radius: 0;
+    --ss-ground-radius: 0;
+    background: var(--lr-bg);
+  }
+
+  .lr-ground {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lr-world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+  }
+
+  /* ------------------------------------------------------------ windows */
+
+  .lr-win {
+    position: absolute;
+    height: 820px;
+  }
+
+  .lr-w1 {
+    left: 34px;
+    top: 34px;
+    width: 724px;
+    z-index: 2;
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .lr-w2 {
+    left: 612px;
+    top: 96px;
+    width: 687px;
+    z-index: 1;
+    box-shadow: var(--ss-shadow-window);
+  }
+
+  /* Window 2's left edge sits behind Window 1, where Chrome keeps its
+     reload and home buttons; the address field starts where Window 2 comes
+     into view, so the address reads whole */
+  .lr-w2 .ss-window__nav + .ss-window__url {
+    margin-left: 120px;
+  }
+
+  .lr-win .ss-window__body {
+    background: var(--ss-surface);
+  }
+
+  .lr-win .ss-window__url {
+    font-size: 12px;
+  }
+
+  /* Tabs: one geometry in em of the tab's own type, shared with the flyer */
+  .lr-win .ss-window__tab {
+    flex: none;
+    width: 11.84em;
+    padding: 0;
+    gap: 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .lr-win .ss-window__favicon {
+    display: none;
+  }
+
+  .lr-win .ss-window__tab-label {
+    display: flex;
+    flex: 1;
+    height: 100%;
+  }
+
+  .lr-tab,
+  .lr-chip-fly {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.72em;
+    box-sizing: border-box;
+    padding: 0 0.8em;
+  }
+
+  .lr-tab {
+    width: 11.84em;
+    height: 100%;
+  }
+
+  .lr-tab__fav {
+    flex: none;
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 0.24em;
+    background: var(--ss-ink-4);
+  }
+
+  .lr-tab__fav[data-site] {
+    background: #1b8a8f;
+  }
+
+  .lr-tab__label {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .lr-tab__label > .ss-bar {
+    vertical-align: middle;
+  }
+
+  .lr-tab__x {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.28em;
+    height: 1.28em;
+    border-radius: 50%;
+    color: var(--ss-text-faint);
+    transition: background-color 120ms ease;
+  }
+
+  .lr-tab__x svg {
+    width: 0.88em;
+    height: 0.88em;
+    stroke-width: 2.2;
+  }
+
+  .lr-tab__x[data-hover] {
+    background: var(--ss-ink-3);
+  }
+
+  /* Window 2's new tab: its slot opens while the link travels, the tab
+     takes over (active) the frame the flyer lands, and closes on its x */
+  .lr-w2 .ss-window__tab:has(.lr-tab--new) {
+    width: 0;
+    overflow: hidden;
+    transition: width 260ms cubic-bezier(0.4, 0, 0.2, 1) 120ms, background-color 150ms ease, color 150ms ease;
+  }
+
+  .lr-w2[data-slot] .ss-window__tab:has(.lr-tab--new) {
+    width: 11.84em;
+    transition: width 420ms cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0s, color 0s;
+  }
+
+  .lr-tab--new {
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+
+  .lr-w2[data-landed] .lr-tab--new {
+    opacity: 1;
+    transition: none;
+  }
+
+  /* Window 2 opens on its third tab, Trip plan; the new tab takes over */
+  .lr-w2 .ss-window__tab[data-active] {
+    background: transparent;
+    color: var(--ss-text-faint);
+  }
+
+  .lr-w2:not([data-landed]) .ss-window__tab:has(.lr-tab--start) {
+    background: var(--ss-chrome);
+    color: var(--ss-text-strong);
+  }
+
+  .lr-win .ss-window__tab {
+    color: var(--ss-text-faint);
+  }
+
+  .lr-w1 .ss-window__tab[data-active] {
+    color: var(--ss-text-strong);
+  }
+
+  .lr-w1 .ss-window__tab[data-active] .lr-tab__fav,
+  .lr-w2:not([data-landed]) .lr-tab--start .lr-tab__fav,
+  .lr-w2[data-landed] .lr-tab--new .lr-tab__fav,
+  .lr-chip-fly .lr-tab__fav {
+    background: var(--lr-accent);
+  }
+
+  .lr-tab__fav {
+    transition: background-color 150ms ease;
+  }
+
+  .lr-w2[data-landed] .ss-window__tab:has(.lr-tab--new) {
+    background: var(--ss-chrome);
+    color: var(--ss-text-strong);
+  }
+
+  /* Toolbar: the extension's button, the extensions menu, Chrome's menu */
+  .lr-tools {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    margin-left: 4px;
+  }
+
+  .lr-tool {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    color: var(--lr-muted);
+  }
+
+  .lr-tool svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* ---------------------------------------------- Window 1: reading list */
+
+  .lr-page--list {
+    padding: 48px 36px 0;
+  }
+
+  .lr-list-head {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    padding: 0 12px 30px;
+  }
+
+  .lr-list-title {
+    color: var(--lr-ink);
+    font: 650 28px/1.2 var(--ss-font);
+    letter-spacing: -0.02em;
+  }
+
+  .lr-list {
+    display: grid;
+  }
+
+  .lr-item {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    padding: 17px 12px;
+  }
+
+  /* A hairline between links, inset to the words */
+  .lr-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12px;
+    right: 12px;
+    height: 1px;
+    background: var(--lr-line);
+  }
+
+  .lr-item__title {
+    color: var(--lr-accent-text);
+    font: 500 16px/1.3 var(--ss-font);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 150ms ease;
+  }
+
+  .lr-item__title[data-hover] {
+    text-decoration-color: currentColor;
+  }
+
+  .lr-line {
+    display: flex;
+    align-items: center;
+  }
+
+  .lr-line--title {
+    height: 20.8px;
+  }
+
+  .lr-line--meta {
+    height: 16.9px;
+  }
+
+  /* Bars sit where the words' ink would, so the pitch matches the real row */
+  .lr-line--title .ss-bar {
+    transform: translateY(1px);
+  }
+
+  .lr-line--meta .ss-bar {
+    transform: translateY(-1px);
+  }
+
+  /* --------------------------------------- Window 2: the page, swapped */
+
+  .lr-page--w2 {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 200ms ease, transform 200ms ease;
+    will-change: transform;
+  }
+
+  .lr-page--w2[data-show] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lr-col {
+    position: absolute;
+    top: 38px;
+    left: 200px;
+    display: grid;
+    justify-items: start;
+    width: 420px;
+  }
+
+  .lr-para {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    margin-top: 26px;
+  }
+
+  .lr-art__site {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+
+  .lr-art__title {
+    margin-top: 14px;
+    max-width: 100%;
+    color: var(--lr-ink);
+    font: 650 30px/1.2 var(--ss-font);
+    letter-spacing: -0.02em;
+  }
+
+  .lr-art__by {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .lr-art__avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ss-ink-3);
+  }
+
+  /* ------------------------------------------------------------- popup */
+
+  .lr-pop {
+    padding: 0;
+    border-radius: 12px;
+    --ss-popover-bg: var(--lr-bg);
+    --ss-popover-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07), 0 2px 8px rgba(16, 16, 24, 0.08), 0 14px 36px rgba(16, 16, 24, 0.16);
+  }
+
+  .lr-panelbox {
+    width: 332px;
+  }
+
+  /* The popup's columns never grow past the popup for a long line */
+  .lr-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lr-state {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .lr-morph {
+    position: relative;
+    transition: height 340ms cubic-bezier(0.25, 0.8, 0.25, 1) 60ms;
+  }
+
+  .lr-morph > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .lr-morph__form {
+    transition: opacity 140ms ease, visibility 0s;
+  }
+
+  .lr-morph[data-on] .lr-morph__form {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 120ms ease, visibility 0s 120ms;
+  }
+
+  .lr-morph__sum {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 140ms ease, visibility 0s 140ms;
+  }
+
+  .lr-morph[data-on] .lr-morph__sum {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 220ms ease 80ms, visibility 0s 80ms;
+  }
+
+  .lr-dest,
+  .lr-tbicon__badge {
+    will-change: transform;
+  }
+
+  .lr-dest[data-pressed] {
+    transform: scale(0.99);
+    transition-duration: 90ms;
+  }
+
+  /* -------------------------------------------------- the link, flying */
+
+  /* The link lifts off as an opaque tab-shaped chip laid over its own words
+     (so they never show twice), then settles into the active tab's look */
+  .lr-chip-fly {
+    width: 100%;
+    height: 100%;
+    border-radius: 0.64em;
+    background: #fff;
+    color: var(--lr-ink);
+    font-weight: 500;
+  }
+
+  .ss-fly[data-go] .lr-chip-fly {
+    animation: lr-chip 900ms linear both;
+  }
+}
+
+/* The link lifts off as a white chip, then settles into the active tab's
+   look over the last third of the flight */
+@keyframes lr-chip {
+  0% {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 2px 6px -2px rgba(16, 16, 24, 0.16);
+    border-radius: 0.64em;
+  }
+  24% {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 10px 24px -6px rgba(16, 16, 24, 0.22);
+  }
+  66% {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 10px 24px -6px rgba(16, 16, 24, 0.22);
+    border-radius: 0.64em;
+  }
+  100% {
+    background: #fff;
+    color: #1d1d1f;
+    box-shadow: 0 0 0 0 rgba(16, 16, 24, 0);
+    border-radius: 0.64em 0.64em 0 0;
+  }
+}

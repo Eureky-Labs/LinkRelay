@@ -1,0 +1,283 @@
+/* LinkRelay welcome hero. Scoped under .lr-welcome; tokens from linkrelay-shared/look.css. */
+.lr-welcome {
+  & .ss-stage {
+    --lrw-site: #d9822b;
+    --lrw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    overflow: hidden;
+    /* The video is a plain rectangle; the page rounds it (28px, like .duo) */
+    border-radius: 0;
+    /* The welcome page's .duo plate, kept as the stage's own ground */
+    background: linear-gradient(135deg, #d9e6ff 0%, #e9eefb 45%, #fde6d2 100%);
+  }
+
+  /* ---------------------------------------------------------------- windows */
+  .lrw-w2 {
+    position: absolute;
+    left: 112px;
+    top: 32px;
+    width: 440px;
+    height: 420px;
+    box-shadow: var(--ss-shadow-window);
+  }
+
+  .lrw-w1 {
+    position: absolute;
+    left: 32px;
+    top: 184px;
+    width: 288px;
+    height: 280px;
+    z-index: 2;
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  .lrw-page {
+    position: relative;
+    margin: 0;
+    background: var(--ss-surface);
+  }
+
+  /* fieldnotes.blog's favicon, wherever its pages are open */
+  .lrw-w1 .ss-window__favicon,
+  .lrw-w2 .ss-window__tab:nth-child(n + 3) .ss-window__favicon {
+    background: var(--lrw-site);
+  }
+  .lrw-w2 .ss-window__tab:nth-child(2) .ss-window__favicon {
+    background: #4f9a74;
+  }
+
+  /* Chrome's tab: favicon, title, and its close button at the far end,
+     shown on the active tab only, as Chrome does once tabs are narrow */
+  .ss-window__tab {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .ss-window__tab-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .lrw-tab__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .lrw-tab__x {
+    flex: none;
+    color: var(--ss-text-faint);
+    transition: opacity 160ms ease;
+  }
+  .lrw-w2 .ss-window__tab .lrw-tab__x {
+    opacity: 0;
+  }
+  .lrw-w2[data-active="0"] .ss-window__tab:nth-child(2) .lrw-tab__x,
+  .lrw-w2[data-active="1"] .ss-window__tab:nth-child(3) .lrw-tab__x,
+  .lrw-w2[data-active="2"] .ss-window__tab:nth-child(4) .lrw-tab__x {
+    opacity: 1;
+  }
+
+  /* --------------------------------------------------- Window 2's tab strip */
+  .lrw-w2 .ss-window__tab {
+    position: relative;
+    flex: none;
+    width: 104px;
+    padding: 0 8px;
+    background: transparent;
+    color: var(--ss-text-faint);
+    transition:
+      width 420ms var(--lrw-ease),
+      padding 420ms var(--lrw-ease),
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .lrw-w2[data-active="0"] .ss-window__tab:nth-child(2),
+  .lrw-w2[data-active="1"] .ss-window__tab:nth-child(3),
+  .lrw-w2[data-active="2"] .ss-window__tab:nth-child(4) {
+    background: var(--ss-chrome);
+    color: var(--ss-text-strong);
+  }
+
+  /* A new tab's slot: closed, it takes no room (its 2px of strip gap is
+     invisible, at the strip's end) */
+  .lrw-w2[data-t1="closed"] .ss-window__tab:nth-child(3),
+  .lrw-w2[data-t2="closed"] .ss-window__tab:nth-child(4) {
+    width: 0;
+    padding: 0;
+    transition:
+      width 300ms 100ms var(--lrw-ease),
+      padding 300ms 100ms var(--lrw-ease),
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  /* Its favicon and title show from the frame the flyer hands over; they fade
+     out before the tab closes */
+  .lrw-w2 .ss-window__tab > * {
+    transition: none;
+  }
+  .lrw-w2:not([data-l1]) .ss-window__tab:nth-child(3) > *,
+  .lrw-w2:not([data-l2]) .ss-window__tab:nth-child(4) > * {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 120ms ease, visibility 0s linear 120ms;
+  }
+
+  /* -------------------------------------------------------------- the flyer */
+  /* The flyer's box at the link's size (K = 13.5/11); the tab inside is drawn
+     at tab size and scaled up to it, so Fly shrinks it back to exactly a tab */
+  .lrw-chip-box {
+    flex: none;
+    width: calc(104px * 13.5 / 11);
+    height: calc(30px * 13.5 / 11);
+  }
+  .lrw-chip {
+    transform-origin: 0 0;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    width: 104px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: var(--ss-chrome);
+    /* It buds in the link's blue and takes the tab's ink as it settles */
+    color: var(--lr-accent-text);
+    font-size: 11px;
+    box-shadow: var(--ss-shadow-lift);
+    transition: border-radius 300ms ease, box-shadow 300ms ease, color 300ms ease;
+  }
+  .ss-fly[data-go] .lrw-chip {
+    border-radius: 8px 8px 0 0;
+    box-shadow: none;
+    color: var(--ss-text-strong);
+    transition-delay: 560ms;
+  }
+  .lrw-chip__favicon {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--lrw-site);
+  }
+  .lrw-chip__label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .lrw-chip .lrw-tab__x {
+    color: var(--ss-text-faint);
+  }
+
+  /* --------------------------------------------- Window 1: fieldnotes.blog */
+  .lrw-front {
+    padding: 16px 16px 0;
+  }
+  .lrw-kicker {
+    color: var(--ss-text-faint);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .lrw-story {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  .lrw-kicker + .lrw-story {
+    margin-top: 4px;
+  }
+  .lrw-story__text {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+  }
+  .lrw-link {
+    color: var(--lr-accent-text);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 2px;
+    transition: text-decoration-color 120ms ease, opacity 90ms ease;
+  }
+  .lrw-link[data-hover] {
+    text-decoration-color: currentColor;
+  }
+  .lrw-link[data-pressed] {
+    opacity: 0.7;
+  }
+
+  .lrw-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: var(--ss-ink-1);
+  }
+  .lrw-thumb[data-i="0"],
+  .lrw-hero[data-i="0"] {
+    background: linear-gradient(160deg, #c9dff2 0%, #93b8df 55%, #6890c4 100%);
+  }
+  .lrw-thumb[data-i="1"],
+  .lrw-hero[data-i="1"] {
+    background: linear-gradient(160deg, #dcf1e9 0%, #a6d6c4 55%, #76b3a0 100%);
+  }
+
+  /* ------------------------------------------- Window 2: its pages */
+  .lrw-doc,
+  .lrw-article {
+    position: absolute;
+    inset: 0;
+    /* The page's text starts under the address's text */
+    padding: 26px 20px 0 26px;
+    background: var(--ss-surface);
+    opacity: 0;
+    /* Switching tabs: the page it leaves goes at once (Chrome swaps in one
+       frame) and the new one comes up over white, never through the old */
+    transition: none;
+  }
+  .lrw-doc[data-on],
+  .lrw-article[data-on] {
+    opacity: 1;
+    transition: opacity 160ms ease;
+  }
+
+  .lrw-lines--doc {
+    margin-top: 28px;
+  }
+  .lrw-lines {
+    display: grid;
+    justify-items: start;
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .lrw-article__title {
+    color: var(--ss-text-strong);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .lrw-byline {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  /* Its top sits well under Window 1's top edge, never a few px off it */
+  .lrw-hero {
+    height: 120px;
+    margin-top: 28px;
+    border-radius: 10px;
+  }
+}

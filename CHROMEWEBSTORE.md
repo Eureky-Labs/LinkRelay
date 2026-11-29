@@ -1,0 +1,180 @@
+# Chrome Web Store listing: LinkRelay
+
+> Last updated: 2026-11-29
+
+Everything the Chrome Web Store developer dashboard asks for, ready to paste. The store strips Markdown from descriptions, so copy the text inside the code blocks as plain text.
+
+## Before you submit
+
+1. **Developer account.** Register at https://chrome.google.com/webstore/devconsole (one-time US$5 fee) and verify the contact email.
+2. **Make the GitHub repository public.** The privacy policy URL below points to GitHub and must load for anyone.
+3. **Build the package.**
+   ```sh
+   cd linkrelay
+   npm test && npm run check && npm run package
+   ```
+   This writes `dist/linkrelay-<version>.zip` at the repository root, with runtime files only.
+4. **Load the zip's contents unpacked once and click through the popup, settings and welcome pages** (see `linkrelay/TESTING.md`).
+5. In the dashboard: **New item**, upload the zip, then fill in the tabs below.
+
+## Package
+
+| Field | Value |
+|---|---|
+| Name (manifest) | LinkRelay |
+| Version | 1.0.0 (bump `manifest.json` for every upload; the store rejects a version that isn't higher) |
+| Manifest | V3, `minimum_chrome_version` 116 |
+| Package | `dist/linkrelay-1.0.0.zip` from `npm run package` |
+
+## Store listing tab
+
+**Name:** LinkRelay. It comes from the manifest; localized names are the same brand.
+
+**Summary** (from `_locales/en/messages.json`, 106 of 132 characters; each of the 12 languages has its own in `_locales/`):
+
+```
+Click a link in one browser window and it opens in another window you choose. Runs locally, no account.
+```
+
+**Description** (English; paste as plain text):
+
+```
+LinkRelay opens the links you click in one browser window in another window you choose. The page you clicked on stays where it is.
+
+Keep a list of search results, articles or documentation in one window and read every link in a second window: on another monitor, beside your notes, or in the window you are already working in.
+
+WHAT IT DOES
+• Sends ordinary link clicks from one tab, or from every tab in a window, to the window you pick.
+• Opens each link in a new tab, or reuses one tab for every link.
+• Can switch to the new tab and bring that window to the front, or leave you where you are.
+• Lets you name windows so they are easy to tell apart.
+• Pause everything with one click when links should open normally for a while.
+• Allowed and blocked site lists, for when only some sites should send links.
+• The toolbar icon shows ON when links from the current tab are being sent.
+• Ctrl-click, Cmd-click, middle-click and right-click keep working as usual.
+• Optional right-click menu item: "Open link in the route's window".
+• Available in 12 languages: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
+
+HOW TO USE IT
+1. Open two browser windows.
+2. In the window you read in, open a website and click the LinkRelay icon.
+3. Pick the window links should open in, then press Start sending links.
+4. Click a link. It opens in the other window.
+
+PRIVACY
+LinkRelay runs entirely in your browser. There is no account, no analytics and no tracking, and the extension makes no network requests of its own. It never stores the links you click or your browsing history. It asks for no site access when you install it: opening its panel gives it temporary access to the current tab only. If you want every tab in a window to send links, you can allow specific sites, or all sites, and remove that access at any time.
+
+Routes last until you close the browser.
+
+OPEN SOURCE
+LinkRelay is free software under the GNU General Public License v3. Source code, issues and translations:
+https://github.com/helloworld0927/LinkRelay
+```
+
+**Category:** choose the closest one in the dashboard's current list; tab and window tools usually go under **Productivity → Tools** or **Make Chrome Yours → Functionality & UI**. The store renamed its categories in 2024, so check the names in the dashboard.
+
+**Language:** English. After the item is created, add localized descriptions for the other 11 languages under the same tab, if you want them (not translated yet).
+
+### Graphics
+
+| Asset | Size | Status | File |
+|---|---|---|---|
+| Store icon | 128×128 | ✅ Ready | `linkrelay/icons/icon-128.png` |
+| Screenshot 1 | 1280×800 | ✅ Ready | `store-assets/store-1-overview.png` |
+| Screenshot 2 | 1280×800 | ✅ Ready | `store-assets/store-2-setup.png` |
+| Small promo tile | 440×280 | ✅ Ready | `store-assets/promo-tile-440x280.png` |
+| Marquee promo tile | 1400×560 | ⬜ Optional, not made | |
+| Promo video | YouTube URL | ⬜ Optional | `docs/media/lr-demo.mp4` can be uploaded to YouTube |
+
+The screenshots are 24-bit PNG without alpha, as the store requires. Screenshot 1 shows the route-on popup and a link that has opened in the second window. Screenshot 2 shows the popup's setup form. Both match the current UI and use the English interface.
+
+## Privacy tab
+
+**Single purpose:**
+
+```
+LinkRelay opens links that the user clicks in one browser window in another browser window the user has chosen.
+```
+
+**Permission justifications:**
+
+| Permission | Type | Justification (paste) |
+|---|---|---|
+| `activeTab` | permissions | When the user clicks the LinkRelay toolbar icon or presses its keyboard shortcut, LinkRelay gets temporary access to that one tab, so it can send the links the user clicks there to the window they picked. Nothing is accessed before that click, and the access ends when the tab moves to another site or closes. |
+| `scripting` | permissions | Adds LinkRelay's click listener to the tab the user set up, and to tabs on sites the user chose to allow. The script only reads the address of a link the user clicks on a routed tab. It does not read or change page content. |
+| `storage` | permissions | Keeps the user's routes in session memory, which is cleared when the browser closes. On this device it saves the user's settings: default opening mode, interface language, icon color, and the allowed and blocked site lists. Nothing is synced or sent anywhere. |
+| `contextMenus` | optional permissions | Requested only if the user turns on the right-click menu in Settings. It adds "Open link in the route's window" to the link menu and "Pause or resume all routing" to the toolbar icon's menu. It gives no access to pages. |
+| `http://*/*`, `https://*/*` | optional host permissions | Never requested at install. Requested only when the user clicks "Always allow" for one site in the panel, or "Allow all websites" in Settings, so that every tab in a window, including tabs opened later, can send the links the user clicks without opening the panel on each tab. The user can remove this access at any time in the panel, in Settings, or on the browser's extension page. |
+
+**Remote code:**
+
+```
+No, I am not using remote code.
+```
+
+All JavaScript ships in the package. The extension-page CSP is `script-src 'self'`.
+
+**Data usage:** tick nothing. LinkRelay collects none of the listed data types.
+
+| Data type | Collected | Notes for your own reference |
+|---|---|---|
+| Personally identifiable information | No | |
+| Health information | No | |
+| Financial and payment information | No | |
+| Authentication information | No | |
+| Personal communications | No | |
+| Location | No | |
+| Web history | No | Clicked link addresses are used once, in memory, to open the link, and are never stored or sent. |
+| User activity | No | |
+| Website content | No | |
+
+**Certifications:** tick all three.
+
+- I do not sell or transfer user data to third parties, outside of the approved use cases.
+- I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
+- I do not use or transfer user data to determine creditworthiness or for lending purposes.
+
+**Privacy policy URL:**
+
+```
+https://github.com/helloworld0927/LinkRelay/blob/main/linkrelay/PRIVACY.md
+```
+
+This works once the repository is public. Open the link in a private window to check it before you submit.
+
+## Distribution tab
+
+| Field | Value |
+|---|---|
+| Payment | Free |
+| Visibility | Public. Choose Unlisted if you want a soft launch first. |
+| Regions | All regions |
+
+## Account and contact
+
+| Field | Value |
+|---|---|
+| Publisher name | Choose one. It is shown on the listing. |
+| Contact email | Required and shown publicly. Use an address you check, ideally not your personal one. |
+| Homepage URL | https://github.com/helloworld0927/LinkRelay |
+| Support URL | https://github.com/helloworld0927/LinkRelay/issues |
+
+## Review notes
+
+- **Broad host access is optional and user-initiated.** `optional_host_permissions` covers all http(s) sites, which reviewers look at closely. The justification above explains that it is never requested at install. If review asks, point to `linkrelay/SECURITY.md` and `linkrelay/PRIVACY.md`.
+- **No `tabs` permission.** Window and tab enumeration don't need it, and the extension never reads tab URLs or titles.
+- **Incognito** is `not_allowed`.
+
+## Microsoft Edge Add-ons (optional, later)
+
+The same zip can be submitted at https://partner.microsoft.com/dashboard/microsoftedge/ (free). Edge asks for similar listing and privacy fields; the text above can be reused.
+
+## Version history
+
+| Version | Date | Changes | Status |
+|---|---|---|---|
+| 1.0.0 | 2026-11-29 | First release: route link clicks from a tab or a whole window to another window; new or reused tab; site lists; window names; right-click menu; 12 interface languages. | Draft |
+
+## Rejection history
+
+None yet.

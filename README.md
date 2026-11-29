@@ -1,15 +1,118 @@
-# LinkRelay
+<p align="center">
+  <img src="linkrelay/icons/icon-128.png" width="72" height="72" alt="">
+</p>
 
-A Manifest V3 extension for Chrome and Microsoft Edge that opens a link you click in one browser window in another window you choose. Everything runs locally: no account, no backend, no network requests of its own.
+<h1 align="center">LinkRelay</h1>
 
-- Extension source, install steps and documentation: [`linkrelay/`](linkrelay/README.md)
-- Product specification: [`LinkRelay.md`](LinkRelay.md)
-- Interface languages: English, 繁體中文, 简体中文, 日本語 (Settings → Language)
+<p align="center">
+  Click a link in one browser window. It opens in the window you choose.<br>
+  The page you clicked on stays where it is.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only"></a>
+  <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome and Edge 116 or later">
+  <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 interface languages">
+</p>
+
+<p align="center">
+  <img src="docs/media/lr-demo.gif" width="720" alt="LinkRelay in action: in Window 1 the LinkRelay panel is set to send links to Window 2; clicking “How tide tables are made” in Window 1 opens it as a new tab in Window 2 while Window 1 stays put.">
+</p>
+
+Keep search results, a reading list or documentation in one window and read every link in another: on a second monitor, beside your notes, or in the window you're already working in. LinkRelay is a small extension for Chrome and Microsoft Edge. It runs entirely in your browser: no account, no analytics, and no network requests of its own.
+
+## Install
+
+**Chrome Web Store:** coming soon.
+
+**From source** (Chrome or Edge 116+):
+
+1. Download this repository (Code → Download ZIP) and unzip it, or `git clone` it.
+2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and select the `linkrelay` folder (the one with `manifest.json`).
+4. Pin LinkRelay from the puzzle-piece menu in the toolbar.
+
+## How to use it
+
+1. Open two browser windows.
+2. In the window you read in, open a website and click the LinkRelay icon (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>).
+3. Pick the window links should open in, then press **Start sending links**.
+4. Click a link. It opens in the other window, and the icon shows **ON** while links from this tab are being sent.
+
+<p align="center">
+  <img src="store-assets/store-2-setup.png" width="640" alt="The LinkRelay panel: “Off for this tab”, the This tab / Whole window switch, Window 2 selected as the destination, and the Start sending links button.">
+</p>
+
+## Features
+
+- **One tab or a whole window.** Send links from just this tab, or from every tab in the window, including tabs you open later on sites you've allowed.
+- **New tab or one reused tab.** Open each link in a new tab, or keep reusing one tab in the other window. Other tabs are never touched.
+- **Stay where you are.** Choose whether to switch to the new tab and whether to bring that window to the front.
+- **Named windows**, so "Window 2" can become "Research".
+- **Pause all** with one click when links should open normally for a while.
+- **Site lists.** Allow or block specific sites, or send links only from sites you've listed.
+- **Normal clicks stay normal.** Ctrl-click, Cmd-click, middle-click, right-click and download links work as usual.
+- **Optional right-click menu:** "Open link in the route's window".
+- **12 languages:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. The interface follows your browser's language, or pick one in Settings.
+- **Light and dark mode**, and six toolbar icon colors.
+
+## Privacy and permissions
+
+LinkRelay never stores the links you click or your browsing history, and sends nothing anywhere. Routes live in session memory and end when you close the browser. The full details are in [PRIVACY.md](linkrelay/PRIVACY.md) and [SECURITY.md](linkrelay/SECURITY.md).
+
+| Permission | Why |
+|---|---|
+| `activeTab` | Clicking the icon gives temporary access to that one tab, so its link clicks can be sent. |
+| `scripting` | Adds the click listener to the tab you set up. It reads only the address of a link you click. |
+| `storage` | Keeps routes in session memory and saves your settings on this device. |
+| `contextMenus` *(optional)* | Only if you turn on the right-click menu in Settings. |
+| Site access *(optional)* | Never requested at install. Only when you choose **Always allow** for a site, or **Allow all websites** in Settings, so that every tab in a window can send links. You can remove it at any time. |
+
+## Languages
+
+The interface ships in 12 languages. The translations beyond English, Chinese and Japanese are new and haven't been reviewed by native speakers yet, so corrections are very welcome: open an issue or a pull request against `linkrelay/lib/locales/<language>.js`. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a new language.
+
+## Development
+
+There is no build step and there are no runtime dependencies: the `linkrelay` folder is the extension. Node.js 22 or later is needed only for the tests and tools.
+
+```sh
+cd linkrelay
+npm test          # unit and integration tests (node:test, a fake chrome.* API)
+npm run check     # syntax and manifest checks
+npm run package   # dist/linkrelay-<version>.zip for the Chrome Web Store
+```
+
+`linkrelay/TESTING.md` lists what the automated tests cover and the manual checklist for a real browser. The detailed user guide (badge states, site access, rule precedence, known limitations) is in [`linkrelay/README.md`](linkrelay/README.md), and the original product specification is in [`LinkRelay.md`](LinkRelay.md).
+
+```
+linkrelay/            the extension (load this folder unpacked)
+├── manifest.json
+├── background.js     service worker
+├── content.js        click listener injected into routed tabs
+├── popup.*  options.*  welcome.*  ui.css
+├── lib/              routing, state, permissions, i18n and locales/
+├── _locales/         manifest strings in 12 languages
+├── tests/            node:test suites and a real-browser smoke test
+└── tools/            check and package scripts
+store-assets/         Chrome Web Store screenshots and promo tile
+docs/media/           demo and welcome videos, and their sources
+CHROMEWEBSTORE.md     store listing, permission justifications, privacy answers
+```
+
+## Contributing
+
+Bug reports, translations and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. LinkRelay keeps a few rules on purpose: no network requests, no analytics, no remote code, and no permission it doesn't need.
 
 ## License
 
-Copyright (C) 2026 LinkRelay contributors
+Copyright (C) 2026 LinkRelay contributors.
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation (GPL-3.0-only). It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE).
+LinkRelay is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation (GPL-3.0-only). It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE).
 
-The bundled Inter font is licensed under the SIL Open Font License 1.1 ([`linkrelay/fonts/OFL.txt`](linkrelay/fonts/OFL.txt)).
+Third-party material:
+
+- The bundled [Inter](https://rsms.me/inter/) font is under the SIL Open Font License 1.1 ([`linkrelay/fonts/OFL.txt`](linkrelay/fonts/OFL.txt)).
+- The UI icons in `linkrelay/lib/icons.js` are from [Lucide](https://lucide.dev) (ISC License).
+- The demo, screenshots and welcome video were made with the [Stageshow](https://github.com/benjitaylor/skills) kit (MIT License); their sources are in [`docs/media/source/`](docs/media/source/).

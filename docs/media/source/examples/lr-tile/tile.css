@@ -1,0 +1,71 @@
+/* LinkRelay small promo tile. Scoped under .lrt. */
+
+#lrt-tile { width: 440px; margin-inline: auto; }
+
+.lrt {
+  & .ss-stage {
+    overflow: hidden;
+    border-radius: 0;
+    /* The tile mark's own blue, with LinkRelay's graph-paper grid in white */
+    background-color: #2a5fdc;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      radial-gradient(120% 90% at 85% 0%, #3d78f0 0%, transparent 60%),
+      linear-gradient(160deg, #346de9 0%, #2556d2 55%, #1d4ac0 100%);
+    background-size: 22px 22px, 22px 22px, 100% 100%, 100% 100%;
+    background-position: -1px -1px, -1px -1px, 0 0, 0 0;
+  }
+
+  /* The art: the On card at 1.45x along the top, a tile inset down, running
+     130px off the right edge; its title stops a full inset short of the cut */
+  .lrt-art {
+    position: absolute;
+    top: 26px;
+    left: 62px;
+    width: 360px;
+    transform: scale(1.45);
+    transform-origin: 0 0;
+  }
+  .lrt-art .lr-state {
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(8, 24, 80, 0.2), 0 12px 32px rgba(8, 24, 80, 0.35);
+    border-color: transparent;
+  }
+  .lrt-art p { margin: 0; }
+  .lrt-art .lr-state__title { padding-top: 0; white-space: nowrap; }
+  .lrt-art .lr-state__body { display: none; }
+
+  /* The copy: bottom-left at the tile's inset */
+  .lrt-copy {
+    position: absolute;
+    left: 24px;
+    bottom: 22px;
+    display: grid;
+    gap: 12px;
+    width: 280px;
+  }
+  .lrt-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .lrt-brand img {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(6, 20, 70, 0.35);
+  }
+  .lrt-line {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+}

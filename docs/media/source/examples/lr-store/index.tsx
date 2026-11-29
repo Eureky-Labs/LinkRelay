@@ -1,0 +1,196 @@
+import type { ReactNode } from 'react'
+import { EllipsisVertical, Puzzle, X } from 'lucide-react'
+import { Bar, Connector, Stage, Text, Window } from '../../kit'
+import { Dest, Popup, RouteForm, Scope, StateCard, STR, Summary, ToolbarIcon } from '../linkrelay-shared/Popup'
+import './store.css'
+
+// Two Chrome Web Store screenshots, 1280 × 800 each, full bleed.
+//
+// 1. Overview: a reading list in Window 1 (the popup open under the toolbar
+//    icon, On), a link clicked there, and the same article arrived as the
+//    newest tab in Window 2. The two windows step down left to right, the way
+//    the eye reads: click here, it opens there.
+// 2. Setup: the popup's first screen as the hero, over the page it belongs
+//    to, copy in the left column.
+//
+// Copy is the product's own (lib/locales/en.js: welcome.h1, welcome.lead,
+// step3.title, step3.body); window names are welcome.mock.from / .to.
+// Film one still with --select '#lrs-overview .ss-fit' or '#lrs-setup .ss-fit'.
+
+const ARTICLE = 'How tide tables are made'
+
+/** A tab title with Chrome's close button at the tab's right end. */
+const tab = (title: string) => (
+  <span className="lrs-tab"><span className="lrs-tab__title">{title}</span><X className="lrs-tab__x" /></span>
+)
+
+/** The browser toolbar's right end: the LinkRelay button, the extensions puzzle, the menu. */
+function Tools({ badge, open }: { badge: boolean; open: boolean }) {
+  return (
+    <span className="lrs-tools">
+      <ToolbarIcon badge={badge} open={open} />
+      <span className="lrs-tool"><Puzzle /></span>
+      <span className="lrs-tool"><EllipsisVertical /></span>
+    </span>
+  )
+}
+
+/** The page links are clicked on: a reading list. `words` keeps real titles, else link-blue bars. */
+function ReadingList({ words, children }: { words: boolean; children?: ReactNode }) {
+  const rows: { title?: string; w: number; meta: number }[] = [
+    { title: 'A field guide to city birds', w: 180, meta: 92 },
+    { title: ARTICLE, w: 168, meta: 74 },
+    { title: 'Why old bridges hum', w: 150, meta: 86 },
+    { w: 172, meta: 64 },
+    { w: 136, meta: 80 },
+    { w: 158, meta: 70 },
+    { w: 120, meta: 88 },
+  ]
+  return (
+    <div className="lrs-page">
+      <div className="lrs-page__head">
+        <Text className="lrs-page__title">Saturday reading</Text>
+        <Bar w={132} h={7} r={3.5} tone={2} />
+      </div>
+      <div className="lrs-links">
+        {rows.map((r, i) => (
+          <div key={i} className="lrs-link" data-hot={(words && r.title === ARTICLE) || undefined}>
+            {words && r.title ? (
+              <span className="lrs-link__title" data-target={r.title === ARTICLE ? 'lrs-clicked' : undefined} data-cursor="hand">{r.title}</span>
+            ) : (
+              <span className="lrs-link__line"><Bar w={r.w} h={9} r={4.5} style={{ background: '#cfdcf7' }} /></span>
+            )}
+            <Bar w={r.meta} h={6} r={3} tone={2} />
+          </div>
+        ))}
+      </div>
+      {children}
+    </div>
+  )
+}
+
+function Overview() {
+  return (
+    <Stage width={1280} height={800} className="lr lrs lrs-ov" cursor={{ at: { at: 'lrs-clicked', x: 0.62, y: 0.7 }, kind: 'hand', style: 'large' }}>
+      {(_s, rect) => (
+        <>
+          <div className="lrs-copy">
+            <div className="lrs-h">Open links in another browser window</div>
+            <div className="lrs-sub">Click a link in one window and it opens in the window you pick.</div>
+          </div>
+
+          {/* Window 1: where you click. Front, the popup open under its icon */}
+          <div className="lrs-label lrs-label--1" data-target="lrs-from">
+            <span className="lrs-label__glyph">1</span>
+            <span>{STR.window(1)}</span>
+          </div>
+          <Window
+            className="lrs-w1"
+            tabs={[tab('Saturday reading'), tab('Project notes')]}
+            url="northwind.blog/reading"
+            urlShape="pill"
+            nav
+            toolbar={<Tools badge open />}
+          >
+            <ReadingList words />
+            <Popup className="lrs-popup lrs-popup--on">
+              <StateCard tone="on" title={STR.onTitle(STR.window(2))} body={STR.onBody} />
+              <Scope value={0} />
+              <Summary dest={STR.window(2)} />
+            </Popup>
+          </Window>
+
+          {/* From one window's name to the other's, through the ground above them */}
+          {rect('lrs-to').width > 0 && <Connector
+            className="lrs-flow"
+            from={{ x: rect('lrs-from').x + rect('lrs-from').width + 16, y: rect('lrs-from').y + rect('lrs-from').height / 2 }}
+            to={{ x: rect('lrs-to').x - 14, y: rect('lrs-to').y + rect('lrs-to').height / 2 }}
+            arrow
+            dashed
+            show
+          />}
+
+          {/* Window 2: where it opens. The article is its newest tab, active */}
+          <div className="lrs-label lrs-label--2" data-target="lrs-to">
+            <span className="lrs-label__glyph" data-to>2</span>
+            <span>{STR.window(2)}</span>
+          </div>
+          <Window
+            className="lrs-w2"
+            tabs={[tab('Project plan'), tab('Calendar'), tab(ARTICLE)]}
+            url={`northwind.blog/tide-tables`}
+            urlShape="pill"
+            nav
+            toolbar={<Tools badge={false} open={false} />}
+          >
+            <article className="lrs-article">
+              <Bar w={88} h={7} r={3.5} tone={3} />
+              <Text className="lrs-article__title">{ARTICLE}</Text>
+              <div className="lrs-article__by">
+                <Bar w={22} h={22} r={11} tone={2} />
+                <Bar w={120} h={7} r={3.5} tone={2} />
+              </div>
+              <div className="lrs-article__body">
+                {[100, 96, 99, 72].map((w, i) => <Bar key={i} w={`${w}%`} h={7} r={3.5} tone={2} />)}
+              </div>
+              <div className="lrs-article__body">
+                {[98, 100, 88].map((w, i) => <Bar key={i} w={`${w}%`} h={7} r={3.5} tone={2} />)}
+              </div>
+              <div className="lrs-article__body">
+                {[100, 94, 99, 97, 62].map((w, i) => <Bar key={i} w={`${w}%`} h={7} r={3.5} tone={2} />)}
+              </div>
+              <div className="lrs-article__body">
+                {[96, 100, 91, 98].map((w, i) => <Bar key={i} w={`${w}%`} h={7} r={3.5} tone={2} />)}
+              </div>
+            </article>
+          </Window>
+        </>
+      )}
+    </Stage>
+  )
+}
+
+function Setup() {
+  return (
+    <Stage width={1280} height={800} className="lr lrs lrs-su" hover={['lr-start']} cursor={{ at: { at: 'lr-start', x: 0.8, y: 0.62 }, style: 'large' }}>
+      {() => (
+        <>
+          <div className="lrs-copy lrs-copy--side">
+            <div className="lrs-h">Pick a window and start</div>
+            <div className="lrs-sub">Choose where links should open and press Start sending links.</div>
+          </div>
+          {/* The window, chrome and all: inset top and right, off the bottom */}
+          <div className="lrs-zoom">
+            <Window
+              className="lrs-w1 lrs-w1--su"
+              tabs={[tab('Saturday reading'), tab('Project notes')]}
+              url="northwind.blog/reading"
+              urlShape="pill"
+              nav
+              toolbar={<Tools badge={false} open />}
+            >
+              <ReadingList words={false} />
+              <Popup className="lrs-popup lrs-popup--setup">
+                <StateCard tone="off" title={STR.offTitle} body={STR.offBody} />
+                <Scope value={0} />
+                <RouteForm>
+                  <Dest n={2} meta={`${STR.tabs(3)} · ${STR.lastUsed}`} selected />
+                  <Dest n={3} meta={STR.tabs(5)} />
+                </RouteForm>
+              </Popup>
+            </Window>
+          </div>
+        </>
+      )}
+    </Stage>
+  )
+}
+
+export default function LinkRelayStore() {
+  return (
+    <div className="lrs-set">
+      <div id="lrs-overview"><Overview /></div>
+      <div id="lrs-setup"><Setup /></div>
+    </div>
+  )
+}

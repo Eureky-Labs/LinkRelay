@@ -3,7 +3,7 @@
 **Version:** 1.0 draft  
 **Target:** Chrome and Microsoft Edge desktop, Manifest V3  
 **Purpose:** Implementation brief for Codex  
-**License:** MIT (for newly authored project code)
+**License:** GPL-3.0-only (the project switched from MIT before its first release; see LICENSE)
 
 ## 1. Objective
 
