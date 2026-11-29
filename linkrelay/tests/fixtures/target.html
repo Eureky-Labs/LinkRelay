@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkRelay — target</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 48rem; margin: 2rem auto; padding: 0 1rem; }
+  code { display: block; padding: .75rem 1rem; border-radius: .5rem; background: color-mix(in srgb, currentColor 10%, transparent); word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Target page</h1>
+  <p>This page was opened at:</p>
+  <code id="href"></code>
+</main>
+<script>
+  document.getElementById('href').textContent = location.href;
+</script>
+</body>
+</html>

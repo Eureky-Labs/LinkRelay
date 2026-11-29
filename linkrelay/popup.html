@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="is-booting">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkRelay</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <header class="top">
+    <span class="brand"><img src="icons/colors/blue/tile.svg" data-brand alt="" width="20" height="20"><span data-i18n="app.name">LinkRelay</span></span>
+    <button type="button" id="pause" class="btn" aria-pressed="false">Pause all</button>
+  </header>
+
+  <main>
+    <!-- What is happening on this tab, in one sentence, with the one fix when there is one. -->
+    <section id="state" class="state" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <p id="state-title" class="state__title" data-i18n="common.loading">Loading…</p>
+        <p id="state-body" class="state__body"></p>
+      </div>
+      <button type="button" id="state-action" class="btn state__action" hidden></button>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <div id="scope" class="seg" role="radiogroup" data-i18n-aria-label="scope.legend">
+      <label><input type="radio" name="scope" value="tab" id="tab-scope" checked><span data-i18n="scope.tab">This tab</span></label>
+      <label><input type="radio" name="scope" value="window"><span data-i18n="scope.window">Whole window</span></label>
+    </div>
+
+    <!-- A route exists for the chosen scope -->
+    <section id="summary" class="panel" aria-labelledby="summary-dest" hidden>
+      <div class="panel__head">
+        <span class="label" data-i18n="summary.to">Links open in</span>
+        <span id="summary-chip" class="chip"></span>
+      </div>
+      <div>
+        <p id="summary-dest" class="summary__dest"></p>
+        <p id="summary-how" class="summary__how"></p>
+      </div>
+      <div class="row">
+        <button type="button" id="toggle" class="btn"></button>
+        <button type="button" id="edit" class="btn" data-i18n="route.change">Change</button>
+        <span class="grow"></span>
+        <button type="button" id="clear" class="btn btn--text btn--danger" data-i18n="route.remove">Remove</button>
+      </div>
+    </section>
+
+    <!-- This tab follows a window route, or is left out of it -->
+    <section id="follow" class="panel" aria-labelledby="follow-title" hidden>
+      <div>
+        <p id="follow-title" class="summary__dest"></p>
+        <p id="follow-body" class="summary__how"></p>
+      </div>
+      <div class="row">
+        <button type="button" id="follow-primary" class="btn"></button>
+        <button type="button" id="follow-secondary" class="btn btn--text"></button>
+      </div>
+    </section>
+
+    <form id="route-form" class="panel" novalidate hidden>
+      <fieldset>
+        <legend class="label" data-i18n="dest.legend">Open them in</legend>
+        <div id="dests" class="dests"></div>
+        <p id="no-dests" class="note" data-i18n="dest.none" hidden>No other window is open.</p>
+      </fieldset>
+      <button type="button" id="new-window" class="dest dest--new">
+        <span class="dest__glyph" aria-hidden="true" data-icon="plus"></span>
+        <span data-i18n="dest.newWindow">New window</span>
+      </button>
+
+      <p id="window-note" class="hint" hidden>
+        <span data-i18n="scope.windowNote">Other tabs in this window send links only on sites you have allowed.</span>
+        <button type="button" id="allow-all" class="link" data-i18n="scope.allowAll">Allow all sites</button>
+      </p>
+
+      <details class="more" id="more">
+        <summary><span data-i18n="more.summary">Options</span><span id="more-summary" class="more__summary"></span></summary>
+        <div class="more__body">
+          <fieldset>
+            <legend class="label" data-i18n="mode.legend">Opening</legend>
+            <label class="check"><input type="radio" name="mode" value="new-tab" checked><span data-i18n="mode.newTab">A new tab for each link</span></label>
+            <label class="check"><input type="radio" name="mode" value="reuse-tab"><span data-i18n="mode.reuse">One tab, reused for every link</span></label>
+          </fieldset>
+          <p id="reuse-warning" class="warn-note" data-i18n="mode.reuseWarning" hidden></p>
+          <label class="toggle"><span data-i18n="opt.activate">Switch to the new tab</span><input type="checkbox" class="switch" role="switch" id="activate" checked></label>
+          <label class="toggle"><span data-i18n="opt.focus">Bring that window to the front</span><input type="checkbox" class="switch" role="switch" id="focus"></label>
+          <div id="alias-block">
+            <label class="label" for="alias" id="alias-label"></label>
+            <div class="alias">
+              <input type="text" id="alias" maxlength="40" autocomplete="off" spellcheck="false">
+              <button type="button" id="save-alias" class="btn" data-i18n="alias.save">Save name</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="row">
+        <button type="submit" id="set" class="btn btn--primary btn--block">Start sending links</button>
+        <button type="button" id="cancel-edit" class="btn btn--text" data-i18n="common.cancel" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <section id="site" class="site" aria-labelledby="site-host" hidden>
+      <div class="row row--split">
+        <span class="row">
+          <span class="label visually-hidden" data-i18n="site.heading">This site</span>
+          <span id="site-host" class="site__host"></span>
+        </span>
+        <span id="site-chip" class="chip"></span>
+      </div>
+      <p id="site-note" class="site__note"></p>
+      <p id="list-note" class="site__note" hidden></p>
+      <div class="row row--words">
+        <button type="button" id="grant-site" class="btn" hidden></button>
+        <button type="button" id="revoke-site" class="btn btn--text" data-i18n="site.revoke" hidden>Remove access</button>
+        <button type="button" id="block-site" class="btn btn--text" data-i18n="site.block" hidden>Turn off on this site</button>
+        <button type="button" id="unblock-site" class="btn btn--text" data-i18n="site.unblock" hidden>Turn back on for this site</button>
+        <button type="button" id="allow-site" class="btn btn--text" data-i18n="site.allow" hidden>Add to allowed sites</button>
+        <button type="button" id="disallow-site" class="btn btn--text" data-i18n="site.disallow" hidden>Remove from allowed sites</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="foot__links">
+      <button type="button" id="open-options" class="link" data-icon="settings"><span data-i18n="footer.settings">Settings</span></button>
+      <button type="button" id="open-guide" class="link" data-icon="circle-help"><span data-i18n="footer.guide">How it works</span></button>
+    </span>
+    <span id="shortcut"></span>
+  </footer>
+</body>
+</html>
