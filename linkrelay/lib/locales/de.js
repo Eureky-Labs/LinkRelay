@@ -12,6 +12,7 @@ export default Object.freeze({
   'common.remove': 'Entfernen',
   'common.openSettings': 'Einstellungen öffnen',
   'common.version': 'Version {version}',
+  'common.madeBy': 'von {maker}',
   'window.label': 'Fenster {n}',
   'window.unknown': 'Fenster (geschlossen)',
   'window.withAlias': '{label} „{alias}“',

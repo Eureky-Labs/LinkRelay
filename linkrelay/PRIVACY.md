@@ -1,6 +1,6 @@
 # Privacy
 
-LinkRelay works entirely inside your browser.
+LinkRelay is made by Eureky Labs (https://eurekylabs.com). It works entirely inside your browser.
 
 ## No data leaves your browser
 
@@ -8,6 +8,7 @@ LinkRelay works entirely inside your browser.
 - No remote configuration and no remote code. All code ships in the extension package.
 - The extension itself makes no network requests (the manifest CSP sets `connect-src 'none'` for extension pages, and the code contains no `fetch`, XMLHttpRequest, WebSocket, EventSource or `sendBeacon`).
 - When a link is routed, the browser opens the link you clicked in the destination window. The destination website receives an ordinary navigation request, just as if you had opened the link yourself (details such as the referrer can differ from a native click; see SECURITY.md).
+- The Settings and welcome pages link to https://eurekylabs.com ("by Eureky Labs"). It's an ordinary link: nothing is loaded from it, and it opens in a new tab only if you click it.
 
 ## What is stored
 
@@ -48,3 +49,7 @@ The extension requests no site access at install. The bundled fonts load from th
 ## Deleting your data
 
 Remove the extension from `chrome://extensions` or `edge://extensions`. This deletes everything it stored. To clear only the session data without removing it, use **Remove** / **Remove all routes**, or reload the extension.
+
+## Contact
+
+Questions about this policy: contact@eurekylabs.com, or open an issue at https://github.com/Eureky-Labs/LinkRelay/issues.

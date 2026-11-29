@@ -12,6 +12,7 @@ export default Object.freeze({
   'common.remove': '移除',
   'common.openSettings': '開啟設定',
   'common.version': '版本 {version}',
+  'common.madeBy': '{maker} 出品',
   'window.label': '視窗 {n}',
   'window.unknown': '已關閉的視窗',
   'window.withAlias': '{label}「{alias}」',

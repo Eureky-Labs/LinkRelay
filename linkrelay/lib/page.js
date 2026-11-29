@@ -51,6 +51,22 @@ export function translateDocument(t, root = document) {
   document.documentElement.lang = t.locale;
 }
 
+/**
+ * Who makes LinkRelay. Its site is the extension's only outside address, and
+ * it's only ever a link the user can click; nothing loads it.
+ */
+export const MAKER = Object.freeze({ name: 'Eureky Labs', url: 'https://eurekylabs.com/' });
+
+/** "Version 1.2.3 · by Eureky Labs" into `node`; the maker opens its site in a new tab. */
+export function fillVersionLine(node, t) {
+  node.replaceChildren(
+    t('common.version', { version: chrome.runtime.getManifest().version }),
+    ' · ',
+    el('a', { class: 'link', attrs: { href: MAKER.url, target: '_blank', rel: 'noopener noreferrer' } },
+      el('span', { text: t('common.madeBy', { maker: MAKER.name }) }))
+  );
+}
+
 let flagSupport;
 
 /**

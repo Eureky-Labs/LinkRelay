@@ -12,6 +12,7 @@ export default Object.freeze({
   'common.remove': '削除',
   'common.openSettings': '設定を開く',
   'common.version': 'バージョン {version}',
+  'common.madeBy': '開発：{maker}',
   'window.label': 'ウィンドウ {n}',
   'window.unknown': '閉じたウィンドウ',
   'window.withAlias': '{label}「{alias}」',

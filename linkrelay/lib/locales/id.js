@@ -12,6 +12,7 @@ export default Object.freeze({
   'common.remove': 'Hapus',
   'common.openSettings': 'Buka setelan',
   'common.version': 'Versi {version}',
+  'common.madeBy': 'oleh {maker}',
   'window.label': 'Jendela {n}',
   'window.unknown': 'Jendela yang sudah ditutup',
   'window.withAlias': '{label} “{alias}”',

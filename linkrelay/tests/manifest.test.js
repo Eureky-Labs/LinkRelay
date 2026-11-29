@@ -73,7 +73,7 @@ test('no network APIs, dynamic code, or unsafe DOM sinks in extension code', () 
     [/new\s+Function\b/, 'new Function'], [/\bimport\s*\(/, 'dynamic import'], [/importScripts/, 'importScripts'],
     [/\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|document\.write/, 'HTML sink'],
     [/storage\.sync/, 'storage.sync'], [/console\.(log|info|debug|warn|error)/, 'console logging'],
-    [/setTimeout\s*\(\s*['"`]/, 'string setTimeout'], [/https?:\/\/(?!www\.w3\.org\/)[a-z0-9-]+\.[a-z]/i, 'remote URL']
+    [/setTimeout\s*\(\s*['"`]/, 'string setTimeout'], [/https?:\/\/(?!www\.w3\.org\/|eurekylabs\.com\/')[a-z0-9-]+\.[a-z]/i, 'remote URL']
   ];
   for (const { file, text } of extensionSources()) {
     const body = file.endsWith('.js') ? code(text) : text.replace(/<!--[\s\S]*?-->/g, '');
@@ -81,6 +81,16 @@ test('no network APIs, dynamic code, or unsafe DOM sinks in extension code', () 
       assert.doesNotMatch(body, re, `${label} in ${file}`);
     }
   }
+});
+
+test("the maker's site is the only outside address, and only as a link opened in a new tab", () => {
+  const hits = extensionSources().filter(({ file, text }) => (file.endsWith('.js') ? code(text) : text).includes('eurekylabs.com'));
+  assert.deepEqual(hits.map((h) => h.file), [path.join('lib', 'page.js')]);
+  const page = code(hits[0].text);
+  assert.equal(page.match(/eurekylabs\.com/g).length, 1, 'one definition, in MAKER');
+  assert.match(page, /MAKER = Object\.freeze\(\{ name: 'Eureky Labs', url: 'https:\/\/eurekylabs\.com\/' \}\)/);
+  assert.match(page, /el\('a', \{ class: 'link', attrs: \{ href: MAKER\.url, target: '_blank', rel: 'noopener noreferrer' \} \}/);
+  assert.equal(page.match(/MAKER\.url/g).length, 1, 'MAKER.url is used only as that link');
 });
 
 test('HTML pages have no inline scripts or inline event handlers', () => {

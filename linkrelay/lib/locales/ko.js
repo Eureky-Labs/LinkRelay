@@ -12,6 +12,7 @@ export default Object.freeze({
   'common.remove': '삭제',
   'common.openSettings': '설정 열기',
   'common.version': '버전 {version}',
+  'common.madeBy': '제작: {maker}',
   'window.label': '창 {n}',
   'window.unknown': '닫힌 창',
   'window.withAlias': '{label} “{alias}”',

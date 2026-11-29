@@ -1,7 +1,7 @@
 /* Welcome page (opened once, on install; also from the panel's "How it works"). */
 
 import { createTranslator } from './lib/i18n.js';
-import { $, loadLanguage, loadIconColor, translateDocument, fillLanguageSelect, bindLanguageSelect, reveal } from './lib/page.js';
+import { $, loadLanguage, loadIconColor, translateDocument, fillLanguageSelect, bindLanguageSelect, fillVersionLine, reveal } from './lib/page.js';
 import { decorateIcons } from './lib/icons.js';
 
 function applyLanguage(t, language) {
@@ -12,7 +12,7 @@ function applyLanguage(t, language) {
   $('mini-meta-2').textContent = `${t.count('tabs', 4)} · ${t('dest.lastUsed')}`;
   $('mini-dest-3').textContent = t('window.label', { n: 3 });
   $('mini-meta-3').textContent = t.count('tabs', 1);
-  $('version').textContent = t('common.version', { version: chrome.runtime.getManifest().version });
+  fillVersionLine($('version'), t);
 }
 
 /** The hero video: loops on its own; paused under reduced motion. */
