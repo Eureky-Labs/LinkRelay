@@ -219,8 +219,7 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
   - SPA, shadow DOM, iframe and SSO sites;
   - which branded browser the manual pass used; Chrome and Edge not each confirmed manually;
   - Windows and Linux;
-  - clicking the FR-16 context-menu items (menus cannot be opened by the automation), and the enable/disable permission prompt;
-  - the FR-13 site-list controls in the popup and options page (added after the manual pass; covered by Node tests and, through worker messages, by the smoke test only).
+  - nothing beyond the above for FR-13 / FR-16: manual checks #35–38 (site blocklist in the popup, allowlist mode, local-network link, context menu) were reported done by the user on 2026-11-29 with no failures reported (macOS, browser not recorded; result cells not filled in).
 - Use the manual checklist in [TESTING.md](TESTING.md) to verify, and record results there. The manual Result cells there are still "Not run".
 - This is not a security certification; see [SECURITY.md](SECURITY.md).
 

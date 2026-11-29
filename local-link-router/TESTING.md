@@ -60,8 +60,7 @@ The 28 checks: extension loads unpacked without a build step; source page is an 
 - SPA, shadow DOM, iframe and SSO sites.
 - Which branded browser and version the manual pass used (not recorded); Chrome and Edge were not each confirmed manually.
 - Windows and Linux (macOS only).
-- Clicking the FR-16 context-menu items, and the permission prompt for enabling them.
-- The FR-13 site-list buttons in the popup and options page (added after the quick manual pass; the smoke test drives the lists through worker messages, not the UI).
+- Which browser was used for the manual checks; Chrome and Edge were not each confirmed. (Update: manual checks #35–38 (site blocklist in the popup, allowlist mode, local-network link, context menu) were reported done by the user on 2026-11-29 with no failures reported (macOS, browser not recorded; result cells not filled in).)
 
 ## B. Manual browser checklist
 
