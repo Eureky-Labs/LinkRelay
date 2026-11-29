@@ -57,14 +57,28 @@ export function translateDocument(t, root = document) {
  */
 export const MAKER = Object.freeze({ name: 'Eureky Labs', url: 'https://eurekylabs.com/' });
 
-/** "Version 1.2.3 · by Eureky Labs" into `node`; the maker opens its site in a new tab. */
-export function fillVersionLine(node, t) {
-  node.replaceChildren(
-    t('common.version', { version: chrome.runtime.getManifest().version }),
-    ' · ',
-    el('a', { class: 'link', attrs: { href: MAKER.url, target: '_blank', rel: 'noopener noreferrer' } },
-      el('span', { text: t('common.madeBy', { maker: MAKER.name }) }))
-  );
+/** The maker's horizontal logo: ink on light pages, reversed on dark ones. */
+const MAKER_LOGO = Object.freeze({ light: 'icons/maker/eureky-labs-color.svg', dark: 'icons/maker/eureky-labs-reverse.svg' });
+
+/**
+ * The localized "by Eureky Labs" with the maker's logo in place of its name,
+ * as one link that opens the maker's site in a new tab. The words around the
+ * name come from common.madeBy, so each language keeps its own word order.
+ */
+export function makerLink(t) {
+  const slot = '\u0000';
+  const [before = '', after = ''] = t('common.madeBy', { maker: slot }).split(slot).map((s) => s.trim());
+  const logo = el('picture', {},
+    el('source', { attrs: { media: '(prefers-color-scheme: dark)', srcset: MAKER_LOGO.dark } }),
+    el('img', { class: 'maker__logo', attrs: { src: MAKER_LOGO.light, alt: MAKER.name, width: 103, height: 18 } }));
+  return el('a', { class: 'maker', attrs: { href: MAKER.url, target: '_blank', rel: 'noopener noreferrer' } },
+    before ? el('span', { text: before }) : null, logo, after ? el('span', { text: after }) : null);
+}
+
+/** "Version 1.2.3" into `node`, followed by the maker's link unless `maker` is false. */
+export function fillVersionLine(node, t, { maker = true } = {}) {
+  const version = t('common.version', { version: chrome.runtime.getManifest().version });
+  node.replaceChildren(...(maker ? [version, el('span', { class: 'maker__sep', text: '·', attrs: { 'aria-hidden': 'true' } }), makerLink(t)] : [version]));
 }
 
 let flagSupport;

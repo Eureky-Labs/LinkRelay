@@ -3,7 +3,7 @@
 import { createTranslator } from './lib/i18n.js';
 import { statusText, errorText } from './lib/messages.js';
 import {
-  $, send, el, loadLanguage, translateDocument, fillLanguageSelect, bindLanguageSelect, fillVersionLine, windowName, reveal
+  $, send, el, loadLanguage, translateDocument, fillLanguageSelect, bindLanguageSelect, fillVersionLine, makerLink, windowName, reveal
 } from './lib/page.js';
 import { icon, decorateIcons } from './lib/icons.js';
 import { ICON_COLORS, toolbarMarkPath } from './lib/appearance.js';
@@ -190,7 +190,8 @@ function applyLanguage(nextT, nextLanguage) {
   translateDocument(t);
   decorateIcons();
   fillLanguageSelect($('language'), language, t);
-  fillVersionLine($('version'), t);
+  fillVersionLine($('version'), t, { maker: false });
+  $('maker').replaceChildren(makerLink(t));
   $('saved').textContent = '';
   renderSwatches();
   if (view) render();

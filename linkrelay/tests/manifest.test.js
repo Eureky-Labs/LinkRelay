@@ -89,8 +89,16 @@ test("the maker's site is the only outside address, and only as a link opened in
   const page = code(hits[0].text);
   assert.equal(page.match(/eurekylabs\.com/g).length, 1, 'one definition, in MAKER');
   assert.match(page, /MAKER = Object\.freeze\(\{ name: 'Eureky Labs', url: 'https:\/\/eurekylabs\.com\/' \}\)/);
-  assert.match(page, /el\('a', \{ class: 'link', attrs: \{ href: MAKER\.url, target: '_blank', rel: 'noopener noreferrer' \} \}/);
+  assert.match(page, /el\('a', \{ class: 'maker', attrs: \{ href: MAKER\.url, target: '_blank', rel: 'noopener noreferrer' \} \}/);
   assert.equal(page.match(/MAKER\.url/g).length, 1, 'MAKER.url is used only as that link');
+});
+
+test("the maker's logos are bundled, light and dark, and contain only shapes", () => {
+  for (const f of ['icons/maker/eureky-labs-color.svg', 'icons/maker/eureky-labs-reverse.svg']) {
+    const svg = readFileSync(path.join(ROOT, f), 'utf8');
+    assert.match(svg, /^<svg [^>]*viewBox="0 0 784\.87 137\.6"/, `${f}: the horizontal logo`);
+    assert.doesNotMatch(svg, /<(script|image|foreignObject|style|a)\b|\bhref=|url\((?!#)/i, `${f}: no scripts, images, styles or outside references`);
+  }
 });
 
 test('HTML pages have no inline scripts or inline event handlers', () => {
