@@ -225,4 +225,4 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+GPL-3.0-only (GNU General Public License, version 3). See [LICENSE](LICENSE).
