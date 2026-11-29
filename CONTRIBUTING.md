@@ -35,7 +35,9 @@ Every interface string lives in `linkrelay/lib/locales/<language>.js`, and the m
 - Use the words Chrome itself uses in your language for tab, window, extension and site access.
 - Run `npm test` in `linkrelay/` before you send the pull request.
 
-The translations beyond English, Chinese and Japanese haven't been reviewed by native speakers yet, so a pull request that just says "this sounds unnatural, here's better wording" is a great contribution.
+The README is translated too, in `docs/readme/README.<language>.md`, and so is the store description, in `store-assets/descriptions/<locale>.txt`. Fixes to those are just as welcome.
+
+The interface translations beyond English, Chinese and Japanese haven't been reviewed by native speakers yet, so a pull request that just says "this sounds unnatural, here's better wording" is a great contribution.
 
 ## Adding a language
 
