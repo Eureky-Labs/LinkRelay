@@ -1,0 +1,30 @@
+O LinkRelay abre os links que você clica em uma janela do navegador em outra janela que você escolher. A página em que você clicou continua onde está.
+
+Mantenha uma lista de resultados de busca, artigos ou documentação em uma janela e leia cada link em uma segunda janela: em outro monitor, ao lado das suas anotações ou na própria janela em que você já está trabalhando.
+
+O QUE ELE FAZ
+• Envia cliques comuns em links de uma guia, ou de todas as guias de uma janela, para a janela que você escolher.
+• Abre cada link em uma nova guia ou reutiliza uma única guia para todos os links.
+• Pode mudar para a nova guia e trazer essa janela para a frente, ou deixar você onde está.
+• Permite dar nomes às janelas para diferenciá-las com facilidade.
+• Pausar tudo com um clique, quando os links devem abrir normalmente por um tempo.
+• Listas de sites permitidos e bloqueados, para quando só alguns sites devem enviar links.
+• O ícone da barra de ferramentas mostra ON quando os links da guia atual estão sendo enviados.
+• Ctrl+clique, Cmd+clique, clique com o botão do meio e clique com o botão direito continuam funcionando como sempre.
+• Item opcional no menu do botão direito: “Abrir link na janela da rota”.
+• Disponível em 12 idiomas: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
+
+COMO USAR
+1. Abra duas janelas do navegador.
+2. Na janela em que você lê, abra um site e clique no ícone do LinkRelay.
+3. Escolha a janela em que os links devem abrir e clique em Começar a enviar links.
+4. Clique em um link. Ele abre na outra janela.
+
+PRIVACIDADE
+O LinkRelay funciona inteiramente no seu navegador. Não há conta, análise de uso nem rastreamento, e a extensão não faz nenhuma solicitação de rede por conta própria. Ela nunca armazena os links em que você clica nem o seu histórico de navegação. Ela não pede acesso a sites quando você a instala: ao abrir o painel, ela recebe acesso temporário apenas à guia atual. Se você quiser que todas as guias de uma janela enviem links, pode permitir sites específicos, ou todos os sites, e remover esse acesso a qualquer momento.
+
+As rotas duram até você fechar o navegador.
+
+CÓDIGO ABERTO
+O LinkRelay é um software livre sob a GNU General Public License v3. Código-fonte, problemas e traduções:
+https://github.com/helloworld0927/LinkRelay

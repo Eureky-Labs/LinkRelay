@@ -1,0 +1,30 @@
+LinkRelay membuka tautan yang Anda klik di satu jendela browser pada jendela lain yang Anda pilih. Halaman yang Anda klik tetap di tempatnya.
+
+Simpan daftar hasil pencarian, artikel, atau dokumentasi di satu jendela dan baca setiap tautan di jendela kedua: di monitor lain, di samping catatan Anda, atau di jendela yang sedang Anda pakai bekerja.
+
+FUNGSINYA
+• Mengirim klik tautan biasa dari satu tab, atau dari semua tab di sebuah jendela, ke jendela yang Anda pilih.
+• Membuka setiap tautan di tab baru, atau memakai ulang satu tab untuk semua tautan.
+• Bisa berpindah ke tab baru dan menampilkan jendela itu di depan, atau membiarkan Anda tetap di tempat.
+• Memungkinkan Anda memberi nama jendela agar mudah dibedakan.
+• Jeda semua dengan satu klik saat tautan perlu terbuka seperti biasa untuk sementara.
+• Daftar situs yang diizinkan dan diblokir, untuk saat hanya sebagian situs yang boleh mengirim tautan.
+• Ikon toolbar menampilkan ON saat tautan dari tab saat ini sedang dikirim.
+• Ctrl+klik, Cmd+klik, klik tengah, dan klik kanan tetap berfungsi seperti biasa.
+• Item menu klik kanan opsional: "Buka tautan di jendela rute".
+• Tersedia dalam 12 bahasa: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
+
+CARA MENGGUNAKAN
+1. Buka dua jendela browser.
+2. Di jendela tempat Anda membaca, buka sebuah situs web lalu klik ikon LinkRelay.
+3. Pilih jendela tempat tautan akan dibuka, lalu tekan Mulai kirim tautan.
+4. Klik sebuah tautan. Tautan itu terbuka di jendela lain.
+
+PRIVASI
+LinkRelay berjalan sepenuhnya di browser Anda. Tidak ada akun, analitik, maupun pelacakan, dan ekstensi ini tidak membuat permintaan jaringan sendiri. Ekstensi ini tidak pernah menyimpan tautan yang Anda klik atau riwayat penelusuran Anda. Saat dipasang, ekstensi ini tidak meminta akses situs: membuka panelnya memberinya akses sementara hanya ke tab saat ini. Jika Anda ingin semua tab di sebuah jendela mengirim tautan, Anda dapat mengizinkan situs tertentu, atau semua situs, dan mencabut akses itu kapan saja.
+
+Rute bertahan sampai Anda menutup browser.
+
+SUMBER TERBUKA
+LinkRelay adalah perangkat lunak bebas di bawah GNU General Public License v3. Kode sumber, masalah, dan terjemahan:
+https://github.com/helloworld0927/LinkRelay

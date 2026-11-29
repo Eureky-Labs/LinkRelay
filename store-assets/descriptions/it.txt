@@ -1,0 +1,30 @@
+LinkRelay apre i link su cui fai clic in una finestra del browser in un’altra finestra a tua scelta. La pagina su cui hai fatto clic resta dov’è.
+
+Tieni un elenco di risultati di ricerca, articoli o documentazione in una finestra e leggi ogni link in una seconda finestra: su un altro monitor, accanto ai tuoi appunti o nella finestra in cui stai già lavorando.
+
+COSA FA
+• Invia i normali clic sui link, da una scheda o da tutte le schede di una finestra, alla finestra che scegli.
+• Apre ogni link in una nuova scheda, oppure riutilizza una sola scheda per tutti i link.
+• Può passare alla nuova scheda e portare quella finestra in primo piano, oppure lasciarti dove sei.
+• Permette di dare un nome alle finestre per distinguerle facilmente.
+• Con un clic su «Pausa totale» i link si aprono normalmente per un po’.
+• Elenchi di siti consentiti e bloccati, per quando solo alcuni siti devono inviare i link.
+• L’icona nella barra degli strumenti mostra ON quando i link della scheda corrente vengono inviati.
+• Ctrl-clic, Cmd-clic, clic con il pulsante centrale e clic destro continuano a funzionare come al solito.
+• Voce facoltativa del menu contestuale: «Apri il link nella finestra del percorso».
+• Disponibile in 12 lingue: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
+
+COME SI USA
+1. Apri due finestre del browser.
+2. Nella finestra in cui leggi, apri un sito web e fai clic sull’icona di LinkRelay.
+3. Scegli la finestra in cui devono aprirsi i link, poi premi «Invia i link».
+4. Fai clic su un link. Si apre nell’altra finestra.
+
+PRIVACY
+LinkRelay funziona interamente nel tuo browser. Non c’è nessun account, nessuna analisi e nessun tracciamento, e l’estensione non effettua richieste di rete per conto proprio. Non salva mai i link su cui fai clic né la cronologia di navigazione. Non richiede alcun accesso ai siti quando la installi: aprendo il suo pannello ottiene un accesso temporaneo alla sola scheda corrente. Se vuoi che tutte le schede di una finestra inviino i link, puoi consentire siti specifici, oppure tutti i siti, e revocare l’accesso in qualsiasi momento.
+
+I percorsi durano finché non chiudi il browser.
+
+OPEN SOURCE
+LinkRelay è software libero distribuito con licenza GNU General Public License v3. Codice sorgente, segnalazioni e traduzioni:
+https://github.com/helloworld0927/LinkRelay

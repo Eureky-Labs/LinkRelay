@@ -73,7 +73,23 @@ https://github.com/helloworld0927/LinkRelay
 
 **Category:** choose the closest one in the dashboard's current list; tab and window tools usually go under **Productivity → Tools** or **Make Chrome Yours → Functionality & UI**. The store renamed its categories in 2024, so check the names in the dashboard.
 
-**Language:** English. After the item is created, add localized descriptions for the other 11 languages under the same tab, if you want them (not translated yet).
+**Language:** English is the default. The package has 12 `_locales`, so the dashboard lets you set a description for each of them: pick the language at the top of the Store listing tab and paste its file. The summary for each language comes from its `_locales/<dir>/messages.json` automatically.
+
+| Language | Description file (plain text, paste as is) |
+|---|---|
+| Bahasa Indonesia | `store-assets/descriptions/id.txt` |
+| Deutsch | `store-assets/descriptions/de.txt` |
+| Español | `store-assets/descriptions/es.txt` |
+| Français | `store-assets/descriptions/fr.txt` |
+| Italiano | `store-assets/descriptions/it.txt` |
+| Português (Brasil) | `store-assets/descriptions/pt_BR.txt` |
+| Русский | `store-assets/descriptions/ru.txt` |
+| 日本語 | `store-assets/descriptions/ja.txt` |
+| 한국어 | `store-assets/descriptions/ko.txt` |
+| 简体中文 | `store-assets/descriptions/zh_CN.txt` |
+| 繁體中文 | `store-assets/descriptions/zh_TW.txt` |
+
+They translate the English description above, and they quote each language's own interface labels (from `linkrelay/lib/locales/`). They are machine translations that no native speaker has reviewed yet. When the English description changes, update these files in the same commit.
 
 ### Graphics
 

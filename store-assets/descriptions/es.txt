@@ -1,0 +1,30 @@
+LinkRelay abre los enlaces en los que haces clic en una ventana del navegador en otra ventana que tú elijas. La página en la que hiciste clic se queda como está.
+
+Mantén una lista de resultados de búsqueda, artículos o documentación en una ventana y lee cada enlace en una segunda ventana: en otro monitor, junto a tus notas o en la ventana en la que ya estás trabajando.
+
+QUÉ HACE
+• Envía los clics normales en enlaces, desde una pestaña o desde todas las pestañas de una ventana, a la ventana que elijas.
+• Abre cada enlace en una pestaña nueva o reutiliza una sola pestaña para todos los enlaces.
+• Puede cambiar a la pestaña nueva y traer esa ventana al frente, o dejarte donde estás.
+• Permite poner nombre a las ventanas para distinguirlas con facilidad.
+• Con un clic en «Pausar todo», los enlaces se abren con normalidad durante un rato.
+• Listas de sitios permitidos y bloqueados, para cuando solo algunos sitios deban enviar enlaces.
+• El icono de la barra de herramientas muestra ON cuando se envían los enlaces de la pestaña actual.
+• Ctrl+clic, Cmd+clic, clic central y clic derecho siguen funcionando como siempre.
+• Elemento opcional del menú contextual: «Abrir enlace en la ventana de la ruta».
+• Disponible en 12 idiomas: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
+
+CÓMO USARLO
+1. Abre dos ventanas del navegador.
+2. En la ventana en la que lees, abre un sitio web y haz clic en el icono de LinkRelay.
+3. Elige la ventana en la que deben abrirse los enlaces y pulsa «Empezar a enviar enlaces».
+4. Haz clic en un enlace. Se abre en la otra ventana.
+
+PRIVACIDAD
+LinkRelay funciona por completo en tu navegador. No hay cuenta, ni análisis, ni seguimiento, y la extensión no realiza solicitudes de red por su cuenta. Nunca guarda los enlaces en los que haces clic ni tu historial de navegación. No pide acceso a sitios al instalarla: al abrir su panel obtiene acceso temporal solo a la pestaña actual. Si quieres que todas las pestañas de una ventana envíen enlaces, puedes permitir sitios concretos o todos los sitios, y quitar ese acceso en cualquier momento.
+
+Las rutas duran hasta que cierres el navegador.
+
+CÓDIGO ABIERTO
+LinkRelay es software libre con licencia GNU General Public License v3. Código fuente, incidencias y traducciones:
+https://github.com/helloworld0927/LinkRelay

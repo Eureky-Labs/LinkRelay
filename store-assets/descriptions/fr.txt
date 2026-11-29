@@ -1,0 +1,30 @@
+LinkRelay ouvre les liens sur lesquels vous cliquez dans une fenêtre du navigateur dans une autre fenêtre de votre choix. La page où vous avez cliqué reste telle quelle.
+
+Gardez une liste de résultats de recherche, d’articles ou de documentation dans une fenêtre et lisez chaque lien dans une deuxième fenêtre : sur un autre écran, à côté de vos notes ou dans la fenêtre où vous travaillez déjà.
+
+FONCTIONNALITÉS
+• Envoie les clics ordinaires sur les liens, depuis un onglet ou depuis tous les onglets d’une fenêtre, vers la fenêtre que vous choisissez.
+• Ouvre chaque lien dans un nouvel onglet, ou réutilise un seul onglet pour tous les liens.
+• Peut passer au nouvel onglet et mettre cette fenêtre au premier plan, ou vous laisser là où vous êtes.
+• Permet de nommer les fenêtres pour les distinguer facilement.
+• « Tout suspendre » d’un seul clic, pour que les liens s’ouvrent normalement pendant un moment.
+• Listes de sites autorisés et bloqués, pour que seuls certains sites envoient des liens.
+• L’icône de la barre d’outils affiche ON lorsque les liens de l’onglet actuel sont envoyés.
+• Ctrl+clic, Cmd+clic, clic central et clic droit fonctionnent comme d’habitude.
+• Élément facultatif du menu contextuel : « Ouvrir le lien dans la fenêtre de la redirection ».
+• Disponible en 12 langues : English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
+
+COMMENT L’UTILISER
+1. Ouvrez deux fenêtres du navigateur.
+2. Dans la fenêtre où vous lisez, ouvrez un site web et cliquez sur l’icône LinkRelay.
+3. Choisissez la fenêtre dans laquelle les liens doivent s’ouvrir, puis appuyez sur « Envoyer les liens ».
+4. Cliquez sur un lien. Il s’ouvre dans l’autre fenêtre.
+
+CONFIDENTIALITÉ
+LinkRelay fonctionne entièrement dans votre navigateur. Il n’y a ni compte, ni outil d’analyse, ni suivi, et l’extension n’effectue aucune requête réseau de sa propre initiative. Elle n’enregistre jamais les liens sur lesquels vous cliquez ni votre historique de navigation. Elle ne demande aucun accès aux sites à l’installation : l’ouverture de son panneau lui donne un accès temporaire à l’onglet actuel uniquement. Si vous voulez que tous les onglets d’une fenêtre envoient les liens, vous pouvez autoriser des sites précis, ou tous les sites, et retirer cet accès à tout moment.
+
+Les redirections durent jusqu’à la fermeture du navigateur.
+
+OPEN SOURCE
+LinkRelay est un logiciel libre distribué sous licence GNU General Public License v3. Code source, signalements de problèmes et traductions :
+https://github.com/helloworld0927/LinkRelay

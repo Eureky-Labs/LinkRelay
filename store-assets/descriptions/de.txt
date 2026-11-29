@@ -1,0 +1,30 @@
+LinkRelay öffnet Links, die du in einem Browserfenster anklickst, in einem anderen Fenster deiner Wahl. Die Seite, auf der du geklickt hast, bleibt unverändert.
+
+Lass Suchergebnisse, Artikel oder Dokumentation in einem Fenster stehen und lies jeden Link in einem zweiten Fenster: auf einem anderen Monitor, neben deinen Notizen oder in dem Fenster, in dem du ohnehin arbeitest.
+
+FUNKTIONEN
+• Leitet normale Linkklicks aus einem Tab oder aus jedem Tab eines Fensters in das Fenster weiter, das du auswählst.
+• Öffnet jeden Link in einem neuen Tab oder verwendet für alle Links denselben Tab.
+• Kann zum neuen Tab wechseln und dieses Fenster nach vorn holen oder dich dort lassen, wo du bist.
+• Du kannst Fenster benennen, damit sie sich leicht unterscheiden lassen.
+• Mit einem Klick auf „Alle pausieren“ öffnen sich Links für eine Weile wieder ganz normal.
+• Listen erlaubter und blockierter Websites, falls nur einige Websites Links weiterleiten sollen.
+• Das Symbol in der Symbolleiste zeigt ON, wenn Links aus dem aktuellen Tab weitergeleitet werden.
+• Strg-/Cmd-Klick, Mittelklick und Rechtsklick funktionieren weiterhin wie gewohnt.
+• Optionaler Eintrag im Kontextmenü: „Link im Weiterleitungsfenster öffnen“.
+• In 12 Sprachen verfügbar: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
+
+SO FUNKTIONIERT ES
+1. Öffne zwei Browserfenster.
+2. Öffne im Fenster, in dem du liest, eine Website und klicke auf das LinkRelay-Symbol.
+3. Wähle das Fenster, in dem Links geöffnet werden sollen, und klicke auf „Weiterleiten starten“.
+4. Klicke auf einen Link. Er öffnet sich im anderen Fenster.
+
+DATENSCHUTZ
+LinkRelay läuft vollständig in deinem Browser. Es gibt kein Konto, keine Analyse und kein Tracking, und die Erweiterung sendet von sich aus keine Netzwerkanfragen. Sie speichert weder die Links, die du anklickst, noch deinen Browserverlauf. Bei der Installation verlangt sie keinen Websitezugriff: Wenn du ihr Fenster öffnest, erhält sie nur vorübergehend Zugriff auf den aktuellen Tab. Wenn jeder Tab eines Fensters Links weiterleiten soll, kannst du bestimmte Websites oder alle Websites erlauben und diesen Zugriff jederzeit wieder entfernen.
+
+Weiterleitungen bleiben bestehen, bis du den Browser schließt.
+
+OPEN SOURCE
+LinkRelay ist freie Software unter der GNU General Public License v3. Quellcode, Probleme und Übersetzungen:
+https://github.com/helloworld0927/LinkRelay
