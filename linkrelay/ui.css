@@ -195,6 +195,11 @@ code {
 .maker__logo { display: block; width: auto; height: 18px; }
 .maker__sep { color: var(--muted); }
 
+/* "Version 1.0.0 · by [logo]", the last line of the settings and welcome pages */
+.version-line { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+
+.settings__foot { padding: 8px 4px 0; }
+
 svg.i {
   width: 16px;
   height: 16px;
@@ -831,18 +836,10 @@ body.settings { font-size: 14px; }
   padding: 40px 0 96px;
 }
 
-/* The sidebar: section nav, and the maker's logo under it. Sticks while the page scrolls. */
-.settings__side {
+.settings__nav {
   position: sticky;
   top: 96px;
   align-self: start;
-  display: grid;
-  gap: 18px;
-}
-
-.settings__maker { padding: 0 18px; }
-
-.settings__nav {
   display: grid;
   gap: 4px;
   padding: 6px;
@@ -1013,9 +1010,7 @@ kbd {
 
 @media (max-width: 860px) {
   .settings__layout { grid-template-columns: 1fr; gap: 20px; padding-top: 24px; }
-  .settings__side { position: static; gap: 12px; }
-  .settings__nav { display: flex; flex-wrap: wrap; }
-  .settings__maker { padding: 0 6px; }
+  .settings__nav { position: static; display: flex; flex-wrap: wrap; }
   .lists { grid-template-columns: 1fr; }
   .card { padding: 20px; border-radius: 20px; }
   .settings__title { font-size: 30px; }
@@ -1301,9 +1296,6 @@ body.welcome { font-size: 16px; }
   color: var(--muted);
   font-size: 13px;
 }
-
-/* "Version 1.0.0 · by [logo]" */
-.pagefoot #version { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; min-height: 0; gap: 40px; padding: 40px 0 64px; }

@@ -65,7 +65,7 @@ const MAKER_LOGO = Object.freeze({ light: 'icons/maker/eureky-labs-color.svg', d
  * as one link that opens the maker's site in a new tab. The words around the
  * name come from common.madeBy, so each language keeps its own word order.
  */
-export function makerLink(t) {
+function makerLink(t) {
   const slot = '\u0000';
   const [before = '', after = ''] = t('common.madeBy', { maker: slot }).split(slot).map((s) => s.trim());
   const logo = el('picture', {},
@@ -75,10 +75,13 @@ export function makerLink(t) {
     before ? el('span', { text: before }) : null, logo, after ? el('span', { text: after }) : null);
 }
 
-/** "Version 1.2.3" into `node`, followed by the maker's link unless `maker` is false. */
-export function fillVersionLine(node, t, { maker = true } = {}) {
-  const version = t('common.version', { version: chrome.runtime.getManifest().version });
-  node.replaceChildren(...(maker ? [version, el('span', { class: 'maker__sep', text: '·', attrs: { 'aria-hidden': 'true' } }), makerLink(t)] : [version]));
+/** "Version 1.2.3 · by [logo]" into `node`: the page's last line. */
+export function fillVersionLine(node, t) {
+  node.replaceChildren(
+    t('common.version', { version: chrome.runtime.getManifest().version }),
+    el('span', { class: 'maker__sep', text: '·', attrs: { 'aria-hidden': 'true' } }),
+    makerLink(t)
+  );
 }
 
 let flagSupport;
