@@ -8,7 +8,7 @@ import './look.css'
 // Put className="lr ..." on the Stage so look.css applies.
 
 export const TILE = new URL('./assets/tile.svg', import.meta.url).href
-export const TOOLBAR_ICON = new URL('./assets/clear.svg', import.meta.url).href
+export const TOOLBAR_ICON = new URL('./assets/toolbar-tile.svg', import.meta.url).href
 
 /** English UI strings, verbatim from linkrelay/lib/locales/en.js */
 export const STR = {

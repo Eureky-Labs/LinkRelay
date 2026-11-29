@@ -30,6 +30,6 @@ Each scene folder has a `REHEARSAL.md` with its design decisions and known compr
 5. Videos:
    ```sh
    node scripts/record.mjs "<preview>/?capture=lr-demo" --out out/lr-demo --seconds 14 --skip 14000 --fps 30 --scale 2 --gif-width 720
-   node scripts/record.mjs "<preview>/?capture=lr-welcome" --out out/lr-welcome --seconds 10.333 --fps 30 --scale 2 --formats mp4,webm
+   node scripts/record.mjs "<preview>/?capture=lr-welcome" --out out/lr-welcome --seconds 10.3333333 --skip 17366.6667 --fps 30 --scale 2 --formats mp4,webm
    ```
-   `--skip` starts on the second loop, so the first frame matches the last. Check the timing in each scene's `REHEARSAL.md` if you change the script.
+   `--skip` starts past the first loop, so the first frame matches the last. For the demo it is one whole loop. For the welcome video it is one loop (10.33 s) plus 7.03 s, so the video and its poster start on the payoff hold. Check the timing in each scene's `REHEARSAL.md` if you change the script.
