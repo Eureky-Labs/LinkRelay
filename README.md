@@ -4,6 +4,7 @@
 
 - Extension source, install steps and documentation: [`local-link-router/`](local-link-router/README.md)
 - Product specification: [`Link-Relay.md`](Link-Relay.md)
+- Interface languages: English, 繁體中文, 简体中文, 日本語 (Settings → Language)
 
 ## License
 

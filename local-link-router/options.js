@@ -1,116 +1,99 @@
-/* Options page: manage multiple rules, aliases, site access and defaults. */
+/* Settings page: language, defaults, routes, window names, site access and lists, menu and keys. */
 
+import { createTranslator } from './lib/i18n.js';
 import { statusText, errorText } from './lib/messages.js';
+import {
+  $, send, el, loadLanguage, translateDocument, fillLanguageSelect, bindLanguageSelect, windowName, reveal
+} from './lib/page.js';
 
 const BROAD_ORIGINS = ['http://*/*', 'https://*/*'];
-const $ = (id) => document.getElementById(id);
+let t = createTranslator('en');
+let language = null;
 let view = null;
-
-async function send(type, payload = {}) {
-  try {
-    return (await chrome.runtime.sendMessage({ type, ...payload })) || { ok: false, error: 'no-response' };
-  } catch {
-    return { ok: false, error: 'no-response' };
-  }
-}
 
 function showError(code) {
   $('error').hidden = !code;
-  $('error').textContent = code ? errorText(code) : '';
+  $('error').textContent = code ? errorText(code, t) : '';
 }
 
-function el(tag, text, attrs = {}) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  return node;
+function button(key, onClick, extra = '') {
+  return el('button', { text: t(key), class: `btn ${extra}`.trim(), attrs: { type: 'button' }, on: { click: onClick } });
 }
 
-function button(text, onClick) {
-  const b = el('button', text, { type: 'button' });
-  b.addEventListener('click', onClick);
-  return b;
+async function act(type, payload) {
+  showError(null);
+  const res = await send(type, payload);
+  if (!res.ok) showError(res.error);
+  await refresh();
+  return res;
 }
 
-function withAlias(label, alias) {
-  return alias ? `${label} “${alias}”` : label;
+function howText(rule) {
+  const parts = [t(rule.mode === 'reuse-tab' ? 'how.reuse' : 'how.newTab')];
+  parts.push(t(rule.activateTargetTab ? 'how.activate' : 'how.background'));
+  if (rule.focusTargetWindow) parts.push(t('how.focus'));
+  return parts.join(' · ');
 }
+
+// -------------------------------------------------------------------- render
 
 function renderRules() {
-  const body = $('rules');
-  body.replaceChildren();
+  const list = $('rules');
+  list.hidden = view.rules.length === 0;
   $('no-rules').hidden = view.rules.length > 0;
   $('clear-all').disabled = view.rules.length === 0;
-  for (const rule of view.rules) {
-    const tr = el('tr');
-    tr.append(el('td', `${rule.scope === 'tab' ? 'Tab' : 'Window'} — ${withAlias(rule.sourceLabel, rule.sourceAlias)}`));
-    tr.append(el('td', withAlias(rule.targetLabel, rule.targetAlias)));
-    const behavior = [
-      rule.mode === 'reuse-tab' ? 'Reuse dedicated tab' : 'New tab',
-      rule.activateTargetTab ? 'activate tab' : 'background tab',
-      rule.focusTargetWindow ? 'focus window' : 'keep focus'
-    ].join(', ');
-    tr.append(el('td', behavior));
-    let status;
-    if (rule.problem) status = statusText(rule.problem);
-    else if (rule.exception) status = 'Tab excluded from window route';
-    else if (!rule.enabled) status = 'Disabled';
-    else if (view.paused) status = 'Paused';
-    else status = 'Enabled';
-    tr.append(el('td', status));
-    const actions = el('td');
-    actions.append(button(rule.exception ? 'Remove exception' : rule.enabled ? 'Disable' : 'Enable', async () => {
-      showError(null);
-      const res = await send('setRuleEnabled', { ruleId: rule.id, enabled: !rule.enabled });
-      if (!res.ok) showError(res.error);
-      await refresh();
-    }));
-    actions.append(document.createTextNode(' '));
-    actions.append(button('Delete', async () => {
-      showError(null);
-      const res = await send('clearRoute', { ruleId: rule.id });
-      if (!res.ok) showError(res.error);
-      await refresh();
-    }));
-    tr.append(actions);
-    body.append(tr);
-  }
+  list.replaceChildren(...view.rules.map((rule) => {
+    const sourceWindow = windowName(t, rule.sourceNumber, rule.sourceAlias);
+    const source = t(rule.scope === 'tab' ? 'route.fromTab' : 'route.fromWindow', { window: sourceWindow });
+    let state;
+    let tone = '';
+    if (rule.problem) { state = statusText(rule.problem, t); tone = 'warn'; }
+    else if (rule.exception) state = t('route.state.leftOut');
+    else if (!rule.enabled) state = t('route.state.off');
+    else if (view.paused) { state = t('route.state.paused'); tone = 'warn'; }
+    else { state = t('route.state.on'); tone = 'on'; }
+    const toggleKey = rule.exception ? 'route.includeTab' : rule.enabled ? 'route.turnOff' : 'route.turnOn';
+    return el('li', {},
+      el('div', { class: 'grow' },
+        el('p', { class: 'route__line' },
+          el('span', { text: source }),
+          el('span', { class: 'route__to', text: t('route.to') }),
+          el('span', { text: windowName(t, rule.targetNumber, rule.targetAlias) })),
+        el('p', { class: 'route__how', text: rule.exception ? t('state.tabException.body') : howText(rule) })),
+      el('span', { class: 'chip', text: state, attrs: { 'data-tone': tone } }),
+      el('div', { class: 'actions' },
+        button(toggleKey, () => act('setRuleEnabled', { ruleId: rule.id, enabled: !rule.enabled })),
+        button('route.remove', () => act('clearRoute', { ruleId: rule.id }), 'btn--text btn--danger')));
+  }));
 }
 
 function renderWindows() {
-  const list = $('windows');
-  list.replaceChildren();
-  for (const w of view.windows) {
-    const li = el('li');
+  $('window-list').replaceChildren(...view.windows.map((w) => {
     const id = `alias-${w.id}`;
-    li.append(el('label', `${w.label} (${w.tabCount} tab${w.tabCount === 1 ? '' : 's'})`, { for: id }));
-    const input = el('input', undefined, { type: 'text', id, maxlength: '40' });
+    const input = el('input', { attrs: { type: 'text', id, maxlength: '40', autocomplete: 'off', spellcheck: 'false' } });
     input.value = w.alias;
-    li.append(input);
-    li.append(button('Save', async () => {
-      showError(null);
-      const res = await send('setAlias', { windowId: w.id, alias: input.value });
-      if (!res.ok) showError(res.error);
-      await refresh();
-    }));
-    list.append(li);
-  }
+    const save = () => act('setAlias', { windowId: w.id, alias: input.value });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') save(); });
+    return el('li', {},
+      el('label', { class: 'grow', attrs: { for: id } },
+        el('span', { class: 'route__line', text: t('window.label', { n: w.number ?? '?' }) }),
+        el('span', { class: 'route__how', text: t.count('tabs', w.tabCount) })),
+      el('div', { class: 'add-row' }, input, button('common.save', save)));
+  }));
 }
 
 function renderOrigins() {
-  const list = $('origins');
-  list.replaceChildren();
   const specific = view.origins.filter((o) => !BROAD_ORIGINS.includes(o));
+  $('origins').hidden = specific.length === 0;
   $('no-origins').hidden = view.origins.length > 0;
-  for (const origin of specific) {
-    const li = el('li');
-    li.append(el('code', origin));
-    li.append(button('Revoke', () => {
+  $('origins').replaceChildren(...specific.map((origin) => el('li', {},
+    el('span', { class: 'grow' }, el('code', { text: origin })),
+    button('common.remove', () => {
       showError(null);
       chrome.permissions.remove({ origins: [origin] }).then(refresh, () => showError('internal-error'));
-    }));
-    list.append(li);
-  }
+    }, 'btn--text btn--danger'))));
+  $('broad-on').hidden = !view.broad;
+  $('broad-confirm-row').hidden = view.broad;
   $('grant-broad').hidden = view.broad;
   $('revoke-broad').hidden = !view.broad;
   $('grant-broad').disabled = !$('broad-confirm').checked;
@@ -118,68 +101,102 @@ function renderOrigins() {
 
 function renderSiteLists() {
   const lists = view.sites;
-  const mode = document.querySelector(`input[name="site-mode"][value="${lists.mode}"]`);
-  if (mode) mode.checked = true;
+  for (const input of document.querySelectorAll('input[name="site-mode"]')) input.checked = input.value === lists.mode;
+  $('allow-unused').hidden = lists.mode === 'allowlist';
   for (const name of ['block', 'allow']) {
     const ul = $(`${name}-list`);
-    ul.replaceChildren();
+    ul.hidden = lists[name].length === 0;
     $(`no-${name}`).hidden = lists[name].length > 0;
-    for (const host of lists[name]) {
-      const li = el('li');
-      li.append(el('code', host));
-      li.append(document.createTextNode(' '));
-      li.append(button('Remove', async () => {
-        showError(null);
-        const res = await send('removeSite', { list: name, entry: host });
-        if (!res.ok) showError(res.error);
-        await refresh();
-      }));
-      ul.append(li);
-    }
+    ul.replaceChildren(...lists[name].map((entry) => el('li', {},
+      el('span', { class: 'grow' }, el('code', { text: entry })),
+      button('common.remove', () => act('removeSite', { list: name, entry }), 'btn--text btn--danger'))));
   }
 }
 
 function renderMenu() {
-  $('menu-status').textContent = view.contextMenu ? 'Context menu items are enabled.' : 'Context menu items are off.';
+  $('menu-status').textContent = t(view.contextMenu ? 'menu.on' : 'menu.off');
+  $('menu-status').dataset.tone = view.contextMenu ? 'on' : '';
   $('grant-menu').hidden = view.contextMenu;
   $('revoke-menu').hidden = !view.contextMenu;
 }
 
 function renderDefaults() {
-  document.querySelector(`input[name="mode"][value="${view.prefs.mode}"]`).checked = true;
+  for (const input of document.querySelectorAll('input[name="mode"]')) input.checked = input.value === view.prefs.mode;
   $('activate').checked = view.prefs.activateTargetTab;
   $('focus').checked = view.prefs.focusTargetWindow;
 }
 
-async function refresh() {
-  const res = await send('getOptionsState');
-  if (!res.ok) {
-    $('status').textContent = errorText(res.error);
-    return;
-  }
-  view = res;
-  $('status').textContent = view.paused ? statusText('paused') : `${view.rules.length} route(s) configured.`;
-  $('pause').textContent = view.paused ? 'Resume' : 'Pause';
+async function renderKeys() {
+  let commands = [];
+  try { commands = await chrome.commands.getAll(); } catch { /* keep "Not set" */ }
+  const key = (name) => {
+    const c = commands.find((x) => x.name === name);
+    return c && c.shortcut ? el('kbd', { text: c.shortcut }) : document.createTextNode(t('keys.none'));
+  };
+  $('key-open').replaceChildren(key('_execute_action'));
+  $('key-pause').replaceChildren(key('toggle-pause'));
+}
+
+function render() {
+  $('status').textContent = view.paused ? statusText('paused', t) : t.count('routes.count', view.rules.length);
+  $('pause').textContent = t(view.paused ? 'common.resume' : 'common.pauseAll');
   $('pause').setAttribute('aria-pressed', String(view.paused));
   renderRules();
   renderWindows();
   renderOrigins();
   renderSiteLists();
   renderMenu();
+  renderKeys();
 }
 
-function main() {
-  $('pause').addEventListener('click', async () => {
-    const res = await send('setPaused', { paused: !view.paused });
-    if (!res.ok) showError(res.error);
-    await refresh();
-  });
-  $('clear-all').addEventListener('click', async () => {
-    const res = await send('clearAll');
-    if (!res.ok) showError(res.error);
-    await refresh();
-  });
+async function refresh() {
+  const res = await send('getOptionsState');
+  if (!res.ok) {
+    $('status').textContent = errorText(res.error, t);
+    return;
+  }
+  view = res;
+  render();
+}
+
+function applyLanguage(nextT, nextLanguage) {
+  t = nextT;
+  language = nextLanguage;
+  translateDocument(t);
+  fillLanguageSelect($('language'), language, t);
+  $('version').textContent = t('common.version', { version: chrome.runtime.getManifest().version });
+  $('saved').textContent = '';
+  if (view) render();
+}
+
+// ---------------------------------------------------------------- section nav
+
+function trackSections() {
+  const links = [...document.querySelectorAll('.settings__nav a')];
+  const mark = (id) => {
+    for (const a of links) {
+      if (a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (visible.length) mark(visible[0].target.id);
+  }, { rootMargin: '-80px 0px -60% 0px' });
+  for (const a of links) {
+    const section = document.getElementById(a.getAttribute('href').slice(1));
+    if (section) observer.observe(section);
+  }
+  mark((location.hash || '#general').slice(1));
+}
+
+// ---------------------------------------------------------------------- main
+
+function bind() {
+  $('pause').addEventListener('click', () => act('setPaused', { paused: !view.paused }));
+  $('clear-all').addEventListener('click', () => act('clearAll'));
   $('broad-confirm').addEventListener('change', () => { $('grant-broad').disabled = !$('broad-confirm').checked; });
+  // Permission requests first in the handler: they need the user gesture.
   $('grant-broad').addEventListener('click', () => {
     showError(null);
     if (!$('broad-confirm').checked) return;
@@ -189,25 +206,39 @@ function main() {
     );
   });
   $('revoke-broad').addEventListener('click', () => {
+    showError(null);
     chrome.permissions.remove({ origins: BROAD_ORIGINS }).then(refresh, () => showError('internal-error'));
   });
-  $('defaults').addEventListener('submit', async (event) => {
-    event.preventDefault();
+  $('grant-menu').addEventListener('click', () => {
+    showError(null);
+    chrome.permissions.request({ permissions: ['contextMenus'] }).then(
+      (granted) => { if (!granted) showError('permission-denied'); return refresh(); },
+      () => showError('permission-denied')
+    );
+  });
+  $('revoke-menu').addEventListener('click', () => {
+    showError(null);
+    chrome.permissions.remove({ permissions: ['contextMenus'] }).then(refresh, () => showError('internal-error'));
+  });
+  $('change-keys').addEventListener('click', () => {
+    chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }).catch(() => {});
+  });
+
+  // Defaults save as soon as they change.
+  $('defaults').addEventListener('change', async () => {
     const prefs = {
       mode: document.querySelector('input[name="mode"]:checked').value,
       activateTargetTab: $('activate').checked,
       focusTargetWindow: $('focus').checked
     };
     const res = await send('setPreferences', { prefs });
-    $('saved').textContent = res.ok ? 'Saved.' : errorText(res.error);
+    $('saved').textContent = res.ok ? t('common.saved') : errorText(res.error, t);
+    $('saved').dataset.tone = res.ok ? 'on' : '';
   });
+  $('defaults').addEventListener('submit', (e) => e.preventDefault());
+
   for (const input of document.querySelectorAll('input[name="site-mode"]')) {
-    input.addEventListener('change', async () => {
-      showError(null);
-      const res = await send('setSiteMode', { mode: input.value });
-      if (!res.ok) showError(res.error);
-      await refresh();
-    });
+    input.addEventListener('change', () => act('setSiteMode', { mode: input.value }));
   }
   for (const name of ['block', 'allow']) {
     $(`${name}-form`).addEventListener('submit', async (event) => {
@@ -222,21 +253,23 @@ function main() {
       await refresh();
     });
   }
-  // Permission request first in the handler: it needs the user gesture.
-  $('grant-menu').addEventListener('click', () => {
-    showError(null);
-    chrome.permissions.request({ permissions: ['contextMenus'] }).then(
-      (granted) => { if (!granted) showError('permission-denied'); return refresh(); },
-      () => showError('permission-denied')
-    );
-  });
-  $('revoke-menu').addEventListener('click', () => {
-    showError(null);
-    chrome.permissions.remove({ permissions: ['contextMenus'] }).then(refresh, () => showError('internal-error'));
-  });
+  bindLanguageSelect($('language'), applyLanguage);
   chrome.permissions.onAdded.addListener(refresh);
   chrome.permissions.onRemoved.addListener(refresh);
-  refresh().then(() => { if (view) renderDefaults(); });
+}
+
+async function main() {
+  bind();
+  try {
+    const lang = await loadLanguage();
+    applyLanguage(createTranslator(lang.locale), lang);
+    await refresh();
+    if (view) renderDefaults();
+    trackSections();
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  } finally {
+    reveal();
+  }
 }
 
 main();

@@ -17,6 +17,10 @@ import {
 import { createRouter } from './routing.js';
 import { statusText } from './messages.js';
 import {
+  createTranslator, resolveLocale, readLanguagePref, writeLanguagePref, sanitizeLanguagePref,
+  LANGUAGE_PREFS, noticeStrings
+} from './i18n.js';
+import {
   createSiteStore, emptySiteLists, siteProblem, matchingEntries, pageHost, normalizeSiteEntry,
   SITE_MODES, MAX_SITE_ENTRIES
 } from './sites.js';
@@ -35,6 +39,9 @@ export function createController(chrome) {
   const router = createRouter({ chrome, store, readSites: sites.read });
   const extensionOrigin = chrome.runtime.getURL('');
   let initPromise = null;
+  // Only this worker writes the language preference, so a cache is safe; it
+  // is rebuilt from storage after every worker start.
+  let localeCache = null;
 
   // ---------------------------------------------------------------- helpers
 
@@ -44,6 +51,25 @@ export function createController(chrome) {
     } catch {
       return fallback;
     }
+  }
+
+  function browserLanguage() {
+    try {
+      return chrome.i18n && typeof chrome.i18n.getUILanguage === 'function' ? chrome.i18n.getUILanguage() : 'en';
+    } catch {
+      return 'en';
+    }
+  }
+
+  async function languageInfo() {
+    const pref = await readLanguagePref(chrome.storage.local);
+    const browser = resolveLocale('auto', browserLanguage());
+    return { pref, locale: resolveLocale(pref, browserLanguage()), browser };
+  }
+
+  async function translator() {
+    if (!localeCache) localeCache = (await languageInfo()).locale;
+    return createTranslator(localeCache);
   }
 
   /**
@@ -96,7 +122,8 @@ export function createController(chrome) {
   }
 
   async function setBadge(tabId, text, code) {
-    const title = `Local Link Router — ${statusText(code)}`;
+    const t = await translator();
+    const title = t('badge.title', { name: t('app.name'), status: statusText(code, t) });
     await safe(chrome.action.setBadgeText({ tabId, text }));
     if (text) {
       await safe(chrome.action.setBadgeBackgroundColor({
@@ -126,7 +153,8 @@ export function createController(chrome) {
     if (!tab || !isId(tab.id)) return null;
     const evaluation = await evaluateTab(tab, state, getWindow);
     const reply = await sendToTab(tab.id, {
-      type: 'state', active: evaluation.active, seq: state.seq, code: evaluation.code
+      type: 'state', active: evaluation.active, seq: state.seq, code: evaluation.code,
+      notices: noticeStrings((await translator()).locale)
     });
     const ready = !!reply && reply.ready === true;
     let text = '';
@@ -183,7 +211,8 @@ export function createController(chrome) {
   }
 
   async function notifyTabs(tabIds, code) {
-    await Promise.all(tabIds.map((id) => sendToTab(id, { type: 'notice', code })));
+    const notices = noticeStrings((await translator()).locale);
+    await Promise.all(tabIds.map((id) => sendToTab(id, { type: 'notice', code, notices })));
   }
 
   // ------------------------------------------------------------ lifecycle
@@ -356,14 +385,15 @@ export function createController(chrome) {
     if (!chrome.contextMenus) return false;
     await safe(chrome.contextMenus.removeAll());
     if (!(await menuGranted())) return false;
+    const t = await translator();
     await createMenu({
       id: MENU_OPEN_LINK,
-      title: 'Open link in route destination',
+      title: t('menu.openLink'),
       contexts: ['link'],
       documentUrlPatterns: [...HTTP_PATTERNS],
       targetUrlPatterns: [...HTTP_PATTERNS]
     });
-    await createMenu({ id: MENU_TOGGLE_PAUSE, title: 'Pause or resume all routing', contexts: ['action'] });
+    await createMenu({ id: MENU_TOGGLE_PAUSE, title: t('menu.togglePause'), contexts: ['action'] });
     return true;
   }
 
@@ -379,8 +409,9 @@ export function createController(chrome) {
       const code = result.status === 'uncertain' ? 'uncertain'
         : result.reason === 'target-closed' ? 'target-closed'
           : result.reason === 'local-network' ? 'menu-local-network' : 'menu-failed';
-      const reply = await sendToTab(tab.id, { type: 'notice', code });
-      if (!reply && (await injectInto(chrome, tab.id)).ok) await sendToTab(tab.id, { type: 'notice', code });
+      const notice = { type: 'notice', code, notices: noticeStrings((await translator()).locale) };
+      const reply = await sendToTab(tab.id, notice);
+      if (!reply && (await injectInto(chrome, tab.id)).ok) await sendToTab(tab.id, notice);
       await syncTabById(tab.id);
     }
     return result;
@@ -414,6 +445,7 @@ export function createController(chrome) {
   function describeWindow(w, state, focusedId) {
     return {
       id: w.id,
+      number: state.labels[w.id] ?? null,
       label: `Window ${state.labels[w.id] ?? '?'}`,
       alias: state.aliases[w.id] || '',
       tabCount: (w.tabs || []).length,
@@ -478,7 +510,8 @@ export function createController(chrome) {
         .filter((w) => w.id !== tab.windowId)
         .map((w) => describeWindow(w, state, focused && focused.id)),
       site: await siteAccessInfo(tab),
-      prefs
+      prefs,
+      language: await languageInfo()
     };
   }
 
@@ -664,6 +697,8 @@ export function createController(chrome) {
           : `Window ${state.labels[rule.sourceId] ?? '?'}`,
         sourceAlias: rule.scope === 'window' ? (state.aliases[rule.sourceId] || '') : '',
         targetLabel: `Window ${state.labels[rule.targetWindowId] ?? '?'}`,
+        sourceNumber: (rule.scope === 'tab' ? state.labels[sourceWindowId] : state.labels[rule.sourceId]) ?? null,
+        targetNumber: state.labels[rule.targetWindowId] ?? null,
         targetAlias: state.aliases[rule.targetWindowId] || '',
         problem
       });
@@ -677,7 +712,8 @@ export function createController(chrome) {
       broad: hasBroadAccess(all.origins),
       prefs: await readPreferences(chrome.storage.local),
       sites: await safe(sites.read(), emptySiteLists()),
-      contextMenu: await safe(chrome.permissions.contains({ permissions: ['contextMenus'] }), false)
+      contextMenu: await safe(chrome.permissions.contains({ permissions: ['contextMenus'] }), false),
+      language: await languageInfo()
     };
   }
 
@@ -753,10 +789,24 @@ export function createController(chrome) {
     return { ok: true, prefs };
   }
 
+  async function getLanguage() {
+    return { ok: true, ...(await languageInfo()) };
+  }
+
+  /** Switch the UI language; badge tooltips, menus and page notices follow. */
+  async function setLanguage(msg) {
+    if (!LANGUAGE_PREFS.includes(msg.language)) return { ok: false, error: 'invalid-language' };
+    await writeLanguagePref(chrome.storage.local, sanitizeLanguagePref(msg.language));
+    localeCache = null;
+    await ensureMenus();
+    await syncAll();
+    return { ok: true, ...(await languageInfo()) };
+  }
+
   const PRIVILEGED = {
     getPopupState, setRoute, setRuleEnabled, clearRoute, clearAll, setPaused,
     createDestinationWindow, setAlias, getOptionsState, setPreferences,
-    setSiteMode, addSite, removeSite, setSiteForTab
+    setSiteMode, addSite, removeSite, setSiteForTab, getLanguage, setLanguage
   };
 
   // ------------------------------------------------------------ messages
@@ -774,7 +824,10 @@ export function createController(chrome) {
       // The script that said hello is live; reflect that on the badge.
       const text = evaluation.rule ? (evaluation.active ? 'ON' : '!') : '';
       await setBadge(tab.id, text, evaluation.code);
-      return { active: evaluation.active, seq: state.seq, code: evaluation.code };
+      return {
+        active: evaluation.active, seq: state.seq, code: evaluation.code,
+        notices: noticeStrings((await translator()).locale)
+      };
     }
     return { ok: false, error: 'unknown-message' };
   }

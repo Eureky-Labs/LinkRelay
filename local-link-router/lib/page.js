@@ -1,0 +1,90 @@
+/*
+ * Helpers shared by the extension pages (popup, settings, welcome). DOM is
+ * built with createElement/textContent only; no HTML strings are parsed.
+ */
+
+import { createTranslator, LANGUAGES, languageName, matchLocale } from './i18n.js';
+
+export const $ = (id) => document.getElementById(id);
+
+export async function send(type, payload = {}) {
+  try {
+    const response = await chrome.runtime.sendMessage({ type, ...payload });
+    return response || { ok: false, error: 'no-response' };
+  } catch {
+    return { ok: false, error: 'no-response' };
+  }
+}
+
+/** el('button', { text, class, attrs, on: { click } }, ...children) */
+export function el(tag, options = {}, ...children) {
+  const node = document.createElement(tag);
+  if (options.text !== undefined) node.textContent = options.text;
+  if (options.class) node.className = options.class;
+  for (const [k, v] of Object.entries(options.attrs || {})) {
+    if (v === false || v === null || v === undefined) continue;
+    node.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const [type, fn] of Object.entries(options.on || {})) node.addEventListener(type, fn);
+  for (const child of children) if (child !== null && child !== undefined && child !== false) node.append(child);
+  return node;
+}
+
+/** Ask the worker for the language setting; fall back to the browser language. */
+export async function loadLanguage() {
+  const res = await send('getLanguage');
+  if (res.ok) return { pref: res.pref, locale: res.locale, browser: res.browser };
+  const locale = matchLocale(globalThis.navigator && navigator.language);
+  return { pref: 'auto', locale, browser: locale };
+}
+
+/** Fill [data-i18n], [data-i18n-aria-label], [data-i18n-title] and the document language. */
+export function translateDocument(t, root = document) {
+  for (const node of root.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
+  for (const node of root.querySelectorAll('[data-i18n-aria-label]')) {
+    node.setAttribute('aria-label', t(node.dataset.i18nAriaLabel));
+  }
+  for (const node of root.querySelectorAll('[data-i18n-title]')) node.title = t(node.dataset.i18nTitle);
+  const titleKey = document.documentElement.dataset.titleKey;
+  if (titleKey) document.title = t(titleKey);
+  document.documentElement.lang = t.locale;
+}
+
+/** A <select> of "Browser language (…)" plus every language in its own name. */
+export function fillLanguageSelect(select, language, t) {
+  select.replaceChildren(
+    el('option', { text: t('lang.auto', { language: languageName(language.browser) }), attrs: { value: 'auto' } }),
+    ...LANGUAGES.map((l) => el('option', { text: l.name, attrs: { value: l.code, lang: l.code } }))
+  );
+  select.value = language.pref;
+}
+
+/**
+ * Wire a language <select>: saves through the worker, then calls
+ * `onChange(t, language)` so the page can re-render in place.
+ */
+export function bindLanguageSelect(select, onChange) {
+  select.addEventListener('change', async () => {
+    const res = await send('setLanguage', { language: select.value });
+    if (!res.ok) return;
+    const language = { pref: res.pref, locale: res.locale, browser: res.browser };
+    onChange(createTranslator(language.locale), language);
+  });
+}
+
+/** "Window 2" or "Window 2 “Research”" in the current language. */
+export function windowName(t, number, alias) {
+  const label = Number.isInteger(number) ? t('window.label', { n: number }) : t('window.unknown');
+  return alias ? t('window.withAlias', { label, alias }) : label;
+}
+
+/** "https://example.com/*" -> "example.com" */
+export function hostFromPattern(pattern) {
+  const m = /^[a-z]+:\/\/([^/]+)\//i.exec(pattern || '');
+  return m ? m[1] : '';
+}
+
+/** Show the page once its words are in place (avoids a flash of English). */
+export function reveal() {
+  document.documentElement.classList.remove('is-booting');
+}

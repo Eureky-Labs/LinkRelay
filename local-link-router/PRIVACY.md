@@ -24,8 +24,9 @@ It is reset on extension install, update or reload, and at browser startup. Rule
 
 ### `chrome.storage.local` (persistent)
 
-- Your defaults for new routes: opening mode (new tab / reuse dedicated tab), activate destination tab, and focus destination window.
-- The site allowlist and blocklist, if you use them: the list mode and the **host names you added** (for example `example.com`). Entries are reduced to the host name before saving, so a pasted URL's path, query or fragment is never stored. "Turn off routing on this site" in the popup stores the current page's host name, and only when you click it. The lists stay on this device until you remove entries or uninstall the extension; they are never synced or sent anywhere.
+- Your defaults for new routes: opening mode (new tab / reuse dedicated tab), switch to the new tab, and bring the destination window to the front. They are saved as soon as you change them on the Settings page.
+- Your language setting, under the key `uiLanguage`: one of `auto` (follow the browser language), `en`, `zh-TW`, `zh-CN` or `ja`. It holds only that choice.
+- The site allowlist and blocklist, if you use them: the list mode and the **host names you added** (for example `example.com`). Entries are reduced to the host name before saving, so a pasted URL's path, query or fragment is never stored. "Turn off on this site" in the popup stores the current page's host name, and only when you click it. The lists stay on this device until you remove entries or uninstall the extension; they are never synced or sent anywhere.
 
 ### Never stored
 
@@ -41,8 +42,8 @@ The optional context menu (FR-16) stores nothing: the link address from a menu c
 
 ## Site access
 
-The extension requests no site access at install. Temporary access comes from opening the popup on a tab. Persistent access is granted only if you click the grant buttons and confirm the browser prompt. Granting access to a site lets the browser run the extension's content script there; the code is designed to read only the address of links you click on routed tabs. A host permission technically allows more, which is why it is opt-in and revocable at any time (popup, options page, or the browser's extension details page).
+The extension requests no site access at install. The bundled fonts load from the extension package (the manifest CSP allows `font-src 'self'` only); no font or other resource is fetched from the network. Temporary access comes from opening the popup on a tab. Persistent access is granted only if you click **Always allow** (one site) or **Allow all websites** (Settings page) and confirm the browser prompt. Granting access to a site lets the browser run the extension's content script there; the code is designed to read only the address of links you click on routed tabs. A host permission technically allows more, which is why it is opt-in and revocable at any time (popup, Settings page, or the browser's extension details page).
 
 ## Deleting your data
 
-Remove the extension from `chrome://extensions` or `edge://extensions`. This deletes everything it stored. To clear only the session data without removing it, use **Clear route** / **Clear all rules**, or reload the extension.
+Remove the extension from `chrome://extensions` or `edge://extensions`. This deletes everything it stored. To clear only the session data without removing it, use **Remove** / **Remove all routes**, or reload the extension.

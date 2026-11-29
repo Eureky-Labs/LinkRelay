@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "Local Link Router",
+    "description": "Extension name (brand, not translated)."
+  },
+  "extDescription": {
+    "message": "在一个浏览器窗口点击链接，就会在你选择的另一个窗口打开。仅在本机运行，无需账号。",
+    "description": "Store and extensions-page description, 132 characters at most."
+  },
+  "cmdOpen": {
+    "message": "打开 Local Link Router（同时允许当前标签页）",
+    "description": "Keyboard shortcut description for opening the popup."
+  },
+  "cmdPause": {
+    "message": "暂停或继续所有转发",
+    "description": "Keyboard shortcut description for the pause toggle."
+  }
+}

@@ -4,7 +4,7 @@ A Manifest V3 extension for Chrome and Microsoft Edge (desktop) that routes ordi
 
 Everything runs locally. There is no backend, account, analytics, or network access of its own. See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
-> **Verification status:** see [Verification status](#verification-status). Automated mock tests and a headless real-browser smoke test (Chrome for Testing and Edge, macOS) exist; a quick manual pass (popup, `activeTab`, permission prompt, options page) was reported working by the user; the full manual checklist has not been run.
+> **Verification status:** see [Verification status](#verification-status). Automated mock tests and a headless real-browser smoke test (Chrome for Testing and Edge, macOS) exist. The smoke test was re-run on Chrome for Testing after the UI redesign; Edge was not. A quick manual pass (popup, `activeTab`, permission prompt, options page) was reported working by the user on the old UI. The redesigned popup, settings and welcome pages have not been checked by hand in a real browser, and the full manual checklist has not been run.
 
 ## Requirements
 
@@ -35,18 +35,21 @@ Click the puzzle-piece (Extensions) button in the toolbar and pin **Local Link R
 ## Quick start: Window A to Window B
 
 1. Open at least two normal browser windows. Window A holds the pages whose links you want to route; Window B is the destination.
-2. In Window A, open a normal http(s) page and click the toolbar icon (or press Alt+Shift+L). Opening the popup authorizes the current tab temporarily through `activeTab`.
-3. Choose the scope:
-   - **Current tab**: only this tab is routed.
-   - **Entire current window**: every tab in this window is routed, but only on sites the extension may access (see [Granting site access](#granting-site-access)).
-4. Choose the destination from the list (labelled "Window 1", "Window 2", ... with tab count and an optional alias), or click **New window** to create one.
-5. Choose the opening behavior:
-   - **New tab** (default): every routed click opens a new tab in Window B.
-   - **Reuse dedicated tab**: the first routed click creates a dedicated tab in Window B; later clicks navigate that same tab, replacing whatever you loaded in it. No other tab is touched.
-   - **Activate destination tab** (default on): the new or reused tab becomes the active tab of Window B.
-   - **Focus destination window** (default off): additionally brings Window B to the front. Independent of tab activation.
-6. Click **Set route** (the button reads **Update route** when a route already exists).
+2. In Window A, open a normal http(s) page and click the toolbar icon (or press Alt+Shift+L). Opening the popup authorizes the current tab temporarily through `activeTab`. A state card at the top says what happens on this tab and, when there is one, offers a single fix button (for example **Reload page**, **Turn back on**, **Resume**). On pages that can never send links (browser pages, extension stores, local files) the setup form is hidden and only existing routes are shown.
+3. Choose the scope with the switch under the state card:
+   - **This tab**: only this tab is routed.
+   - **Whole window**: every tab in this window is routed, but only on sites the extension may access (see [Granting site access](#granting-site-access)). The form links to the access setting with **Allow all sites**.
+4. Under "Open them in", pick the destination window card (labelled "Window 1", "Window 2", ... with tab count and an optional name), or click **New window** to create one.
+5. Optionally open the collapsed **Options** disclosure and choose the opening behavior:
+   - **A new tab for each link** (default): every routed click opens a new tab in Window B.
+   - **One tab, reused for every link**: the first routed click creates a dedicated tab in Window B; later clicks navigate that same tab, replacing whatever you loaded in it. No other tab is touched.
+   - **Switch to the new tab** (default on): the new or reused tab becomes the active tab of Window B.
+   - **Bring that window to the front** (default off): additionally brings Window B to the front. Independent of tab activation.
+   - **Save name** stores a name for the selected window.
+6. Click **Start sending links**.
 7. Click a link in Window A. It opens in Window B and Window A does not navigate.
+
+Once a route exists, the popup shows a summary of it ("Links open in ...") with **Turn off** / **Turn on**, **Change** (reopens the form; the button then reads **Save changes**) and **Remove**. A tab that follows a window route instead shows **Leave this tab out** and **Send this tab elsewhere**.
 
 ### Badge
 
@@ -56,22 +59,29 @@ Click the puzzle-piece (Extensions) button in the toolbar and pin **Local Link R
 | `!` | A route exists but is not effective: site access missing, unsupported page, destination closed or invalid, or the page script is not ready (reload the page or reopen the popup). |
 | (empty) | No effective route for this tab, or routing is paused. |
 
-The popup shows the same status in words. The tooltip of the toolbar icon also carries it.
+The popup state card shows the same status in words. The tooltip of the toolbar icon also carries it.
+
+## Language and welcome page
+
+- **Language.** Settings → "Language and defaults" → **Language**: **Browser language (…)** (default; follows the browser UI language, with zh-HK, zh-MO and zh-Hant mapped to Traditional Chinese and other zh to Simplified Chinese), English, 繁體中文, 简体中文, 日本語. The choice changes the popup, the settings page, the welcome page, the toolbar tooltip, the right-click menu items and the in-page notices. It is stored in `chrome.storage.local` under `uiLanguage` (`auto`, `en`, `zh-TW`, `zh-CN` or `ja`).
+- **Browser-language-only strings.** The extension name, the store description and the shortcut descriptions come from `_locales/` and follow the browser language only (a Chrome limitation); the language setting does not change them.
+- **Defaults.** The defaults for new routes in the same Settings section are saved as soon as you change them. There is no Save button.
+- **Welcome page.** `welcome.html` opens once, on first install (not on update or reload), and shows the three setup steps. The popup footer link **How it works** opens it again.
 
 ## Granting site access
 
 The extension asks for no site access at install time. Which pages can be routed depends on how access was granted:
 
 - **Temporary, tab only (default).** Opening the popup (toolbar click or Alt+Shift+L) grants `activeTab` for the current tab. It lasts until that tab navigates to another site or closes. Same-origin reloads are reinjected while the grant lasts, after the page finishes loading. After a cross-origin navigation, clicks are native until you open the popup on that tab again.
-- **Persistent access for one site.** In the popup, under **Site access**, click **Grant persistent access to `<origin>`** (for example `https://example.com/*`). The browser shows a permission prompt. The extension then registers a content script for that origin and routing works on reloads and in new tabs on that site.
-- **Optional access to all HTTP(S) sites.** Under **Access to all HTTP(S) sites (optional)**, tick **I understand** and click **Grant access to all sites**. Needed only if a window rule should cover every site you open in that window. The browser warns that the extension can "read and change" data on all websites; the code is designed to read only the address of the clicked link, but the permission technically allows more.
+- **Persistent access for one site.** In the popup, under **This site**, click **Always allow `<host>`**. The browser shows a permission prompt for that origin (for example `https://example.com/*`). The extension then registers a content script for that origin and routing works on reloads and in new tabs on that site.
+- **Optional access to all HTTP(S) sites.** On the Settings page, under **Site access** → **All websites**, tick **I understand this covers every website.** and click **Allow all websites**. The popup no longer has this button; its whole-window form links there with **Allow all sites**. Needed only if a window rule should cover every site you open in that window. The browser warns that the extension can "read and change" data on all websites; the code is designed to read only the address of the clicked link, but the permission technically allows more.
 
 These grants are extension-wide. They are not limited to Window A: the extension is allowed on those sites in every window, and routing happens only where a route exists.
 
 ### Revoking access
 
-- In the popup: **Revoke site access** (single site) or **Revoke access to all sites**.
-- On the options page (popup footer: **Manage rules and permissions**).
+- In the popup: **Remove access** (single site).
+- On the Settings page (popup footer: **Settings**), section **Site access**: **Remove** next to a site, or **Remove access to all websites**.
 - In the browser: extension details page, **Site access**.
 
 Revoking removes the registered content script for those sites; scripts already loaded in open pages become inert because the worker re-checks access before dispatching. Note: removing a single-site permission while all-sites access is granted may not reduce access; revoke broad access separately.
@@ -80,8 +90,8 @@ Revoking removes the registered content script for those sites; scripts already 
 
 Decide on which pages a click may be routed. The lists match the **page you click on**, not the link's destination.
 
-- **Popup:** on an accessible page, **Turn off routing on this site** adds the page's host name to the blocklist; **Turn routing back on for this site** removes every blocklist entry that matches it. In allowlist mode the popup also offers **Add this site to the allowlist** / **Remove this site from the allowlist**.
-- **Options page → Site allowlist and blocklist:** add or remove entries, and choose between **Every site the extension can access, except blocked sites** (default) and **Only allowlisted sites**.
+- **Popup:** on an accessible page, under **This site**, **Turn off on this site** adds the page's host name to the blocklist; **Turn back on for this site** removes every blocklist entry that matches it. In allowlist mode the popup also offers **Add to allowed sites** / **Remove from allowed sites**.
+- **Settings page → Allowed and blocked sites:** add (**Block site**, **Allow site**) or **Remove** entries, and choose between **Every site, except blocked ones** (default) and **Only allowed sites**.
 - An entry is a host name: `example.com` also covers `docs.example.com`, but not `badexample.com`. You can paste a full URL; only the host name is kept (scheme, port, path and query are dropped). Up to 200 entries per list.
 - The blocklist always wins over the allowlist. A listed site still needs site access (temporary or persistent) to be routed; the lists never grant access.
 - On a blocked or not-allowed page, links behave normally and the badge shows `!` with the reason in its tooltip.
@@ -91,29 +101,29 @@ Separately, a link from a public page to a **local-network address** (`localhost
 
 ## Context menu (optional)
 
-Off by default. On the options page, **Context menu (optional) → Enable context menu** asks the browser for the optional "context menus" permission. Once granted:
+Off by default. On the Settings page, **Right-click menu and shortcuts → Right-click menu → Turn on right-click menu** asks the browser for the optional "context menus" permission. Once granted:
 
-- Right-click a link → **Open link in route destination**. The link opens in the destination window of the route that applies to the current tab (tab route, else window route), with the same checks as a routed click: pause, the site lists, site access, the local-network guard, and the destination window still existing. Links in iframes work through this menu (normal clicks route only in the top frame). If the link cannot be sent, nothing opens and the page shows a short notice explaining why.
+- Right-click a link → **Open link in the route’s window**. The link opens in the destination window of the route that applies to the current tab (tab route, else window route), with the same checks as a routed click: pause, the site lists, site access, the local-network guard, and the destination window still existing. Links in iframes work through this menu (normal clicks route only in the top frame). If the link cannot be sent, nothing opens and the page shows a short notice explaining why.
 - Right-click the toolbar icon → **Pause or resume all routing**.
 
-**Disable context menu** removes the permission again. The keyboard shortcuts are described under [Pause and resume](#pause-and-resume).
+**Turn off right-click menu** removes the permission again. The keyboard shortcuts are described under [Pause and resume](#pause-and-resume).
 
 ## Resetting rules
 
-- **Clear route** in the popup removes the route for the selected scope.
-- **Clear all rules** on the options page removes every route.
+- **Remove** in the popup removes the route for the selected scope (or per route in the Settings page's "Active routes" list).
+- **Remove all routes** on the Settings page removes every route.
 - **Reload the extension** (Reload button on the extensions page) or restart the browser. Routes are session-only and are never restored after a restart: tab and window IDs are only valid within one browser session.
 
 ## Pause and resume
 
-- The **Pause** / **Resume** button in the popup (also on the options page) stops all routing without deleting routes.
+- The **Pause all** / **Resume** button in the popup header (also on the Settings page) stops all routing without deleting routes. While paused, the popup state card offers **Resume**.
 - **Alt+Shift+L** opens the popup (the `_execute_action` command; Alt+Shift+L is the suggested default and may be changed or conflict with other shortcuts).
 - The command **Pause or resume all routing** has no default key. Assign one at `chrome://extensions/shortcuts` or `edge://extensions/shortcuts`.
 
 ## Rule precedence
 
 1. Global pause overrides everything.
-2. A tab rule overrides a window rule. **Disable for this tab** on a tab that follows a window route creates an explicit, marked exception: that tab stays native. The popup button then reads **Remove tab exception** (options page: **Remove exception**); it deletes the exception so the tab follows the current window rule again. Plain tab routes still use **Disable route** / **Enable route**.
+2. A tab rule overrides a window rule. **Leave this tab out** on a tab that follows a window route creates an explicit, marked exception: that tab stays native. The popup then shows "This tab is left out" with **Include this tab again** (Settings page: **Include tab again**); it deletes the exception so the tab follows the current window rule again. **Send this tab elsewhere** instead gives the tab its own tab route. Plain tab routes use **Turn off** / **Turn on**.
 3. Otherwise the window rule of the tab's window applies.
 
 A tab or window has at most one rule. There is no chained routing: a destination tab is not a user click. The destination must differ from the source window (same-window routes are rejected).
@@ -147,11 +157,15 @@ See [TESTING.md](TESTING.md) for what is covered and for the manual browser chec
 
 ```text
 local-link-router/
-├── manifest.json        MV3 manifest (permissions, CSP, commands)
+├── manifest.json        MV3 manifest (permissions, CSP incl. font-src 'self', commands)
 ├── background.js         service worker entry; registers listeners synchronously
 ├── content.js            top-frame content script (classic script, inert until handshake)
-├── popup.html/.js/.css   toolbar popup
-├── options.html/.js      options page: rules, aliases, site access, defaults
+├── popup.html/.js        toolbar popup
+├── options.html/.js      Settings page: language, defaults, routes, window names, site access, site lists, menu
+├── welcome.html/.js      first-install page with the three setup steps
+├── ui.css                shared design system for all pages (replaces popup.css)
+├── _locales/             manifest strings: en, zh_TW, zh_CN, ja (name, description, shortcuts)
+├── fonts/                Funnel Sans and Funnel Display (SIL Open Font License 1.1), OFL.txt
 ├── lib/
 │   ├── controller.js     worker logic: UI messages, handshake, lifecycle, badge
 │   ├── routing.js        validation and dispatch to the destination window
@@ -159,11 +173,14 @@ local-link-router/
 │   ├── sites.js          site allowlist/blocklist, local-network guard
 │   ├── permissions.js    host access checks, content-script registration, injection
 │   ├── eligibility.js    click and URL eligibility (shared by content script and worker)
-│   └── messages.js       user-facing status and error text
+│   ├── messages.js       user-facing status and error text
+│   ├── i18n.js           translation runtime and language setting
+│   ├── page.js           helpers shared by the popup, settings and welcome pages
+│   └── locales/          en, zh-TW, zh-CN, ja dictionaries
 ├── icons/
 ├── tests/                Node tests, browser/smoke.mjs (real-browser smoke test), fixtures/ (HTML pages for manual testing)
 ├── tools/                icon generator; static checks
-├── README.md  SECURITY.md  PRIVACY.md  TESTING.md  LICENSE
+├── README.md  SECURITY.md  PRIVACY.md  TESTING.md  LICENSE   (LICENSE: GNU GPL v3.0)
 ```
 
 ## What gets routed
@@ -174,7 +191,7 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 **Feature status**
 
-- Implemented (P1/P2): FR-13 site allowlist/blocklist plus per-site grant/revoke, FR-16 optional context-menu action, session-local window aliases, an options page managing multiple rules, keyboard shortcut (popup, plus a pause toggle command).
+- Implemented (P1/P2): FR-13 site allowlist/blocklist plus per-site grant/revoke, FR-16 optional context-menu action, session-local window aliases, a Settings page managing multiple rules, keyboard shortcut (popup, plus a pause toggle command), a language setting (English, Traditional and Simplified Chinese, Japanese) and a first-install welcome page.
 - Not implemented: FR-17 domain-based routing and import/export.
 - FR-16 uses an *optional* `contextMenus` permission, so the menu does not exist until you enable it. A menu that the browser keeps after the permission is revoked (until the worker restarts) does nothing: clicks are ignored without the permission.
 - FR-13 matches host names (with subdomains) of the source page only. There are no wildcard paths, per-port or per-scheme entries, and no destination-based lists (that would be FR-17).
@@ -200,20 +217,23 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 - If routing fails definitively (no route, missing permission, destination closed), the content script falls back on a best-effort `location.assign` or `window.open(url, '_blank', 'noopener')`. This may differ from a native click in referrer, `rel`, `ping` and user activation, and a popup blocker may block the `_blank` fallback. Uncertain results (timeout, channel closed) show an in-page notice and are never retried.
 - Destination navigation uses `tabs.create` / `tabs.update`, which differs from native clicks in referrer, opener, `rel`, `ping`, user activation and site session flows.
-- **Focus destination window** uses `chrome.windows.update({focused: true})`. OS window managers (notably macOS Spaces and Windows focus-stealing prevention) may ignore it or behave differently. Reported working on macOS in the quick manual pass; not checked with Spaces, other OSes or full-screen windows.
+- **Bring that window to the front** uses `chrome.windows.update({focused: true})`. OS window managers (notably macOS Spaces and Windows focus-stealing prevention) may ignore it or behave differently. Reported working on macOS in the quick manual pass; not checked with Spaces, other OSes or full-screen windows.
 - A new destination window is created with `windows.create({focused: false})`; some platforms may still focus it.
 
 **Internals**
 
 - Request-ID de-duplication is in memory only (the worker stays alive while a message is in flight).
 - Window labels ("Window 1", ...) are session-local numbers assigned by the extension; native window names are not available to extensions.
+- The extension name, store description and shortcut descriptions follow the browser language only, not the language setting (they come from `_locales/`).
 
 ## Verification status
 
-- **Automated Node suite:** 96 tests (`npm test`) pass on Node 24.22.3. They run against a fake `chrome` API; the content-script tests run the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM.
-- **Automated real-browser smoke test** (`tests/browser/smoke.mjs`), run on 2026-11-29 on macOS (Apple Silicon), headless: Chrome for Testing 152.0.7977.75, 28/28 checks passed; Microsoft Edge 158.0.4370.45, 28/28 checks passed. It covers basic A to B routing, `target=_blank`, ineligible clicks staying native, reuse of the dedicated tab, pause/resume, the site blocklist (add and remove), a loopback link not being routed, both context-menu items being created when the permission is held, same-origin reload, routing after the service worker was stopped, a window rule, and a closed destination (native fallback, badge `!`). Test-only deviation: the copy of the extension under test gets `host_permissions: ["http://smoke.test/*"]` and the `contextMenus` permission pre-granted, because permission prompts and toolbar clicks cannot be automated. So it exercises the persistent-site-access path (registered content scripts plus `executeScript`) but **not** `activeTab`, permission prompts, or the popup and options page UI.
-- **Quick manual pass (user-reported, 2026-11-29, macOS, browser/version not recorded):** the user reported that a short manual check worked: loading unpacked, an A to B route set from the popup via the toolbar click (`activeTab` path), the permission prompt for site access and revocation in the browser's extension settings, the options page, and the focus / background-tab options. The full manual checklist rows were not filled in.
+- **Automated Node suite:** 105 tests (`npm test`) pass on Node 24.22.3. They run against a fake `chrome` API; the content-script tests run the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM. They include `tests/i18n.test.js`: dictionary completeness and placeholders, locale matching, the language setting, and the localized badge tooltip, menus and in-page notices.
+- **Automated real-browser smoke test** (`tests/browser/smoke.mjs`), macOS (Apple Silicon), headless. Re-run on 2026-11-29 after the UI redesign: Chrome for Testing 152.0.7977.75, 28/28 checks passed. **Edge was not re-run after the redesign;** the earlier result (Microsoft Edge 158.0.4370.45, 28/28 checks passed) is from before it. It covers basic A to B routing, `target=_blank`, ineligible clicks staying native, reuse of the dedicated tab, pause/resume, the site blocklist (add and remove), a loopback link not being routed, both context-menu items being created when the permission is held, same-origin reload, routing after the service worker was stopped, a window rule, and a closed destination (native fallback, badge `!`). Test-only deviation: the copy of the extension under test gets `host_permissions: ["http://smoke.test/*"]` and the `contextMenus` permission pre-granted, because permission prompts and toolbar clicks cannot be automated. So it exercises the persistent-site-access path (registered content scripts plus `executeScript`) but **not** `activeTab`, permission prompts, or the popup and options page UI.
+- **Quick manual pass (user-reported, 2026-11-29, macOS, browser/version not recorded; done on the old UI, before the redesign):** the user reported that a short manual check worked: loading unpacked, an A to B route set from the popup via the toolbar click (`activeTab` path), the permission prompt for site access and revocation in the browser's extension settings, the options page, and the focus / background-tab options. The full manual checklist rows were not filled in.
+- **Redesigned UI, rendered but not hand-checked:** the popup, settings and welcome pages were rendered headless in Chrome for Testing for screenshots (en, zh-TW, zh-CN, ja; light and dark; 360px popup, 1440px and 390px pages).
 - **Still unverified in a real browser:**
+  - the redesigned popup, settings and welcome pages in a real browser session (only headless screenshots exist), and the language switch and welcome-on-first-install behavior by hand;
   - loss of temporary access after a cross-origin navigation, and reauthorization on reopening the popup;
   - browser restart behavior and prerendering;
   - SPA, shadow DOM, iframe and SSO sites;
@@ -225,4 +245,4 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 ## License
 
-GPL-3.0-only (GNU General Public License, version 3). See [LICENSE](LICENSE).
+GPL-3.0-only, see [LICENSE](LICENSE). The bundled Funnel fonts are under the SIL Open Font License 1.1 (`fonts/OFL.txt`).

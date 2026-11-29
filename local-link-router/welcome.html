@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" class="is-booting" data-title-key="welcome.docTitle">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Local Link Router</title>
+  <meta name="description" content="Open links in another browser window: click a link in one window and it opens in the window you pick.">
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="welcome.js"></script>
+</head>
+<body class="welcome">
+  <header class="pagebar">
+    <div class="shell pagebar__inner">
+      <span class="brand"><img src="icons/icon-32.png" alt="" width="26" height="26"><span data-i18n="app.name">Local Link Router</span></span>
+      <span class="row">
+        <label class="visually-hidden" for="language" data-i18n="lang.label">Language</label>
+        <select id="language"></select>
+      </span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" data-enter aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title" class="enter" data-i18n="welcome.h1">Open links in another browser window</h1>
+        <p class="hero__lead enter" data-i18n="welcome.lead"></p>
+        <p class="hero__fact enter"><span class="chip" data-tone="accent" data-i18n="welcome.fact"></span></p>
+        <div class="hero__actions enter">
+          <a class="btn btn--primary" href="#steps" data-i18n="welcome.cta">See the three steps</a>
+        </div>
+      </div>
+
+      <!-- A link clicked in Window 1 opens as a new tab in Window 2. -->
+      <div id="duo" class="duo enter enter--visual" aria-hidden="true">
+        <div class="win">
+          <div class="win__bar">
+            <span class="win__lights"><i></i><i></i><i></i></span>
+            <span class="win__tabs"><span class="win__tab win__tab--active"></span><span class="win__tab"></span></span>
+            <span class="win__name" data-i18n="welcome.mock.from">Window 1</span>
+          </div>
+          <div class="win__page">
+            <span class="bar-line bar-line--title"></span>
+            <span class="bar-line bar-line--w90"></span>
+            <span class="bar-line bar-line--w80"></span>
+            <span class="bar-link"></span>
+            <span class="bar-line bar-line--w60"></span>
+            <span class="bar-line bar-line--w90"></span>
+            <span class="bar-link bar-link--hot">
+              <svg class="cursor" viewBox="0 0 18 22"><path d="M1.5 1.5v16.2l4.3-4 2.9 6.6 3-1.3-2.9-6.5h5.9z"/></svg>
+            </span>
+            <span class="bar-line bar-line--w80"></span>
+            <span class="bar-link"></span>
+            <span class="bar-line bar-line--w60"></span>
+          </div>
+        </div>
+        <span class="pulse"></span>
+        <div class="win">
+          <div class="win__bar">
+            <span class="win__lights"><i></i><i></i><i></i></span>
+            <span class="win__tabs"><span class="win__tab"></span><span class="win__tab win__tab--new"></span></span>
+            <span class="win__name" data-i18n="welcome.mock.to">Window 2</span>
+          </div>
+          <div class="win__page">
+            <span class="bar-line bar-line--title"></span>
+            <span class="bar-line bar-line--w80"></span>
+            <span class="bar-line bar-line--w90"></span>
+            <span class="bar-line bar-line--w60"></span>
+          </div>
+          <div class="win__arrived">
+            <span class="bar-line bar-line--title"></span>
+            <span class="bar-line bar-line--w90"></span>
+            <span class="bar-line bar-line--w90"></span>
+            <span class="bar-line bar-line--w80"></span>
+            <span class="bar-line bar-line--w60"></span>
+            <span class="bar-line bar-line--w90"></span>
+            <span class="bar-line bar-line--w80"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps" class="section" aria-labelledby="steps-heading">
+      <div class="section__head">
+        <h2 id="steps-heading" data-i18n="steps.heading">Set up in three steps</h2>
+        <p data-i18n="steps.note"></p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step__visual" aria-hidden="true">
+            <div class="toolbar">
+              <span class="toolbar__url"></span>
+              <span class="toolbar__btn"><svg viewBox="0 0 24 24"><path d="M9 4h4v2.5a1.5 1.5 0 0 0 3 0V4h4v6h-2.5a1.5 1.5 0 0 0 0 3H20v7H9v-2.5a1.5 1.5 0 0 0-3 0V20H4V9h2.5a1.5 1.5 0 0 0 0-3H4"/></svg></span>
+              <span class="toolbar__btn toolbar__btn--pin"><img src="icons/icon-32.png" alt=""></span>
+            </div>
+          </div>
+          <div>
+            <span class="step__num">1</span>
+            <h3 data-i18n="step1.title">Pin the icon</h3>
+            <p data-i18n="step1.body"></p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step__visual" aria-hidden="true">
+            <div class="mini-page">
+              <div class="mini-page__bar"><img class="mini-page__icon" src="icons/icon-32.png" alt=""></div>
+              <span class="bar-line bar-line--title"></span>
+              <span class="bar-line bar-line--w90"></span>
+              <span class="bar-link"></span>
+              <span class="bar-line bar-line--w80"></span>
+              <span class="bar-link"></span>
+            </div>
+          </div>
+          <div>
+            <span class="step__num">2</span>
+            <h3 data-i18n="step2.title">Click the icon on a website</h3>
+            <p data-i18n="step2.body"></p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step__visual" aria-hidden="true">
+            <div class="mini-popup">
+              <div class="seg">
+                <label><input type="radio" name="mini-scope" checked tabindex="-1"><span data-i18n="scope.tab">This tab</span></label>
+                <label><input type="radio" name="mini-scope" tabindex="-1"><span data-i18n="scope.window">Whole window</span></label>
+              </div>
+              <label class="dest">
+                <input type="radio" name="mini-dest" checked tabindex="-1">
+                <span class="dest__glyph"><span>2</span></span>
+                <span><span class="dest__name" id="mini-dest-2"></span><span class="dest__meta" id="mini-meta-2"></span></span>
+                <span class="dest__tick"></span>
+              </label>
+              <label class="dest">
+                <input type="radio" name="mini-dest" tabindex="-1">
+                <span class="dest__glyph"><span>3</span></span>
+                <span><span class="dest__name" id="mini-dest-3"></span><span class="dest__meta" id="mini-meta-3"></span></span>
+                <span class="dest__tick"></span>
+              </label>
+              <span class="btn btn--primary btn--block" data-i18n="form.start">Start sending links</span>
+            </div>
+          </div>
+          <div>
+            <span class="step__num">3</span>
+            <h3 data-i18n="step3.title">Pick a window and start</h3>
+            <p data-i18n="step3.body"></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="icon" class="section" aria-labelledby="icon-heading">
+      <div class="split">
+        <div class="card">
+          <h2 id="icon-heading" data-i18n="icon.heading">What the icon shows</h2>
+          <ul class="icon-rows">
+            <li><span class="badge-sample"><img src="icons/icon-48.png" alt=""><b data-badge="on">ON</b></span><span data-i18n="icon.on"></span></li>
+            <li><span class="badge-sample"><img src="icons/icon-48.png" alt=""><b data-badge="warn">!</b></span><span data-i18n="icon.warn"></span></li>
+            <li><span class="badge-sample"><img src="icons/icon-48.png" alt=""></span><span data-i18n="icon.none"></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 data-i18n="tips.heading">Good to know</h2>
+          <ul class="facts tips">
+            <li data-i18n="tips.modifiers"></li>
+            <li data-i18n="tips.session"></li>
+            <li data-i18n="tips.pause"></li>
+            <li data-i18n="tips.pages"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="close-heading">
+      <div class="close">
+        <div>
+          <h2 id="close-heading" data-i18n="close.heading">Site lists, window names and shortcuts</h2>
+          <p data-i18n="close.body"></p>
+        </div>
+        <button type="button" id="open-settings" class="btn" data-i18n="common.openSettings">Open settings</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell pagefoot">
+    <span data-i18n="privacy.local"></span>
+    <span id="version"></span>
+  </footer>
+</body>
+</html>

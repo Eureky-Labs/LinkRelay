@@ -10,8 +10,9 @@ const manifest = JSON.parse(readFileSync(path.join(ROOT, 'manifest.json'), 'utf8
 
 /** Extension runtime sources (everything the browser loads). */
 function extensionSources() {
-  const files = ['background.js', 'content.js', 'popup.js', 'options.js', 'popup.html', 'options.html', 'popup.css'];
-  for (const f of readdirSync(path.join(ROOT, 'lib'))) files.push(path.join('lib', f));
+  const files = ['background.js', 'content.js', 'popup.js', 'options.js', 'welcome.js', 'popup.html', 'options.html', 'welcome.html', 'ui.css'];
+  for (const f of readdirSync(path.join(ROOT, 'lib', 'locales'))) files.push(path.join('lib', 'locales', f));
+  for (const f of readdirSync(path.join(ROOT, 'lib'))) if (f.endsWith('.js')) files.push(path.join('lib', f));
   return files.map((f) => ({ file: f, text: readFileSync(path.join(ROOT, f), 'utf8') }));
 }
 
@@ -82,7 +83,7 @@ test('no network APIs, dynamic code, or unsafe DOM sinks in extension code', () 
 });
 
 test('HTML pages have no inline scripts or inline event handlers', () => {
-  for (const page of ['popup.html', 'options.html']) {
+  for (const page of ['popup.html', 'options.html', 'welcome.html']) {
     const html = readFileSync(path.join(ROOT, page), 'utf8');
     for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
       assert.match(m[1], /\bsrc="[^"]+\.js"/, `${page}: script must be external`);
@@ -95,7 +96,7 @@ test('HTML pages have no inline scripts or inline event handlers', () => {
 test('session storage is restricted to trusted contexts and only the worker writes routes', () => {
   const controller = readFileSync(path.join(ROOT, 'lib/controller.js'), 'utf8');
   assert.match(controller, /setAccessLevel\(\{ accessLevel: 'TRUSTED_CONTEXTS' \}\)/);
-  for (const f of ['content.js', 'popup.js', 'options.js']) {
+  for (const f of ['content.js', 'popup.js', 'options.js', 'welcome.js']) {
     assert.doesNotMatch(code(readFileSync(path.join(ROOT, f), 'utf8')), /chrome\.storage/, f);
   }
 });

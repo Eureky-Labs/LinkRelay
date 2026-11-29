@@ -1,109 +1,176 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-booting" data-title-key="settings.docTitle">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Local Link Router — Rules and permissions</title>
-  <link rel="stylesheet" href="popup.css">
+  <title>Local Link Router settings</title>
+  <link rel="stylesheet" href="ui.css">
   <script type="module" src="options.js"></script>
 </head>
-<body class="page">
-  <header class="bar">
-    <h1>Local Link Router — Rules and permissions</h1>
-    <button type="button" id="pause" aria-pressed="false">Pause</button>
+<body class="settings">
+  <header class="pagebar">
+    <div class="shell pagebar__inner">
+      <span class="brand"><img src="icons/icon-32.png" alt="" width="26" height="26"><span data-i18n="app.name">Local Link Router</span></span>
+      <button type="button" id="pause" class="btn" aria-pressed="false" data-i18n="common.pauseAll">Pause all</button>
+    </div>
   </header>
-  <p id="status" class="status" role="status" aria-live="polite">Loading…</p>
-  <p id="error" class="error" role="alert" hidden></p>
 
-  <section class="block" aria-labelledby="rules-heading">
-    <h2 id="rules-heading">Active routes (this browser session)</h2>
-    <p class="note">Routes use session-only tab and window IDs. They are cleared when the browser restarts or the extension is reloaded or updated. Create routes from the toolbar popup.</p>
-    <table>
-      <thead>
-        <tr><th scope="col">Source</th><th scope="col">Destination</th><th scope="col">Behavior</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
-      </thead>
-      <tbody id="rules"></tbody>
-    </table>
-    <p id="no-rules" class="note" hidden>No routes configured.</p>
-    <button type="button" id="clear-all">Clear all rules</button>
-  </section>
+  <div class="shell settings__layout">
+    <nav class="settings__nav" data-i18n-aria-label="settings.nav">
+      <a href="#general" data-i18n="nav.general">Language</a>
+      <a href="#routes" data-i18n="nav.routes">Routes</a>
+      <a href="#windows" data-i18n="nav.windows">Window names</a>
+      <a href="#access" data-i18n="nav.access">Site access</a>
+      <a href="#lists" data-i18n="nav.lists">Site lists</a>
+      <a href="#extras" data-i18n="nav.extras">Menu and keys</a>
+      <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+    </nav>
 
-  <section class="block" aria-labelledby="windows-heading">
-    <h2 id="windows-heading">Window aliases (this session)</h2>
-    <p class="note">Labels are numbers assigned by this extension; native window names are not available to extensions. Aliases are forgotten when the window closes.</p>
-    <ul id="windows" class="plain"></ul>
-  </section>
+    <main class="settings__main">
+      <div>
+        <h1 class="settings__title" data-i18n="settings.title">Settings</h1>
+        <p id="status" class="settings__lead" role="status" aria-live="polite" data-i18n="common.loading">Loading…</p>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
 
-  <section class="block" aria-labelledby="sites-heading">
-    <h2 id="sites-heading">Site access</h2>
-    <p class="note">Persistent site access applies to the whole extension in every window. The routing code only reads the address of links you click on a routed tab, but a host permission technically allows reading and changing page content. Revoke anything you no longer need. You can also manage this from the browser's extension details page.</p>
-    <ul id="origins" class="plain"></ul>
-    <p id="no-origins" class="note" hidden>No persistent site access granted. Routing works only on tabs authorized temporarily by opening the popup.</p>
-    <div class="row">
-      <label><input type="checkbox" id="broad-confirm"> I understand that access to all HTTP(S) sites covers every website.</label>
-    </div>
-    <div class="row">
-      <button type="button" id="grant-broad" disabled>Grant access to all HTTP(S) sites</button>
-      <button type="button" id="revoke-broad" hidden>Revoke access to all HTTP(S) sites</button>
-    </div>
-  </section>
+      <section id="general" class="card" aria-labelledby="general-heading">
+        <div class="card__head">
+          <h2 id="general-heading" data-i18n="general.heading">Language and defaults</h2>
+        </div>
+        <div class="field">
+          <label class="label" for="language" data-i18n="lang.label">Language</label>
+          <select id="language"></select>
+          <p class="note" data-i18n="lang.note"></p>
+        </div>
+        <hr class="divider">
+        <form id="defaults" class="options">
+          <div class="card__head">
+            <h3 data-i18n="defaults.heading">Defaults for new routes</h3>
+            <p data-i18n="defaults.note"></p>
+          </div>
+          <fieldset>
+            <legend class="label" data-i18n="mode.legend">Opening</legend>
+            <label class="check"><input type="radio" name="mode" value="new-tab"><span data-i18n="mode.newTab">A new tab for each link</span></label>
+            <label class="check"><input type="radio" name="mode" value="reuse-tab"><span data-i18n="mode.reuse">One tab, reused for every link</span></label>
+          </fieldset>
+          <label class="check"><input type="checkbox" id="activate"><span data-i18n="opt.activate">Switch to the new tab</span></label>
+          <label class="check"><input type="checkbox" id="focus"><span data-i18n="opt.focus">Bring that window to the front</span></label>
+          <p id="saved" class="status-line" role="status" aria-live="polite"></p>
+        </form>
+      </section>
 
-  <section class="block" aria-labelledby="lists-heading">
-    <h2 id="lists-heading">Site allowlist and blocklist</h2>
-    <p class="note">These lists decide on which pages a click may be routed, based on the page you click on (not the link's destination). An entry such as <code>example.com</code> also covers its subdomains. The blocklist always wins. Listed sites still need site access to be routed. These lists are saved on this device until you remove them; only the host names you add are stored.</p>
-    <fieldset>
-      <legend>Route clicks on</legend>
-      <label><input type="radio" name="site-mode" value="all"> Every site the extension can access, except blocked sites</label>
-      <label><input type="radio" name="site-mode" value="allowlist"> Only allowlisted sites (except blocked sites)</label>
-    </fieldset>
-    <div class="lists">
-      <form id="block-form" class="list-form">
-        <h3 id="block-heading">Blocklist (never route)</h3>
-        <ul id="block-list" class="plain" aria-labelledby="block-heading"></ul>
-        <p id="no-block" class="note" hidden>No blocked sites.</p>
-        <label for="block-entry">Add site</label>
-        <input type="text" id="block-entry" placeholder="example.com" maxlength="2048" autocomplete="off" spellcheck="false">
-        <button type="submit">Add to blocklist</button>
-      </form>
-      <form id="allow-form" class="list-form">
-        <h3 id="allow-heading">Allowlist (used in allowlist mode)</h3>
-        <ul id="allow-list" class="plain" aria-labelledby="allow-heading"></ul>
-        <p id="no-allow" class="note" hidden>No allowed sites.</p>
-        <label for="allow-entry">Add site</label>
-        <input type="text" id="allow-entry" placeholder="example.com" maxlength="2048" autocomplete="off" spellcheck="false">
-        <button type="submit">Add to allowlist</button>
-      </form>
-    </div>
-  </section>
+      <section id="routes" class="card" aria-labelledby="routes-heading">
+        <div class="card__head">
+          <h2 id="routes-heading" data-i18n="routes.heading">Active routes</h2>
+          <p data-i18n="routes.note"></p>
+        </div>
+        <ul id="rules" class="list"></ul>
+        <p id="no-rules" class="empty" data-i18n="routes.empty" hidden></p>
+        <div class="row">
+          <button type="button" id="clear-all" class="btn btn--danger" data-i18n="routes.removeAll">Remove all routes</button>
+        </div>
+      </section>
 
-  <section class="block" aria-labelledby="defaults-heading">
-    <h2 id="defaults-heading">Defaults for new routes</h2>
-    <form id="defaults">
-      <fieldset>
-        <legend>Opening behavior</legend>
-        <label><input type="radio" name="mode" value="new-tab"> New tab</label>
-        <label><input type="radio" name="mode" value="reuse-tab"> Reuse dedicated tab</label>
-        <label><input type="checkbox" id="activate"> Activate destination tab</label>
-        <label><input type="checkbox" id="focus"> Focus destination window</label>
-      </fieldset>
-      <button type="submit" class="primary">Save defaults</button>
-      <span id="saved" class="note" role="status"></span>
-    </form>
-  </section>
+      <section id="windows" class="card" aria-labelledby="windows-heading">
+        <div class="card__head">
+          <h2 id="windows-heading" data-i18n="windows.heading">Window names</h2>
+          <p data-i18n="windows.note"></p>
+        </div>
+        <ul id="window-list" class="list"></ul>
+      </section>
 
-  <section class="block" aria-labelledby="menu-heading">
-    <h2 id="menu-heading">Context menu (optional)</h2>
-    <p class="note">Adds <strong>Open link in route destination</strong> to the right-click menu of links, and <strong>Pause or resume all routing</strong> to the toolbar icon's menu. The link item sends the link to the destination of the route that applies to the current tab, with the same checks as a routed click (pause, site lists, site access). It needs the optional “context menus” permission, which grants no access to page contents.</p>
-    <p id="menu-status" class="note"></p>
-    <div class="row">
-      <button type="button" id="grant-menu" hidden>Enable context menu</button>
-      <button type="button" id="revoke-menu" hidden>Disable context menu</button>
-    </div>
-  </section>
+      <section id="access" class="card" aria-labelledby="access-heading">
+        <div class="card__head">
+          <h2 id="access-heading" data-i18n="access.heading">Site access</h2>
+          <p data-i18n="access.note"></p>
+        </div>
+        <ul id="origins" class="list"></ul>
+        <p id="no-origins" class="empty" data-i18n="access.empty" hidden></p>
+        <hr class="divider">
+        <div class="card__head">
+          <h3 data-i18n="access.broad.heading">All websites</h3>
+          <p data-i18n="access.broad.note"></p>
+        </div>
+        <p id="broad-on" class="chip" data-tone="accent" data-i18n="access.broad.on" hidden></p>
+        <label class="check" id="broad-confirm-row"><input type="checkbox" id="broad-confirm"><span data-i18n="access.broad.confirm">I understand this covers every website.</span></label>
+        <div class="row">
+          <button type="button" id="grant-broad" class="btn" data-i18n="access.broad.grant" disabled>Allow all websites</button>
+          <button type="button" id="revoke-broad" class="btn btn--danger" data-i18n="access.broad.revoke" hidden>Remove access to all websites</button>
+        </div>
+      </section>
 
-  <section class="block" aria-labelledby="keys-heading">
-    <h2 id="keys-heading">Keyboard shortcuts</h2>
-    <p class="note">Alt+Shift+L opens the popup (and authorizes the current tab). “Pause or resume all routing” has no default key. Assign shortcuts at <code>chrome://extensions/shortcuts</code> or <code>edge://extensions/shortcuts</code>.</p>
-  </section>
+      <section id="lists" class="card" aria-labelledby="lists-heading">
+        <div class="card__head">
+          <h2 id="lists-heading" data-i18n="lists.heading">Allowed and blocked sites</h2>
+          <p data-i18n="lists.note"></p>
+        </div>
+        <fieldset>
+          <legend class="label" data-i18n="lists.mode.legend">Send links from</legend>
+          <label class="check"><input type="radio" name="site-mode" value="all"><span data-i18n="lists.mode.all">Every site, except blocked ones</span></label>
+          <label class="check"><input type="radio" name="site-mode" value="allowlist"><span data-i18n="lists.mode.allowlist">Only allowed sites</span></label>
+        </fieldset>
+        <div class="lists">
+          <form id="block-form" aria-labelledby="block-heading">
+            <h3 id="block-heading" data-i18n="lists.block.heading">Blocked sites</h3>
+            <ul id="block-list" class="list" aria-labelledby="block-heading"></ul>
+            <p id="no-block" class="empty" data-i18n="lists.block.empty" hidden></p>
+            <label class="label" for="block-entry" data-i18n="lists.entry">Site</label>
+            <div class="add-row">
+              <input type="text" id="block-entry" maxlength="2048" autocomplete="off" spellcheck="false">
+              <button type="submit" class="btn" data-i18n="lists.block.add">Block site</button>
+            </div>
+          </form>
+          <form id="allow-form" aria-labelledby="allow-heading">
+            <h3 id="allow-heading" data-i18n="lists.allow.heading">Allowed sites</h3>
+            <p id="allow-unused" class="note" data-i18n="lists.allow.unused" hidden></p>
+            <ul id="allow-list" class="list" aria-labelledby="allow-heading"></ul>
+            <p id="no-allow" class="empty" data-i18n="lists.allow.empty" hidden></p>
+            <label class="label" for="allow-entry" data-i18n="lists.entry">Site</label>
+            <div class="add-row">
+              <input type="text" id="allow-entry" maxlength="2048" autocomplete="off" spellcheck="false">
+              <button type="submit" class="btn" data-i18n="lists.allow.add">Allow site</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="extras" class="card" aria-labelledby="extras-heading">
+        <div class="card__head">
+          <h2 id="extras-heading" data-i18n="extras.heading">Right-click menu and shortcuts</h2>
+        </div>
+        <div class="card__head">
+          <h3 data-i18n="menu.heading">Right-click menu</h3>
+          <p data-i18n="menu.note"></p>
+        </div>
+        <p id="menu-status" class="status-line"></p>
+        <div class="row">
+          <button type="button" id="grant-menu" class="btn" data-i18n="menu.enable" hidden>Turn on right-click menu</button>
+          <button type="button" id="revoke-menu" class="btn" data-i18n="menu.disable" hidden>Turn off right-click menu</button>
+        </div>
+        <hr class="divider">
+        <h3 data-i18n="keys.heading">Keyboard shortcuts</h3>
+        <dl class="keys">
+          <dt data-i18n="keys.open">Open the panel</dt><dd id="key-open"></dd>
+          <dt data-i18n="keys.pause">Pause or resume all routing</dt><dd id="key-pause"></dd>
+        </dl>
+        <div class="row">
+          <button type="button" id="change-keys" class="btn" data-i18n="keys.change">Change shortcuts</button>
+        </div>
+      </section>
+
+      <section id="privacy" class="card" aria-labelledby="privacy-heading">
+        <div class="card__head">
+          <h2 id="privacy-heading" data-i18n="privacy.heading">Privacy</h2>
+        </div>
+        <ul class="facts">
+          <li data-i18n="privacy.local"></li>
+          <li data-i18n="privacy.reads"></li>
+          <li data-i18n="privacy.session"></li>
+          <li data-i18n="privacy.saved"></li>
+        </ul>
+        <p id="version" class="note"></p>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

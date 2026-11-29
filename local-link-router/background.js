@@ -24,7 +24,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   return true; // async response
 });
 
-chrome.runtime.onInstalled.addListener(() => run(() => controller.onFreshSession()));
+chrome.runtime.onInstalled.addListener((details) => {
+  run(() => controller.onFreshSession());
+  // First install only (not updates or reloads): open the three-step guide.
+  if (details && details.reason === 'install') {
+    run(() => chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') }));
+  }
+});
 chrome.runtime.onStartup.addListener(() => run(() => controller.onFreshSession()));
 
 chrome.tabs.onRemoved.addListener((tabId) => run(() => controller.onTabRemoved(tabId)));

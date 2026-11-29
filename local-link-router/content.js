@@ -33,14 +33,35 @@
   if (!E) return; // eligibility.js must be injected first
 
   const RESPONSE_TIMEOUT_MS = 8000;
-  const NOTICE_TEXT = {
-    'target-closed': 'Local Link Router: the destination window was closed. Choose a new destination in the extension popup.',
-    'uncertain': 'Local Link Router: the link may not have opened in the destination window. Check it before retrying.',
-    'failed': 'Local Link Router: the link could not be routed. Open the extension popup for details.',
-    'menu-local-network': 'Local Link Router: links to local-network addresses are not opened in another window from a public page. Open the link normally instead.',
-    'menu-failed': 'Local Link Router: this link was not opened. There is no active route on this page, routing is paused, or this site is excluded. Open the extension popup for details.',
-    'unavailable': 'Local Link Router: the extension is unavailable (it may have been reloaded). Reload this page.'
+  // Notice codes -> string keys. The worker sends the strings in the user's
+  // chosen language with every snapshot; English stays as the fallback for a
+  // notice shown before the first snapshot (or after the worker is gone).
+  const NOTICE_KEYS = {
+    'target-closed': 'targetClosed',
+    'uncertain': 'uncertain',
+    'failed': 'failed',
+    'menu-local-network': 'menuLocalNetwork',
+    'menu-failed': 'menuFailed',
+    'unavailable': 'unavailable'
   };
+  const noticeText = {
+    targetClosed: 'Local Link Router: the other window was closed. Pick a new one from the toolbar icon.',
+    uncertain: 'Local Link Router: the link may not have opened in the other window. Check there before you click again.',
+    failed: 'Local Link Router: the link could not be sent. Open the toolbar icon to see why.',
+    menuLocalNetwork: 'Local Link Router: links to local-network addresses are not sent from a public page. Open the link normally instead.',
+    menuFailed: 'Local Link Router: this link was not opened. There is no route on this page, routing is paused, or this site is turned off. Open the toolbar icon to see why.',
+    unavailable: 'Local Link Router: the extension was reloaded. Reload this page.',
+    dismiss: 'Dismiss'
+  };
+
+  /** Accept translated notice strings from the worker (plain text, bounded). */
+  function applyNotices(notices) {
+    if (!notices || typeof notices !== 'object') return;
+    for (const key of Object.keys(noticeText)) {
+      const value = notices[key];
+      if (typeof value === 'string' && value.length > 0 && value.length <= 400) noticeText[key] = value;
+    }
+  }
 
   const snapshot = { active: false, seq: -1 };
   // Keep a handle on the runtime this instance was installed with. After an
@@ -64,6 +85,7 @@
   }
 
   function applySnapshot(msg) {
+    if (msg && typeof msg === 'object') applyNotices(msg.notices);
     if (!msg || typeof msg.active !== 'boolean' || !Number.isInteger(msg.seq)) return;
     if (msg.seq < snapshot.seq) return; // stale, out-of-order update
     snapshot.seq = msg.seq;
@@ -88,7 +110,7 @@
 
   let noticeHost = null;
   function showNotice(code) {
-    const text = NOTICE_TEXT[code];
+    const text = Object.hasOwn(NOTICE_KEYS, code) ? noticeText[NOTICE_KEYS[code]] : null;
     if (!text || !document.documentElement) return;
     if (noticeHost) noticeHost.remove();
     const host = document.createElement('div');
@@ -97,15 +119,16 @@
     box.setAttribute('role', 'status');
     box.style.cssText = [
       'position:fixed', 'z-index:2147483647', 'right:16px', 'bottom:16px', 'max-width:360px',
-      'padding:10px 36px 10px 12px', 'border-radius:8px', 'font:13px/1.4 system-ui,sans-serif',
-      'background:#1f2328', 'color:#fff', 'box-shadow:0 4px 16px rgba(0,0,0,.3)'
+      'padding:12px 40px 12px 14px', 'border-radius:10px', 'font:13px/1.45 system-ui,sans-serif',
+      'background:#26251e', 'color:#f1f0ed', 'box-shadow:0 8px 24px rgba(38,37,30,.28)',
+      'border-left:3px solid #2456d6', 'text-align:start'
     ].join(';');
     box.textContent = text;
     const close = document.createElement('button');
     close.type = 'button';
     close.textContent = '×';
-    close.setAttribute('aria-label', 'Dismiss');
-    close.style.cssText = 'position:absolute;top:4px;right:6px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer';
+    close.setAttribute('aria-label', noticeText.dismiss);
+    close.style.cssText = 'position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:6px;background:none;color:#f1f0ed;font-size:18px;line-height:1;cursor:pointer';
     close.addEventListener('click', () => host.remove());
     box.append(close);
     root.append(box);
@@ -204,7 +227,8 @@
       return false;
     }
     if (message.type === 'notice') {
-      if (Object.hasOwn(NOTICE_TEXT, message.code)) showNotice(message.code);
+      applyNotices(message.notices);
+      if (Object.hasOwn(NOTICE_KEYS, message.code)) showNotice(message.code);
       sendResponse({ ready: true });
       return false;
     }

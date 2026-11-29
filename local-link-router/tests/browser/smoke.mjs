@@ -71,8 +71,8 @@ const BASE = `http://${HOST}:${server.address().port}`;
 const work = mkdtempSync(path.join(process.env.SMOKE_TMP || tmpdir(), 'llr-smoke-'));
 const extDir = path.join(work, 'ext');
 mkdirSync(extDir);
-for (const f of ['manifest.json', 'background.js', 'content.js', 'popup.html', 'popup.js', 'popup.css',
-  'options.html', 'options.js', 'lib', 'icons']) {
+for (const f of ['manifest.json', 'background.js', 'content.js', 'popup.html', 'popup.js', 'ui.css',
+  'options.html', 'options.js', 'welcome.html', 'welcome.js', 'lib', 'icons', 'fonts', '_locales']) {
   cpSync(path.join(ROOT, f), path.join(extDir, f), { recursive: true });
 }
 const manifest = JSON.parse(readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
