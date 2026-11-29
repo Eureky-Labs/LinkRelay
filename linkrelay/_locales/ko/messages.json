@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "LinkRelay",
+    "description": "Extension name (brand, not translated)."
+  },
+  "extDescription": {
+    "message": "한 브라우저 창에서 링크를 클릭하면 선택한 다른 창에서 열려요. 내 컴퓨터에서만 실행되며 계정이 필요 없어요.",
+    "description": "Store and extensions-page description, 132 characters at most."
+  },
+  "cmdOpen": {
+    "message": "LinkRelay 열기(현재 탭도 허용)",
+    "description": "Keyboard shortcut description for opening the popup."
+  },
+  "cmdPause": {
+    "message": "모든 전달 일시중지 또는 다시 시작",
+    "description": "Keyboard shortcut description for the pause toggle."
+  }
+}

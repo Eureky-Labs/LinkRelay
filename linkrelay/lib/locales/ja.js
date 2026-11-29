@@ -36,7 +36,7 @@ export default Object.freeze({
   'iconStyle.tile': '背景あり',
 
   // ------------------------------------------------------------ popup: state card
-  'state.ok.title': 'オン：リンクは {window} で開きます',
+  'state.ok.title': 'オン：{window} で開きます',
   'state.ok.body': 'このページでリンクをクリックすると、そこで開きます。',
   'state.noRoute.title': 'このタブでは転送していません',
   'state.noRoute.body': '下からウィンドウを選び、「リンクの転送を開始」を押してください。',
@@ -261,8 +261,6 @@ export default Object.freeze({
   'welcome.lead': 'あるウィンドウでリンクをクリックすると、選んだウィンドウで開きます。クリックしたページはそのまま残ります。',
   'welcome.fact': 'このパソコン上だけで動作します。Chrome と Edge 116 以降に対応し、アカウントは不要です。',
   'welcome.cta': '3 つの手順を見る',
-  'welcome.mock.from': 'ウィンドウ 1',
-  'welcome.mock.to': 'ウィンドウ 2',
   'steps.heading': '3 つの手順で設定',
   'steps.note': '2 つのウィンドウを並べます。1 つはクリック用、もう 1 つは読む用です。',
   'step1.title': 'アイコンを固定',

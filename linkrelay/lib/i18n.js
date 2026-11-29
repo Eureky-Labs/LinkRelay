@@ -7,23 +7,49 @@
  */
 
 import en from './locales/en.js';
-import zhTW from './locales/zh-TW.js';
-import zhCN from './locales/zh-CN.js';
+import id from './locales/id.js';
+import de from './locales/de.js';
+import es from './locales/es.js';
+import fr from './locales/fr.js';
+import it from './locales/it.js';
+import ptBR from './locales/pt-BR.js';
+import ru from './locales/ru.js';
 import ja from './locales/ja.js';
+import ko from './locales/ko.js';
+import zhCN from './locales/zh-CN.js';
+import zhTW from './locales/zh-TW.js';
 
 export const LANGUAGE_KEY = 'uiLanguage';
 
-/** Offered languages, each named in its own language. */
+/**
+ * Offered languages, each named in its own language: English first, then
+ * Latin-script names alphabetically, then Cyrillic, then CJK.
+ */
 export const LANGUAGES = Object.freeze([
   Object.freeze({ code: 'en', name: 'English' }),
-  Object.freeze({ code: 'zh-TW', name: '繁體中文' }),
+  Object.freeze({ code: 'id', name: 'Bahasa Indonesia' }),
+  Object.freeze({ code: 'de', name: 'Deutsch' }),
+  Object.freeze({ code: 'es', name: 'Español' }),
+  Object.freeze({ code: 'fr', name: 'Français' }),
+  Object.freeze({ code: 'it', name: 'Italiano' }),
+  Object.freeze({ code: 'pt-BR', name: 'Português (Brasil)' }),
+  Object.freeze({ code: 'ru', name: 'Русский' }),
+  Object.freeze({ code: 'ja', name: '日本語' }),
+  Object.freeze({ code: 'ko', name: '한국어' }),
   Object.freeze({ code: 'zh-CN', name: '简体中文' }),
-  Object.freeze({ code: 'ja', name: '日本語' })
+  Object.freeze({ code: 'zh-TW', name: '繁體中文' })
 ]);
 
-const DICTIONARIES = Object.freeze({ en, 'zh-TW': zhTW, 'zh-CN': zhCN, ja });
+const DICTIONARIES = Object.freeze({
+  en, id, de, es, fr, it, 'pt-BR': ptBR, ru, ja, ko, 'zh-CN': zhCN, 'zh-TW': zhTW
+});
 export const LOCALES = Object.freeze(Object.keys(DICTIONARIES));
 export const LANGUAGE_PREFS = Object.freeze(['auto', ...LOCALES]);
+
+/** Primary language subtags that map straight to one locale ("in" is the legacy code for Indonesian). */
+const BY_LANGUAGE = Object.freeze({
+  id: 'id', in: 'id', de: 'de', es: 'es', fr: 'fr', it: 'it', pt: 'pt-BR', ru: 'ru', ja: 'ja', ko: 'ko'
+});
 
 /** Map a BCP 47 tag (navigator.language, chrome.i18n.getUILanguage()) to a supported locale. */
 export function matchLocale(tag) {
@@ -32,8 +58,9 @@ export function matchLocale(tag) {
     // Traditional for Taiwan, Hong Kong, Macau and explicit Hant; Simplified otherwise.
     return /^zh-(tw|hk|mo)\b|^zh-hant\b/.test(t) ? 'zh-TW' : 'zh-CN';
   }
-  if (t === 'ja' || t.startsWith('ja-')) return 'ja';
-  return 'en';
+  // Every Portuguese variant gets Brazilian Portuguese, the only one shipped.
+  const primary = t.split('-')[0];
+  return Object.hasOwn(BY_LANGUAGE, primary) ? BY_LANGUAGE[primary] : 'en';
 }
 
 export function sanitizeLanguagePref(value) {

@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "LinkRelay",
+    "description": "Extension name (brand, not translated)."
+  },
+  "extDescription": {
+    "message": "Klicke in einem Browserfenster auf einen Link, und er öffnet sich in einem anderen Fenster deiner Wahl. Läuft lokal, kein Konto.",
+    "description": "Store and extensions-page description, 132 characters at most."
+  },
+  "cmdOpen": {
+    "message": "LinkRelay öffnen (erlaubt auch den aktuellen Tab)",
+    "description": "Keyboard shortcut description for opening the popup."
+  },
+  "cmdPause": {
+    "message": "Alle Weiterleitungen pausieren oder fortsetzen",
+    "description": "Keyboard shortcut description for the pause toggle."
+  }
+}

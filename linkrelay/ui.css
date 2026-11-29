@@ -15,6 +15,24 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Accented Latin beyond Latin-1 (Indonesian, Romanian, Polish and so on). */
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Cyrillic (Russian). */
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 :root {
   color-scheme: light;
   --bg: #f2f2f4;
@@ -61,6 +79,7 @@
 :root:lang(zh-TW) { --font-cjk: "PingFang TC", "Hiragino Sans TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
 :root:lang(zh-CN) { --font-cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 :root:lang(ja) { --font-cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif; }
+:root:lang(ko) { --font-cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -527,6 +546,7 @@ body.popup {
 
 .popup main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a long label never widens the panel */
   gap: 12px;
   padding: 0 14px 14px;
 }
@@ -551,6 +571,7 @@ body.popup {
 
 .panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: 14px;
   border: 1px solid var(--line);
@@ -681,6 +702,7 @@ details.more > summary {
 }
 
 details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary > span:first-child { flex: none; white-space: nowrap; } /* the word "Options" never breaks */
 
 details.more > summary::after {
   content: "";
@@ -705,7 +727,7 @@ details.more[open] > summary::after { transform: translateY(1px) rotate(225deg);
   text-overflow: ellipsis;
 }
 
-.more__body { display: grid; gap: 2px; padding-top: 8px; }
+.more__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding-top: 8px; }
 .more__body .label { margin: 8px 0 2px; }
 
 .warn-note {
@@ -776,6 +798,9 @@ details.more[open] > summary::after { transform: translateY(1px) rotate(225deg);
 .pagebar .brand { font-size: 16px; }
 .pagebar .brand img { width: 28px; height: 28px; border-radius: 7px; }
 .pagebar select { min-height: 36px; border-radius: var(--r-pill); }
+/* A long language label shrinks (with an ellipsis) instead of pushing the page wider. */
+.pagebar__inner > .row { min-width: 0; flex-wrap: nowrap; }
+.pagebar select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
 
 /* Settings */
 body.settings { font-size: 14px; }
@@ -986,7 +1011,7 @@ body.welcome { font-size: 16px; }
   letter-spacing: -0.04em;
 }
 
-:root:lang(zh-TW) .hero h1, :root:lang(zh-CN) .hero h1, :root:lang(ja) .hero h1 {
+:root:lang(zh-TW) .hero h1, :root:lang(zh-CN) .hero h1, :root:lang(ja) .hero h1, :root:lang(ko) .hero h1 {
   line-height: 1.18;
   letter-spacing: 0;
 }

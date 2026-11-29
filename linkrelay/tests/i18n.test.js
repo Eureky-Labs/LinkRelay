@@ -17,7 +17,7 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const tokens = (s) => (s.match(/\{\w+\}/g) || []).sort();
 
 test('every locale has exactly the English keys, with the same placeholders and no empty strings', async () => {
-  assert.deepEqual(LOCALES, ['en', 'zh-TW', 'zh-CN', 'ja']);
+  assert.deepEqual(LOCALES, ['en', 'id', 'de', 'es', 'fr', 'it', 'pt-BR', 'ru', 'ja', 'ko', 'zh-CN', 'zh-TW']);
   assert.deepEqual(LANGUAGES.map((l) => l.code), LOCALES);
   for (const code of LOCALES) {
     const dict = (await import(`../lib/locales/${code}.js`)).default;
@@ -44,7 +44,10 @@ test('browser languages map to the closest supported locale', () => {
   const cases = {
     'zh-TW': 'zh-TW', 'zh-HK': 'zh-TW', 'zh-MO': 'zh-TW', 'zh-Hant': 'zh-TW', 'zh_TW': 'zh-TW', 'zh-Hant-TW': 'zh-TW',
     'zh-CN': 'zh-CN', 'zh': 'zh-CN', 'zh-SG': 'zh-CN', 'zh-Hans': 'zh-CN',
-    'ja': 'ja', 'ja-JP': 'ja', 'en-US': 'en', 'de': 'en', '': 'en', undefined: 'en'
+    'ja': 'ja', 'ja-JP': 'ja', 'ko': 'ko', 'ko-KR': 'ko',
+    'de': 'de', 'de-AT': 'de', 'es': 'es', 'es-419': 'es', 'es_MX': 'es', 'fr-CA': 'fr', 'it-IT': 'it',
+    'pt-BR': 'pt-BR', 'pt-PT': 'pt-BR', 'pt': 'pt-BR', 'ru-RU': 'ru', 'id': 'id', 'in': 'id',
+    'en-US': 'en', 'nl': 'en', 'ar': 'en', 'iddqd': 'en', '': 'en', undefined: 'en'
   };
   for (const [tag, want] of Object.entries(cases)) {
     assert.equal(matchLocale(tag === 'undefined' ? undefined : tag), want, tag);
@@ -71,7 +74,7 @@ test('_locales covers the manifest strings in every shipped language', () => {
   assert.equal(manifest.default_locale, 'en');
   const refs = JSON.stringify(manifest).match(/__MSG_(\w+)__/g).map((m) => m.slice(6, -2));
   const dirs = readdirSync(path.join(ROOT, '_locales')).sort();
-  assert.deepEqual(dirs, ['en', 'ja', 'zh_CN', 'zh_TW']);
+  assert.deepEqual(dirs, ['de', 'en', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pt_BR', 'ru', 'zh_CN', 'zh_TW']);
   for (const dir of dirs) {
     const messages = JSON.parse(readFileSync(path.join(ROOT, '_locales', dir, 'messages.json'), 'utf8'));
     for (const ref of refs) assert.ok(messages[ref] && messages[ref].message, `${dir}: ${ref}`);

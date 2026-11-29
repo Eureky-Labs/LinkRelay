@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "LinkRelay",
+    "description": "Extension name (brand, not translated)."
+  },
+  "extDescription": {
+    "message": "Klik tautan di satu jendela browser dan tautan terbuka di jendela lain yang Anda pilih. Berjalan lokal, tanpa akun.",
+    "description": "Store and extensions-page description, 132 characters at most."
+  },
+  "cmdOpen": {
+    "message": "Buka LinkRelay (sekaligus mengizinkan tab saat ini)",
+    "description": "Keyboard shortcut description for opening the popup."
+  },
+  "cmdPause": {
+    "message": "Jeda atau lanjutkan semua pengiriman",
+    "description": "Keyboard shortcut description for the pause toggle."
+  }
+}

@@ -265,8 +265,6 @@ export default Object.freeze({
   'welcome.lead': 'Click a link in one window and it opens in the window you pick. The page you clicked on stays where it is.',
   'welcome.fact': 'Runs on this computer only, in Chrome and Edge 116 or later. No account.',
   'welcome.cta': 'See the three steps',
-  'welcome.mock.from': 'Window 1',
-  'welcome.mock.to': 'Window 2',
   'steps.heading': 'Set up in three steps',
   'steps.note': 'Two windows side by side, one to click in and one to read in.',
   'step1.title': 'Pin the icon',

@@ -261,8 +261,6 @@ export default Object.freeze({
   'welcome.lead': '在一個視窗點連結，它就會在你選的視窗開啟，原本的頁面留在原處。',
   'welcome.fact': '只在這台電腦上執行，支援 Chrome 與 Edge 116 以上版本，不需要帳號。',
   'welcome.cta': '查看三個步驟',
-  'welcome.mock.from': '視窗 1',
-  'welcome.mock.to': '視窗 2',
   'steps.heading': '三個步驟完成設定',
   'steps.note': '兩個視窗並排：一個用來點連結，一個用來閱讀。',
   'step1.title': '釘選圖示',

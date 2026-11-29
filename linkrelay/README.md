@@ -63,7 +63,7 @@ The popup state card shows the same status in words. The tooltip of the toolbar 
 
 ## Language and welcome page
 
-- **Language.** Settings → "Language and defaults" → **Language**: **Browser language (…)** (default; follows the browser UI language, with zh-HK, zh-MO and zh-Hant mapped to Traditional Chinese and other zh to Simplified Chinese), English, 繁體中文, 简体中文, 日本語. The choice changes the popup, the settings page, the welcome page, the toolbar tooltip, the right-click menu items and the in-page notices. It is stored in `chrome.storage.local` under `uiLanguage` (`auto`, `en`, `zh-TW`, `zh-CN` or `ja`).
+- **Language.** Settings → "Language and defaults" → **Language**: **Browser language (…)** (default; follows the browser UI language, with zh-HK, zh-MO and zh-Hant mapped to Traditional Chinese, other zh to Simplified Chinese, and every Portuguese variant to Português (Brasil)), English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. The choice changes the popup, the settings page, the welcome page, the toolbar tooltip, the right-click menu items and the in-page notices. It is stored in `chrome.storage.local` under `uiLanguage` (`auto`, `en`, `id`, `de`, `es`, `fr`, `it`, `pt-BR`, `ru`, `ja`, `ko`, `zh-CN` or `zh-TW`).
 - **Icon color and background.** Settings → "Language and defaults" → **Icon color**: **With background** (default) or **No background**, and Blue (default), Ink, Orange, Teal, Berry or Violet. The choice changes the toolbar icon (applied with `chrome.action.setIcon`) and the icon shown inside the extension's pages. The Chrome Web Store listing and the extensions page always show the blue icon with its background, because an extension cannot change those at runtime. Stored in `chrome.storage.local` under `iconColor` and `iconStyle` (`tile` or `clear`).
 - **Browser-language-only strings.** The extension name, the store description and the shortcut descriptions come from `_locales/` and follow the browser language only (a Chrome limitation); the language setting does not change them.
 - **Defaults.** The defaults for new routes in the same Settings section are saved as soon as you change them. There is no Save button.
@@ -179,7 +179,7 @@ linkrelay/
 │   ├── page.js           helpers shared by the popup, settings and welcome pages
 │   ├── appearance.js     toolbar icon color and background setting
 │   ├── icons.js          Lucide UI icons (via better-icons), built with createElementNS
-│   └── locales/          en, zh-TW, zh-CN, ja dictionaries
+│   └── locales/          12 dictionaries: en, id, de, es, fr, it, pt-BR, ru, ja, ko, zh-CN, zh-TW
 ├── icons/                "Depth Pass / Landing" mark (designed in OpenDesign): colors/<color>/ tile*.svg and clear*.svg in six colorways, rendered PNGs; icon-*.png = blue tile for the manifest
 ├── tests/                Node tests, browser/smoke.mjs (real-browser smoke test), fixtures/ (HTML pages for manual testing)
 ├── tools/                render-icons.mjs (SVG -> PNG via a Chromium binary, CHROME_PATH); static checks

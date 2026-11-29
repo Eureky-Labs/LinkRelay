@@ -261,8 +261,6 @@ export default Object.freeze({
   'welcome.lead': '在一个窗口中点击链接，它就会在你选择的窗口中打开，你点击的页面则保持原样。',
   'welcome.fact': '仅在这台电脑上运行，支持 Chrome 和 Edge 116 及以上版本，无需账号。',
   'welcome.cta': '查看三个步骤',
-  'welcome.mock.from': '窗口 1',
-  'welcome.mock.to': '窗口 2',
   'steps.heading': '三步完成设置',
   'steps.note': '两个窗口并排：一个用来点击链接，一个用来阅读。',
   'step1.title': '固定图标',
