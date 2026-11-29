@@ -4,6 +4,8 @@
 
 <h1 align="center">LinkRelay</h1>
 
+<p align="center"><sub>제작: <a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+
 <p align="center">
   브라우저 창 하나에서 링크를 클릭하면, 고른 창에서 열려요.<br>
   클릭한 페이지는 그대로 남아 있어요.
@@ -37,7 +39,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay 동작 모습: “Window 1”에서 LinkRelay 패널이 링크를 “Window 2”로 보내도록 설정되어 있고, “Window 1”에서 “How tide tables are made”를 클릭하면 “Window 2”에 새 탭으로 열리며 “Window 1”은 그대로 남아 있어요.">
 </p>
 
-검색 결과, 읽을 거리 목록, 문서는 한 창에 두고 링크는 모두 다른 창에서 읽어 보세요. 두 번째 모니터나 메모 옆, 또는 지금 작업 중인 창 어디든 괜찮아요. LinkRelay는 Chrome과 Microsoft Edge용 작은 확장 프로그램이에요. 모든 것이 브라우저 안에서만 동작하고, 계정도 분석도 없으며, 자체적으로 네트워크 요청을 보내지도 않아요.
+검색 결과, 읽을 거리 목록, 문서는 한 창에 두고 링크는 모두 다른 창에서 읽어 보세요. 두 번째 모니터나 메모 옆, 또는 지금 작업 중인 창 어디든 괜찮아요. LinkRelay는 Chrome과 Microsoft Edge용 확장 프로그램이에요. 모든 것이 브라우저 안에서만 동작하고, 계정도 분석도 없으며, 자체적으로 네트워크 요청을 보내지도 않아요.
 
 ## 설치
 
@@ -124,7 +126,7 @@ CHROMEWEBSTORE.md     스토어 등록 정보, 권한 사유, 개인정보 관�
 
 ## 라이선스
 
-Copyright (C) 2026 LinkRelay contributors.
+Copyright (C) 2026 Eureky Labs
 
 LinkRelay는 자유 소프트웨어예요. 자유 소프트웨어 재단이 공표한 GNU General Public License 버전 3(GPL-3.0-only)의 조건에 따라 재배포하거나 수정할 수 있어요. 유용하게 쓰이길 바라며 배포하지만, 상품성이나 특정 목적에 대한 적합성에 대한 묵시적 보증을 포함해 어떠한 보증도 하지 않아요. 자세한 내용은 [LICENSE](../../LICENSE)를 참고하세요. 이 단락은 라이선스를 한국어로 풀어 쓴 설명이고, 공식 효력이 있는 것은 LICENSE 파일의 영어 원문이에요.
 

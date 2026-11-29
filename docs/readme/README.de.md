@@ -4,6 +4,8 @@
 
 <h1 align="center">LinkRelay</h1>
 
+<p align="center"><sub>von <a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+
 <p align="center">
   Klicke in einem Browserfenster auf einen Link. Er öffnet sich im Fenster deiner Wahl.<br>
   Die Seite, auf die du geklickt hast, bleibt, wo sie ist.
@@ -37,7 +39,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay in Aktion: In „Window 1“ ist das LinkRelay-Panel so eingestellt, dass Links an „Window 2“ gesendet werden. Ein Klick auf „How tide tables are made“ in „Window 1“ öffnet die Seite als neuen Tab in „Window 2“, während „Window 1“ unverändert bleibt.">
 </p>
 
-Behalte Suchergebnisse, eine Leseliste oder eine Dokumentation in einem Fenster und lies jeden Link in einem anderen: auf einem zweiten Monitor, neben deinen Notizen oder in dem Fenster, in dem du ohnehin arbeitest. LinkRelay ist eine kleine Erweiterung für Chrome und Microsoft Edge. Sie läuft komplett in deinem Browser: kein Konto, keine Analyse und keine eigenen Netzwerkanfragen.
+Behalte Suchergebnisse, eine Leseliste oder eine Dokumentation in einem Fenster und lies jeden Link in einem anderen: auf einem zweiten Monitor, neben deinen Notizen oder in dem Fenster, in dem du ohnehin arbeitest. LinkRelay ist eine Erweiterung für Chrome und Microsoft Edge. Sie läuft komplett in deinem Browser: kein Konto, keine Analyse und keine eigenen Netzwerkanfragen.
 
 ## Installation
 
@@ -124,7 +126,7 @@ Fehlerberichte, Übersetzungen und Pull Requests sind willkommen. Bitte lies zue
 
 ## Lizenz
 
-Copyright (C) 2026 LinkRelay contributors.
+Copyright (C) 2026 Eureky Labs
 
 LinkRelay ist freie Software: Du kannst sie unter den Bedingungen der GNU General Public License, Version 3, wie von der Free Software Foundation veröffentlicht (GPL-3.0-only), weitergeben und/oder verändern. Sie wird in der Hoffnung verbreitet, dass sie nützlich ist, aber OHNE JEDE GEWÄHRLEISTUNG, sogar ohne die implizite Gewährleistung der MARKTGÄNGIGKEIT oder der EIGNUNG FÜR EINEN BESTIMMTEN ZWECK. Siehe [LICENSE](../../LICENSE). Maßgeblich ist der englische Lizenztext in LICENSE.
 

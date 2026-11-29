@@ -4,6 +4,8 @@
 
 <h1 align="center">LinkRelay</h1>
 
+<p align="center"><sub>開発：<a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+
 <p align="center">
   ブラウザのあるウィンドウでリンクをクリックすると、選んだウィンドウで開きます。<br>
   クリックしたページは、そのまま残ります。
@@ -37,7 +39,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay の動作例: 「Window 1」で LinkRelay のパネルをリンクの転送先「Window 2」に設定し、「Window 1」で「How tide tables are made」をクリックすると、「Window 2」に新しいタブとして開き、「Window 1」はそのまま残ります。">
 </p>
 
-検索結果、読み物リスト、ドキュメントを片方のウィンドウに置いておき、リンクはすべてもう片方のウィンドウで読めます。2台目のモニター、メモの横、いま作業しているウィンドウなど、場所は自由です。LinkRelay は Chrome と Microsoft Edge 用の小さな拡張機能です。すべてブラウザ内で動作し、アカウントも解析も不要で、拡張機能自身がネットワークリクエストを送ることもありません。
+検索結果、読み物リスト、ドキュメントを片方のウィンドウに置いておき、リンクはすべてもう片方のウィンドウで読めます。2台目のモニター、メモの横、いま作業しているウィンドウなど、場所は自由です。LinkRelay は Chrome と Microsoft Edge 用の拡張機能です。すべてブラウザ内で動作し、アカウントも解析も不要で、拡張機能自身がネットワークリクエストを送ることもありません。
 
 ## インストール
 
@@ -124,7 +126,7 @@ CHROMEWEBSTORE.md     ストア掲載内容、権限の説明、プライバシ�
 
 ## ライセンス
 
-Copyright (C) 2026 LinkRelay contributors.
+Copyright (C) 2026 Eureky Labs
 
 LinkRelay はフリーソフトウェアです。フリーソフトウェア財団が公開する GNU General Public License バージョン 3（GPL-3.0-only）の条件のもとで、再配布および改変ができます。このソフトウェアが役に立つことを願って配布していますが、商品性や特定目的への適合性についての黙示の保証を含め、いかなる保証もありません。詳しくは [LICENSE](../../LICENSE) をご覧ください。この段落はライセンスの日本語での説明であり、正式な文言は LICENSE ファイルの英語版です。
 

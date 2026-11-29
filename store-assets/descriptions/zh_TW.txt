@@ -26,5 +26,7 @@ LinkRelay 完全在你的瀏覽器中執行。不需要帳號，沒有分析，�
 轉送規則在關閉瀏覽器時結束。
 
 【開放原始碼】
-LinkRelay 是依 GNU General Public License v3（GNU 通用公共授權條款第 3 版）授權的自由軟體。原始碼、問題回報與翻譯：
-https://github.com/helloworld0927/LinkRelay
+LinkRelay 免費且開放原始碼，依 GNU General Public License v3（GNU 通用公共授權條款第 3 版）授權。原始碼、問題回報與翻譯：
+https://github.com/Eureky-Labs/LinkRelay
+
+Eureky Labs 出品：https://eurekylabs.com

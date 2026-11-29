@@ -26,5 +26,7 @@ LinkRelay berjalan sepenuhnya di browser Anda. Tidak ada akun, analitik, maupun 
 Rute bertahan sampai Anda menutup browser.
 
 SUMBER TERBUKA
-LinkRelay adalah perangkat lunak bebas di bawah GNU General Public License v3. Kode sumber, masalah, dan terjemahan:
-https://github.com/helloworld0927/LinkRelay
+LinkRelay gratis dan sumber terbuka, di bawah GNU General Public License v3. Kode sumber, masalah, dan terjemahan:
+https://github.com/Eureky-Labs/LinkRelay
+
+Dibuat oleh Eureky Labs: https://eurekylabs.com

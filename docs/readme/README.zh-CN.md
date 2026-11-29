@@ -4,6 +4,8 @@
 
 <h1 align="center">LinkRelay</h1>
 
+<p align="center"><sub><a href="https://eurekylabs.com">Eureky Labs</a> 出品</sub></p>
+
 <p align="center">
   在一个浏览器窗口里点击链接，链接会在你指定的窗口中打开。<br>
   你点击的那个页面则保持原样。
@@ -37,7 +39,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay 实际效果：在“Window 1”中，LinkRelay 面板设置为把链接发送到“Window 2”；在“Window 1”中点击“How tide tables are made”，该链接会在“Window 2”中以新标签页打开，而“Window 1”保持原样。">
 </p>
 
-把搜索结果、阅读列表或文档放在一个窗口里，所有链接都在另一个窗口中阅读：可以是第二块显示器、笔记旁边，或者你正在工作的窗口。LinkRelay 是适用于 Chrome 和 Microsoft Edge 的小型扩展程序。它完全在你的浏览器内运行：无需账号，没有统计分析，也不会自行发出任何网络请求。
+把搜索结果、阅读列表或文档放在一个窗口里，所有链接都在另一个窗口中阅读：可以是第二块显示器、笔记旁边，或者你正在工作的窗口。LinkRelay 是适用于 Chrome 和 Microsoft Edge 的扩展程序。它完全在你的浏览器内运行：无需账号，没有统计分析，也不会自行发出任何网络请求。
 
 ## 安装
 
@@ -124,7 +126,7 @@ CHROMEWEBSTORE.md     商店页面内容、权限说明、隐私问卷答案
 
 ## 许可证
 
-Copyright (C) 2026 LinkRelay contributors.
+Copyright (C) 2026 Eureky Labs
 
 LinkRelay 是自由软件：你可以依据自由软件基金会发布的 GNU General Public License 第 3 版（GPL-3.0-only）的条款，重新分发或修改本软件。我们希望它对你有用，但不提供任何担保，包括对适销性或特定用途适用性的默示担保。详见 [LICENSE](../../LICENSE)。本段是许可证的中文说明，具有法律效力的是 LICENSE 文件中的英文原文。
 

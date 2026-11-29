@@ -26,5 +26,7 @@ LinkRelay работает целиком в вашем браузере. Зде
 Маршруты действуют, пока вы не закроете браузер.
 
 ОТКРЫТЫЙ КОД
-LinkRelay — свободное программное обеспечение под лицензией GNU General Public License v3. Исходный код, обращения об ошибках и переводы:
-https://github.com/helloworld0927/LinkRelay
+LinkRelay — бесплатный проект с открытым исходным кодом под лицензией GNU General Public License v3. Исходный код, обращения об ошибках и переводы:
+https://github.com/Eureky-Labs/LinkRelay
+
+Создано Eureky Labs: https://eurekylabs.com

@@ -4,6 +4,8 @@
 
 <h1 align="center">LinkRelay</h1>
 
+<p align="center"><sub>por <a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+
 <p align="center">
   Haz clic en un enlace en una ventana del navegador. Se abre en la ventana que elijas.<br>
   La página en la que hiciste clic se queda donde está.
@@ -37,7 +39,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay en acción: en “Window 1” el panel de LinkRelay está configurado para enviar los enlaces a “Window 2”; al hacer clic en “How tide tables are made” en “Window 1”, la página se abre como una pestaña nueva en “Window 2” y “Window 1” no cambia.">
 </p>
 
-Deja los resultados de búsqueda, una lista de lectura o la documentación en una ventana y lee cada enlace en otra: en un segundo monitor, junto a tus notas o en la ventana en la que ya estás trabajando. LinkRelay es una pequeña extensión para Chrome y Microsoft Edge. Funciona por completo en tu navegador: sin cuenta, sin análisis y sin solicitudes de red propias.
+Deja los resultados de búsqueda, una lista de lectura o la documentación en una ventana y lee cada enlace en otra: en un segundo monitor, junto a tus notas o en la ventana en la que ya estás trabajando. LinkRelay es una extensión para Chrome y Microsoft Edge. Funciona por completo en tu navegador: sin cuenta, sin análisis y sin solicitudes de red propias.
 
 ## Instalación
 
@@ -124,7 +126,7 @@ Los informes de errores, las traducciones y los pull requests son bienvenidos. L
 
 ## Licencia
 
-Copyright (C) 2026 LinkRelay contributors.
+Copyright (C) 2026 Eureky Labs
 
 LinkRelay es software libre: puedes redistribuirlo y/o modificarlo bajo los términos de la Licencia Pública General de GNU, versión 3, publicada por la Free Software Foundation (GPL-3.0-only). Se distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA, ni siquiera la garantía implícita de COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO PARTICULAR. Consulta [LICENSE](../../LICENSE). El texto oficial de la licencia es el texto en inglés de LICENSE.
 

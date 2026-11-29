@@ -26,5 +26,7 @@ LinkRelay はすべてブラウザ内で動作します。アカウントは不�
 転送ルールはブラウザを閉じるまで有効です。
 
 【オープンソース】
-LinkRelay は、GNU General Public License v3（GNU 一般公衆利用許諾書 第3版）に基づくフリーソフトウェアです。ソースコード、問題の報告、翻訳はこちらです。
-https://github.com/helloworld0927/LinkRelay
+LinkRelay は無料のオープンソースで、GNU General Public License v3（GNU 一般公衆利用許諾書 第3版）に基づいて提供されています。ソースコード、問題の報告、翻訳はこちらです。
+https://github.com/Eureky-Labs/LinkRelay
+
+Eureky Labs 開発：https://eurekylabs.com

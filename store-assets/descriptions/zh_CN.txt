@@ -26,5 +26,7 @@ LinkRelay 完全在你的浏览器中运行。无需账号，没有数据分析�
 转发规则在关闭浏览器时结束。
 
 【开源】
-LinkRelay 是依据 GNU General Public License v3（GNU 通用公共许可证第 3 版）发布的自由软件。源代码、问题反馈和翻译：
-https://github.com/helloworld0927/LinkRelay
+LinkRelay 免费且开源，依据 GNU General Public License v3（GNU 通用公共许可证第 3 版）发布。源代码、问题反馈和翻译：
+https://github.com/Eureky-Labs/LinkRelay
+
+Eureky Labs 出品：https://eurekylabs.com

@@ -4,6 +4,8 @@
 
 <h1 align="center">LinkRelay</h1>
 
+<p align="center"><sub>por <a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+
 <p align="center">
   Clique em um link em uma janela do navegador. Ele abre na janela que você escolher.<br>
   A página em que você clicou continua onde está.
@@ -37,7 +39,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay em ação: na “Window 1”, o painel do LinkRelay está configurado para enviar links para a “Window 2”; ao clicar em “How tide tables are made” na “Window 1”, o link abre como uma nova guia na “Window 2”, e a “Window 1” continua como estava.">
 </p>
 
-Deixe resultados de busca, uma lista de leitura ou a documentação em uma janela e leia cada link em outra: em um segundo monitor, ao lado das suas anotações ou na janela em que você já está trabalhando. O LinkRelay é uma extensão pequena para Chrome e Microsoft Edge. Ele roda inteiramente no seu navegador: sem conta, sem análise de uso e sem nenhuma requisição de rede própria.
+Deixe resultados de busca, uma lista de leitura ou a documentação em uma janela e leia cada link em outra: em um segundo monitor, ao lado das suas anotações ou na janela em que você já está trabalhando. O LinkRelay é uma extensão para Chrome e Microsoft Edge. Ele roda inteiramente no seu navegador: sem conta, sem análise de uso e sem nenhuma requisição de rede própria.
 
 ## Instalação
 
@@ -124,7 +126,7 @@ Relatos de bugs, traduções e pull requests são bem-vindos. Leia o [CONTRIBUTI
 
 ## Licença
 
-Copyright (C) 2026 LinkRelay contributors.
+Copyright (C) 2026 Eureky Labs
 
 O LinkRelay é software livre: você pode redistribuí-lo e/ou modificá-lo sob os termos da GNU General Public License, versão 3, publicada pela Free Software Foundation (GPL-3.0-only). Ele é distribuído na esperança de que seja útil, mas SEM QUALQUER GARANTIA; sem sequer a garantia implícita de COMERCIALIZAÇÃO ou ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA. Veja [LICENSE](../../LICENSE). O texto em inglês da licença em LICENSE é o oficial.
 

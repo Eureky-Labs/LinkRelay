@@ -6,7 +6,7 @@ Everything the Chrome Web Store developer dashboard asks for, ready to paste. Th
 
 ## Before you submit
 
-1. **Developer account.** Register at https://chrome.google.com/webstore/devconsole (one-time US$5 fee) and verify the contact email.
+1. **Developer account.** Register at https://chrome.google.com/webstore/devconsole (one-time US$5 fee), set the publisher name to Eureky Labs, and verify contact@eurekylabs.com as the contact email (see Account and contact below).
 2. **Make the GitHub repository public.** The privacy policy URL below points to GitHub and must load for anyone.
 3. **Build the package.**
    ```sh
@@ -67,8 +67,10 @@ LinkRelay runs entirely in your browser. There is no account, no analytics and n
 Routes last until you close the browser.
 
 OPEN SOURCE
-LinkRelay is free software under the GNU General Public License v3. Source code, issues and translations:
-https://github.com/helloworld0927/LinkRelay
+LinkRelay is free and open source, under the GNU General Public License v3. Source code, issues and translations:
+https://github.com/Eureky-Labs/LinkRelay
+
+Made by Eureky Labs: https://eurekylabs.com
 ```
 
 **Category:** choose the closest one in the dashboard's current list; tab and window tools usually go under **Productivity → Tools** or **Make Chrome Yours → Functionality & UI**. The store renamed its categories in 2024, so check the names in the dashboard.
@@ -153,7 +155,7 @@ All JavaScript ships in the package. The extension-page CSP is `script-src 'self
 **Privacy policy URL:**
 
 ```
-https://github.com/helloworld0927/LinkRelay/blob/main/linkrelay/PRIVACY.md
+https://github.com/Eureky-Labs/LinkRelay/blob/main/linkrelay/PRIVACY.md
 ```
 
 This works once the repository is public. Open the link in a private window to check it before you submit.
@@ -170,10 +172,11 @@ This works once the repository is public. Open the link in a private window to c
 
 | Field | Value |
 |---|---|
-| Publisher name | Choose one. It is shown on the listing. |
-| Contact email | Required and shown publicly. Use an address you check, ideally not your personal one. |
-| Homepage URL | https://github.com/helloworld0927/LinkRelay |
-| Support URL | https://github.com/helloworld0927/LinkRelay/issues |
+| Publisher name | Eureky Labs |
+| Contact email | contact@eurekylabs.com (shown publicly; the dashboard sends a verification email to it) |
+| Homepage URL | https://eurekylabs.com |
+| Support URL | https://github.com/Eureky-Labs/LinkRelay/issues |
+| Trader status | The dashboard asks whether you publish as a trader (EU Digital Services Act). As a business brand, Eureky Labs is likely a trader. A trader's address, phone number and email are shown to users in the EU, so decide this before you submit. |
 
 ## Review notes
 

@@ -26,5 +26,7 @@ LinkRelay funciona por completo en tu navegador. No hay cuenta, ni análisis, ni
 Las rutas duran hasta que cierres el navegador.
 
 CÓDIGO ABIERTO
-LinkRelay es software libre con licencia GNU General Public License v3. Código fuente, incidencias y traducciones:
-https://github.com/helloworld0927/LinkRelay
+LinkRelay es gratuito y de código abierto, con licencia GNU General Public License v3. Código fuente, incidencias y traducciones:
+https://github.com/Eureky-Labs/LinkRelay
+
+Creado por Eureky Labs: https://eurekylabs.com

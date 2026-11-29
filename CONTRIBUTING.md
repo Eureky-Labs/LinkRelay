@@ -4,7 +4,7 @@ Thanks for helping. Bug reports, translation fixes and pull requests are all wel
 
 ## Ground rules
 
-LinkRelay exists to be small and trustworthy, so a few things are not up for change:
+LinkRelay exists to be focused and trustworthy, so a few things are not up for change:
 
 - **No network requests, analytics, telemetry or remote code.** The extension-page CSP sets `connect-src 'none'`. Keep it that way.
 - **No new permissions without a strong reason.** Site access stays optional and user-initiated, and the extension never asks for `tabs`, `history`, `cookies` or `webRequest`.

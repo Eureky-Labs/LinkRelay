@@ -4,6 +4,8 @@
 
 <h1 align="center">LinkRelay</h1>
 
+<p align="center"><sub>by <a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+
 <p align="center">
   Click a link in one browser window. It opens in the window you choose.<br>
   The page you clicked on stays where it is.
@@ -35,7 +37,7 @@
   <img src="docs/media/lr-demo.gif" width="720" alt="LinkRelay in action: in Window 1 the LinkRelay panel is set to send links to Window 2; clicking “How tide tables are made” in Window 1 opens it as a new tab in Window 2 while Window 1 stays put.">
 </p>
 
-Keep search results, a reading list or documentation in one window and read every link in another: on a second monitor, beside your notes, or in the window you're already working in. LinkRelay is a small extension for Chrome and Microsoft Edge. It runs entirely in your browser: no account, no analytics, and no network requests of its own.
+Keep search results, a reading list or documentation in one window and read every link in another: on a second monitor, beside your notes, or in the window you're already working in. LinkRelay is an extension for Chrome and Microsoft Edge. It runs entirely in your browser: no account, no analytics, and no network requests of its own.
 
 ## Install
 
@@ -122,7 +124,7 @@ Bug reports, translations and pull requests are welcome. Please read [CONTRIBUTI
 
 ## License
 
-Copyright (C) 2026 LinkRelay contributors.
+Copyright (C) 2026 Eureky Labs
 
 LinkRelay is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation (GPL-3.0-only). It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE).
 

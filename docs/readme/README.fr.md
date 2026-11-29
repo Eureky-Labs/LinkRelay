@@ -4,6 +4,8 @@
 
 <h1 align="center">LinkRelay</h1>
 
+<p align="center"><sub>par <a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+
 <p align="center">
   Cliquez sur un lien dans une fenêtre du navigateur. Il s’ouvre dans la fenêtre que vous choisissez.<br>
   La page sur laquelle vous avez cliqué reste en place.
@@ -37,7 +39,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay en action : dans « Window 1 », le panneau LinkRelay est réglé pour envoyer les liens vers « Window 2 ». Un clic sur « How tide tables are made » dans « Window 1 » ouvre la page dans un nouvel onglet de « Window 2 », tandis que « Window 1 » ne bouge pas.">
 </p>
 
-Gardez des résultats de recherche, une liste de lecture ou une documentation dans une fenêtre et lisez chaque lien dans une autre : sur un second écran, à côté de vos notes ou dans la fenêtre où vous travaillez déjà. LinkRelay est une petite extension pour Chrome et Microsoft Edge. Elle fonctionne entièrement dans votre navigateur : aucun compte, aucune analyse et aucune requête réseau propre.
+Gardez des résultats de recherche, une liste de lecture ou une documentation dans une fenêtre et lisez chaque lien dans une autre : sur un second écran, à côté de vos notes ou dans la fenêtre où vous travaillez déjà. LinkRelay est une extension pour Chrome et Microsoft Edge. Elle fonctionne entièrement dans votre navigateur : aucun compte, aucune analyse et aucune requête réseau propre.
 
 ## Installation
 
@@ -124,7 +126,7 @@ Les rapports de bugs, les traductions et les pull requests sont les bienvenus. L
 
 ## Licence
 
-Copyright (C) 2026 LinkRelay contributors.
+Copyright (C) 2026 Eureky Labs
 
 LinkRelay est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la Licence Publique Générale GNU, version 3, publiée par la Free Software Foundation (GPL-3.0-only). Il est distribué dans l’espoir qu’il sera utile, mais SANS AUCUNE GARANTIE, pas même la garantie implicite de QUALITÉ MARCHANDE ou d’ADÉQUATION À UN USAGE PARTICULIER. Voir [LICENSE](../../LICENSE). Le texte anglais de la licence dans LICENSE est le texte officiel.
 

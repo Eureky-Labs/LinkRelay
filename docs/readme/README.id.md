@@ -4,6 +4,8 @@
 
 <h1 align="center">LinkRelay</h1>
 
+<p align="center"><sub>oleh <a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+
 <p align="center">
   Klik tautan di satu jendela browser. Tautan itu terbuka di jendela yang Anda pilih.<br>
   Halaman yang Anda klik tetap di tempatnya.
@@ -37,7 +39,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay beraksi: di “Window 1”, panel LinkRelay diatur untuk mengirim tautan ke “Window 2”; saat “How tide tables are made” diklik di “Window 1”, halamannya terbuka sebagai tab baru di “Window 2” sementara “Window 1” tidak berubah.">
 </p>
 
-Simpan hasil pencarian, daftar bacaan, atau dokumentasi di satu jendela dan baca setiap tautannya di jendela lain: di monitor kedua, di samping catatan Anda, atau di jendela tempat Anda sedang bekerja. LinkRelay adalah ekstensi kecil untuk Chrome dan Microsoft Edge. Ekstensi ini berjalan sepenuhnya di browser Anda: tanpa akun, tanpa analitik, dan tanpa permintaan jaringan sendiri.
+Simpan hasil pencarian, daftar bacaan, atau dokumentasi di satu jendela dan baca setiap tautannya di jendela lain: di monitor kedua, di samping catatan Anda, atau di jendela tempat Anda sedang bekerja. LinkRelay adalah ekstensi untuk Chrome dan Microsoft Edge. Ekstensi ini berjalan sepenuhnya di browser Anda: tanpa akun, tanpa analitik, dan tanpa permintaan jaringan sendiri.
 
 ## Instalasi
 
@@ -124,7 +126,7 @@ Laporan bug, terjemahan, dan pull request sangat diterima. Mohon baca [CONTRIBUT
 
 ## Lisensi
 
-Copyright (C) 2026 LinkRelay contributors.
+Copyright (C) 2026 Eureky Labs
 
 LinkRelay adalah perangkat lunak bebas: Anda dapat mendistribusikan ulang dan/atau memodifikasinya di bawah ketentuan GNU General Public License versi 3, sebagaimana diterbitkan oleh Free Software Foundation (GPL-3.0-only). Perangkat lunak ini didistribusikan dengan harapan dapat berguna, tetapi TANPA JAMINAN APA PUN, bahkan tanpa jaminan tersirat tentang KELAYAKAN UNTUK DIPERDAGANGKAN atau KESESUAIAN UNTUK TUJUAN TERTENTU. Lihat [LICENSE](../../LICENSE). Teks lisensi dalam bahasa Inggris di LICENSE adalah yang resmi.
 
