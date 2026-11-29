@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Link Router — link fixtures</title>
+<style>
+  :root { color-scheme: light dark; --muted: color-mix(in srgb, currentColor 65%, transparent); --line: color-mix(in srgb, currentColor 20%, transparent); }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem 4rem; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  ul.rows { list-style: none; margin: 0; padding: 0; }
+  ul.rows > li { padding: .5rem 0; border-bottom: 1px dashed var(--line); }
+  .expected { display: block; font-size: .85rem; color: var(--muted); }
+  .expected::before { content: "Expected: "; font-weight: 600; }
+  .routed { color: #15803d; }
+  .native { color: #b45309; }
+  @media (prefers-color-scheme: dark) { .routed { color: #4ade80; } .native { color: #fbbf24; } }
+  [contenteditable] { border: 1px solid var(--line); border-radius: .4rem; padding: .4rem .6rem; }
+  iframe { width: 100%; height: 5rem; border: 1px solid var(--line); border-radius: .4rem; }
+  button { font: inherit; }
+  ol.long { columns: 2; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Local Link Router — link fixtures</h1>
+  <p>Manual test page. Serve over http, e.g. <code>python3 -m http.server 8000</code> from <code>tests/fixtures/</code>, then open <code>http://localhost:8000/links.html</code>. Pages opened via <code>file://</code> are not supported. <span class="routed">routed</span> = the extension should handle the click; <span class="native">native</span> = the browser should behave normally.</p>
+</header>
+
+<main>
+  <section id="modifiers">
+    <h2>Modifier clicks</h2>
+    <p>Ctrl-click, Cmd-click, Shift-click, Alt-click, middle-click and right-click link 1.1 below. All of these must behave natively (not routed).</p>
+  </section>
+
+  <section id="s1">
+    <h2>1. Absolute https link</h2>
+    <ul class="rows">
+      <li><a id="l1-1" href="https://example.com/">1.1 https://example.com/</a>
+        <span class="expected"><span class="routed">routed</span> on a plain left click.</span></li>
+    </ul>
+  </section>
+
+  <section id="s2">
+    <h2>2. Relative link</h2>
+    <ul class="rows">
+      <li><a id="l2-1" href="./target.html?x=1">2.1 ./target.html?x=1</a>
+        <span class="expected"><span class="routed">routed</span> when this page is served over http(s). The target page should show the full URL including <code>?x=1</code>. file:// pages are not supported.</span></li>
+    </ul>
+  </section>
+
+  <section id="s3">
+    <h2>3. Target attribute: _blank and _self</h2>
+    <ul class="rows">
+      <li><a id="l3-1" href="https://example.com/?t=blank" target="_blank">3.1 target="_blank"</a>
+        <span class="expected"><span class="routed">routed</span>.</span></li>
+      <li><a id="l3-2" href="https://example.com/?t=self" target="_self">3.2 target="_self"</a>
+        <span class="expected"><span class="routed">routed</span>.</span></li>
+    </ul>
+  </section>
+
+  <section id="s4">
+    <h2>4. Target attribute: _top, _parent, named frame</h2>
+    <ul class="rows">
+      <li><a id="l4-1" href="https://example.com/?t=top" target="_top">4.1 target="_top"</a>
+        <span class="expected"><span class="native">native</span>.</span></li>
+      <li><a id="l4-2" href="https://example.com/?t=parent" target="_parent">4.2 target="_parent"</a>
+        <span class="expected"><span class="native">native</span>.</span></li>
+      <li><a id="l4-3" href="https://example.com/?t=named" target="namedframe">4.3 target="namedframe"</a>
+        <span class="expected"><span class="native">native</span> (opens in a window/tab named "namedframe").</span></li>
+    </ul>
+  </section>
+
+  <section id="s5">
+    <h2>5. Fragment and empty hrefs</h2>
+    <ul class="rows">
+      <li><a id="l5-1" href="#section-2">5.1 #section-2 (same-document fragment)</a>
+        <span class="expected"><span class="native">native</span>: scrolls to the heading below.</span></li>
+      <li><a id="l5-2" href="#">5.2 href="#"</a>
+        <span class="expected"><span class="native">native</span>.</span></li>
+      <li><a id="l5-3" href="">5.3 href=""</a>
+        <span class="expected"><span class="native">native</span> (reloads this page).</span></li>
+    </ul>
+    <h3 id="section-2">section-2 (fragment target)</h3>
+  </section>
+
+  <section id="s6">
+    <h2>6. Download attribute</h2>
+    <ul class="rows">
+      <li><a id="l6-1" href="./target.html" download>6.1 ./target.html with download</a>
+        <span class="expected"><span class="native">native</span>: downloads the file.</span></li>
+    </ul>
+  </section>
+
+  <section id="s7">
+    <h2>7. Non-http schemes</h2>
+    <ul class="rows">
+      <li><a id="l7-1" href="mailto:test@example.com">7.1 mailto:test@example.com</a>
+        <span class="expected"><span class="native">native</span>.</span></li>
+      <li><a id="l7-2" href="tel:+15555550100">7.2 tel:+15555550100</a>
+        <span class="expected"><span class="native">native</span>.</span></li>
+      <li><a id="l7-3" href="javascript:void(0)">7.3 javascript:void(0)</a>
+        <span class="expected"><span class="native">native</span> (does nothing).</span></li>
+      <li><a id="l7-4" href="data:text/plain,hi">7.4 data:text/plain,hi</a>
+        <span class="expected"><span class="native">native</span>.</span></li>
+      <li><button type="button" id="make-blob">7.5 Create blob link</button> <span id="blob-slot"></span>
+        <span class="expected"><span class="native">native</span>: click the button, then click the generated blob: link.</span></li>
+      <li><a id="l7-6" href="file:///etc/hosts">7.6 file:///etc/hosts</a>
+        <span class="expected"><span class="native">native</span> (browsers typically block navigation from http to file://).</span></li>
+    </ul>
+  </section>
+
+  <section id="s8">
+    <h2>8. Interactive content and forms</h2>
+    <ul class="rows">
+      <li><a id="l8-1" href="https://example.com/?t=button-in-link"><button type="button" id="b8-1">8.1 button inside a link</button></a>
+        <span class="expected"><span class="native">native</span> button behavior (the extension should not route clicks that land on the button).</span></li>
+      <li>
+        <form id="f8-2" method="get" action="./target.html">
+          <label>8.2 GET form <input name="q" value="hello"></label>
+          <button type="submit">Submit</button>
+        </form>
+        <span class="expected"><span class="native">native</span>: form submission navigates normally.</span></li>
+      <li>
+        <div id="ce8-3" contenteditable="true">8.3 Editable area with a <a href="https://example.com/?t=contenteditable">link inside</a></div>
+        <span class="expected"><span class="native">native</span>: clicking a link in contenteditable places the caret / edits.</span></li>
+    </ul>
+  </section>
+
+  <section id="s9">
+    <h2>9. Page calls preventDefault</h2>
+    <ul class="rows">
+      <li><a id="l9-1" href="https://example.com/?t=prevented">9.1 click handler calls preventDefault()</a>
+        <span class="expected"><span class="native">native</span> (not routed: the page already prevented the default; nothing navigates).</span></li>
+    </ul>
+  </section>
+
+  <section id="s10">
+    <h2>10. Dynamically inserted anchor</h2>
+    <ul class="rows">
+      <li><button type="button" id="add-dynamic">10.1 Add dynamic link</button> <span id="dynamic-slot"></span>
+        <span class="expected"><span class="routed">routed</span>: click the button, then click the new link.</span></li>
+    </ul>
+  </section>
+
+  <section id="s11">
+    <h2>11. Open shadow root</h2>
+    <ul class="rows">
+      <li><div id="shadow-host">11.1 </div>
+        <span class="expected"><span class="routed">routed</span> for the link inside the open shadow root. Closed shadow DOM is not guaranteed to work.</span></li>
+    </ul>
+  </section>
+
+  <section id="s12">
+    <h2>12. Same-origin iframe</h2>
+    <ul class="rows">
+      <li><iframe id="frame12" title="srcdoc frame" srcdoc="&lt;!doctype html&gt;&lt;p&gt;&lt;a href=&quot;https://example.com/?t=iframe&quot;&gt;12.1 link inside iframe&lt;/a&gt;&lt;/p&gt;"></iframe>
+        <span class="expected"><span class="native">native</span>: only the top frame is handled.</span></li>
+    </ul>
+  </section>
+
+  <section id="s13">
+    <h2>13. Programmatic (untrusted) click</h2>
+    <ul class="rows">
+      <li><a id="l13-target" href="https://example.com/?t=programmatic">13.1 target anchor</a>
+        <button type="button" id="b13">Click it via script</button>
+        <span class="expected"><span class="routed">not routed</span>: <code>anchor.click()</code> produces an untrusted event; it navigates natively.</span></li>
+    </ul>
+  </section>
+
+  <section id="s14">
+    <h2>14. Credentials in URL</h2>
+    <ul class="rows">
+      <li><a id="l14-1" href="https://user:pass@example.com/">14.1 https://user:pass@example.com/</a>
+        <span class="expected"><span class="native">native</span> / not routed.</span></li>
+    </ul>
+  </section>
+
+  <section id="s15">
+    <h2>15. area element</h2>
+    <ul class="rows">
+      <li>
+        <img id="img15" alt="Image map: two clickable rectangles" usemap="#map15" width="240" height="60"
+             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60'%3E%3Crect width='240' height='60' fill='%23888'/%3E%3Crect x='10' y='10' width='100' height='40' fill='%2360a5fa'/%3E%3Crect x='130' y='10' width='100' height='40' fill='%23fbbf24'/%3E%3C/svg%3E">
+        <map name="map15">
+          <area id="a15-1" shape="rect" coords="10,10,110,50" href="https://example.com/?t=area" alt="area 15.1">
+        </map>
+        <span class="expected"><span class="routed">routed</span> when clicking the blue rectangle (area element support).</span></li>
+    </ul>
+  </section>
+
+  <section id="s16">
+    <h2>16. Repeat / concurrency clicks</h2>
+    <p>Click these quickly and repeatedly (and several at once) to test concurrency.</p>
+    <ol class="long">
+      <li><a href="https://example.com/?n=1">https://example.com/?n=1</a></li>
+      <li><a href="https://example.com/?n=2">https://example.com/?n=2</a></li>
+      <li><a href="https://example.com/?n=3">https://example.com/?n=3</a></li>
+      <li><a href="https://example.com/?n=4">https://example.com/?n=4</a></li>
+      <li><a href="https://example.com/?n=5">https://example.com/?n=5</a></li>
+      <li><a href="https://example.com/?n=6">https://example.com/?n=6</a></li>
+      <li><a href="https://example.com/?n=7">https://example.com/?n=7</a></li>
+      <li><a href="https://example.com/?n=8">https://example.com/?n=8</a></li>
+      <li><a href="https://example.com/?n=9">https://example.com/?n=9</a></li>
+      <li><a href="https://example.com/?n=10">https://example.com/?n=10</a></li>
+    </ol>
+    <span class="expected"><span class="routed">routed</span> each time; no click should be lost or duplicated.</span>
+  </section>
+</main>
+
+<script>
+  (function () {
+    // 7.5 blob link created by script
+    document.getElementById('make-blob').addEventListener('click', function () {
+      var url = URL.createObjectURL(new Blob(['hello from blob'], { type: 'text/plain' }));
+      var a = document.createElement('a');
+      a.href = url;
+      a.textContent = url;
+      var slot = document.getElementById('blob-slot');
+      slot.replaceChildren(a);
+    });
+
+    // 9.1 page prevents default
+    document.getElementById('l9-1').addEventListener('click', function (e) {
+      e.preventDefault();
+    });
+
+    // 10.1 dynamically inserted anchor
+    var dynCount = 0;
+    document.getElementById('add-dynamic').addEventListener('click', function () {
+      dynCount += 1;
+      var a = document.createElement('a');
+      a.href = 'https://example.com/?dynamic=' + dynCount;
+      a.textContent = 'dynamic link ' + dynCount;
+      var slot = document.getElementById('dynamic-slot');
+      slot.append(' ', a);
+    });
+
+    // 11.1 open shadow root
+    var host = document.getElementById('shadow-host');
+    var root = host.attachShadow({ mode: 'open' });
+    var sa = document.createElement('a');
+    sa.href = 'https://example.com/?t=shadow';
+    sa.textContent = 'link inside open shadow root';
+    root.append(sa);
+
+    // 13.1 programmatic click
+    document.getElementById('b13').addEventListener('click', function () {
+      document.getElementById('l13-target').click();
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+/*
+ * Minimal in-memory model of the chrome.* APIs used by the service worker.
+ * It mimics the important permission semantics: without the `tabs`
+ * permission, `tab.url` is only present for tabs the extension has access to.
+ */
+
+const clone = (v) => (v === undefined ? v : structuredClone(v));
+
+function storageArea() {
+  let data = {};
+  return {
+    async get(key) {
+      if (key === undefined || key === null) return clone(data);
+      const keys = Array.isArray(key) ? key : [key];
+      const out = {};
+      for (const k of keys) if (Object.hasOwn(data, k)) out[k] = clone(data[k]);
+      return out;
+    },
+    async set(obj) { data = { ...data, ...clone(obj) }; },
+    async clear() { data = {}; },
+    async setAccessLevel() {},
+    _dump: () => clone(data)
+  };
+}
+
+function originMatches(pattern, url) {
+  if (pattern === '<all_urls>' || pattern === '*://*/*') return /^https?:/.test(url);
+  const u = new URL(url);
+  const m = /^(\*|https?):\/\/([^/]+)\/\*$/.exec(pattern);
+  if (!m) return false;
+  const [, scheme, host] = m;
+  if (scheme !== '*' && `${scheme}:` !== u.protocol) return false;
+  if (host === '*') return true;
+  if (host.startsWith('*.')) return u.hostname === host.slice(2) || u.hostname.endsWith(host.slice(1));
+  return u.hostname === host;
+}
+
+export function createFakeChrome() {
+  let nextWindowId = 1;
+  let nextTabId = 100;
+  const windows = new Map();
+  const tabs = new Map();
+  const log = { created: [], updated: [], focused: [], injected: [], messages: [] };
+  const badges = new Map();
+  const failures = { focus: false, create: null, update: null };
+
+  const permissions = { origins: [] };
+  let registered = [];
+
+  function hasAccess(tab) {
+    if (!/^https?:/.test(tab.realUrl || '')) return false; // restricted pages: never
+    if (tab.activeTabGrant) return true;
+    return permissions.origins.some((p) => originMatches(p, tab.realUrl));
+  }
+
+  function publicTab(tab) {
+    const out = { id: tab.id, windowId: tab.windowId, active: tab.active, incognito: tab.incognito, index: 0 };
+    if (hasAccess(tab)) out.url = tab.realUrl;
+    return out;
+  }
+
+  function publicWindow(w, populate) {
+    const out = { id: w.id, type: w.type, incognito: w.incognito, focused: w.focused };
+    if (populate) out.tabs = [...tabs.values()].filter((t) => t.windowId === w.id).map(publicTab);
+    return out;
+  }
+
+  const chrome = {
+    runtime: {
+      id: 'test-extension-id',
+      getURL: (p) => `chrome-extension://test-extension-id/${p}`
+    },
+    storage: { session: storageArea(), local: storageArea() },
+    windows: {
+      async get(id) {
+        const w = windows.get(id);
+        if (!w) throw new Error(`No window with id: ${id}.`);
+        return publicWindow(w, false);
+      },
+      async getAll({ populate, windowTypes } = {}) {
+        return [...windows.values()]
+          .filter((w) => !windowTypes || windowTypes.includes(w.type))
+          .map((w) => publicWindow(w, populate));
+      },
+      async getLastFocused() {
+        const w = [...windows.values()].find((x) => x.focused) || [...windows.values()][0];
+        return publicWindow(w, false);
+      },
+      async create(props = {}) {
+        const w = addWindow(props);
+        addTab(w.id, 'chrome://newtab/');
+        return publicWindow(w, true);
+      },
+      async update(id, props) {
+        if (!windows.has(id)) throw new Error(`No window with id: ${id}.`);
+        if (props.focused && failures.focus) throw new Error('Focus failed');
+        if (props.focused) log.focused.push(id);
+        return publicWindow(windows.get(id), false);
+      }
+    },
+    tabs: {
+      async get(id) {
+        const t = tabs.get(id);
+        if (!t) throw new Error(`No tab with id: ${id}.`);
+        return publicTab(t);
+      },
+      async query(filter = {}) {
+        return [...tabs.values()]
+          .filter((t) => (filter.active === undefined || t.active === filter.active) &&
+            (filter.windowId === undefined || t.windowId === filter.windowId))
+          .map(publicTab);
+      },
+      async create({ windowId, url, active }) {
+        if (failures.create) throw failures.create;
+        if (!windows.has(windowId)) throw new Error(`No window with id: ${windowId}.`);
+        const t = addTab(windowId, url, { active });
+        log.created.push({ id: t.id, windowId, url, active });
+        return publicTab(t);
+      },
+      async update(id, props) {
+        if (failures.update) throw failures.update;
+        const t = tabs.get(id);
+        if (!t) throw new Error(`No tab with id: ${id}.`);
+        if (props.url) t.realUrl = props.url;
+        if (props.active !== undefined) t.active = props.active;
+        log.updated.push({ id, ...props });
+        return publicTab(t);
+      },
+      async sendMessage(tabId, message) {
+        const t = tabs.get(tabId);
+        log.messages.push({ tabId, message });
+        if (!t || typeof t.listener !== 'function') {
+          throw new Error('Could not establish connection. Receiving end does not exist.');
+        }
+        return t.listener(message);
+      }
+    },
+    permissions: {
+      async getAll() { return { origins: [...permissions.origins], permissions: ['activeTab', 'scripting', 'storage'] }; },
+      async contains({ origins }) {
+        return origins.every((o) => permissions.origins.includes(o) ||
+          permissions.origins.some((p) => originMatches(p, o.replace(/\*$/, ''))));
+      },
+      async request({ origins }) { permissions.origins.push(...origins); return true; },
+      async remove({ origins }) { permissions.origins = permissions.origins.filter((o) => !origins.includes(o)); return true; }
+    },
+    scripting: {
+      async executeScript({ target }) {
+        const t = tabs.get(target.tabId);
+        if (!t || !hasAccess(t)) throw new Error('Cannot access contents of the page.');
+        log.injected.push(target.tabId);
+        if (!t.listener) t.listener = defaultContentListener(t);
+        return [{ result: undefined }];
+      },
+      async getRegisteredContentScripts({ ids } = {}) {
+        return clone(registered.filter((s) => !ids || ids.includes(s.id)));
+      },
+      async registerContentScripts(scripts) {
+        for (const s of scripts) {
+          if (registered.some((r) => r.id === s.id)) throw new Error(`Duplicate script ID '${s.id}'`);
+        }
+        registered.push(...clone(scripts));
+      },
+      async unregisterContentScripts({ ids } = {}) {
+        registered = registered.filter((s) => ids && !ids.includes(s.id));
+      }
+    },
+    action: {
+      async setBadgeText({ tabId, text }) { badges.set(tabId ?? 'global', text); },
+      async setBadgeBackgroundColor() {},
+      async setTitle() {}
+    }
+  };
+
+  /** Simulated content script: acknowledges state pushes. */
+  function defaultContentListener(tab) {
+    return (message) => {
+      if (message.type === 'state') {
+        tab.contentActive = message.active;
+        return { ready: true };
+      }
+      return { ready: true };
+    };
+  }
+
+  function addWindow({ type = 'normal', incognito = false, focused = false } = {}) {
+    const w = { id: nextWindowId++, type, incognito, focused };
+    windows.set(w.id, w);
+    return w;
+  }
+
+  function addTab(windowId, url, { active = false, incognito = false, activeTabGrant = false } = {}) {
+    const t = { id: nextTabId++, windowId, realUrl: url, active, incognito, activeTabGrant };
+    tabs.set(t.id, t);
+    return t;
+  }
+
+  function removeTab(id) { tabs.delete(id); }
+  function removeWindow(id) {
+    windows.delete(id);
+    for (const [tid, t] of tabs) if (t.windowId === id) tabs.delete(tid);
+  }
+  function moveTab(id, windowId) { tabs.get(id).windowId = windowId; }
+
+  /** Sender object as Chrome would construct it for a content script message. */
+  function senderFor(tabId, { frameId = 0 } = {}) {
+    const t = tabs.get(tabId);
+    return { id: chrome.runtime.id, tab: publicTab(t), frameId, url: t.realUrl, origin: new URL(t.realUrl).origin };
+  }
+
+  const extensionSender = { id: chrome.runtime.id, url: 'chrome-extension://test-extension-id/popup.html' };
+
+  return {
+    chrome,
+    windows, tabs, log, badges, failures, permissions,
+    get registered() { return registered; },
+    addWindow, addTab, removeTab, removeWindow, moveTab, senderFor, extensionSender,
+    attachContent(tabId) { const t = tabs.get(tabId); t.listener = defaultContentListener(t); }
+  };
+}

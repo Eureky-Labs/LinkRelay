@@ -1,0 +1,74 @@
+# Security
+
+This document describes the permissions, trust boundaries and known limits of Local Link Router. It is a description of the design as implemented, not a security certification. See [Static review is not a certification](#static-review-is-not-a-certification).
+
+## Permissions and rationale
+
+Declared in `manifest.json`:
+
+| Permission | Why it is needed |
+| --- | --- |
+| `activeTab` | When the user opens the popup (toolbar click or Alt+Shift+L), the browser grants temporary access to the current tab. This lets the worker see that tab's URL and inject the content script, without any standing host permission. |
+| `scripting` | `chrome.scripting.executeScript` (inject the content script into an authorized tab) and `registerContentScripts` (register the content script for origins the user explicitly granted). |
+| `storage` | `storage.session` for session-only routing rules; `storage.local` for three non-sensitive defaults (opening mode, activate tab, focus window). |
+| `optional_host_permissions`: `http://*/*`, `https://*/*` | Never granted at install. Requested at runtime only on a user gesture, either for one origin pattern or, after an explicit "I understand" confirmation, for all HTTP(S) sites. Grants are extension-wide, not limited to the source window. |
+
+Explicitly **not** requested: `tabs`, `history`, `cookies`, `webRequest`, `debugger`, `nativeMessaging`, `unlimitedStorage`, `contextMenus`, `externally_connectable`, and any mandatory `host_permissions`.
+
+### Access check without the `tabs` permission
+
+Without `tabs`, `tab.url` is populated only for tabs the extension has host access to (a granted optional host permission or a live `activeTab` grant). The worker uses this as its access check: a tab with an http(s) `url` is accessible, a tab without one is treated as "no site access", and a non-http(s) URL is treated as unsupported. The worker never calls `tabs.query` with URL filters and never reads titles. Listing windows and tab counts (for the destination list) and creating or updating tabs do not require `tabs`.
+
+## Messaging boundaries
+
+- There is **no** `externally_connectable` and no external message endpoint. Web pages and other extensions cannot message the worker.
+- The worker derives the source tab and window from `sender.tab`, never from fields in the message.
+- **Route requests** (`type: 'route'`) are accepted only from content scripts of this extension: the sender must carry `sender.tab`, be in the top frame (`frameId` 0), be an active (non-prerendered) document, and be in a non-incognito tab in a normal, non-incognito source window whose sender URL is http(s). The worker then re-validates immediately before dispatch: a fresh `tabs.get` of the source tab, host access to it, the effective rule (pause, tab rule, window rule), the destination window (exists, normal, non-incognito, different from the source window), and the URL (http(s) only, bounded length, no credentials in the URL).
+- **Privileged UI messages** (get state, set/clear routes, pause, aliases, preferences, create window) are accepted only when `sender.id` is this extension and the browser-supplied `sender.url` is under the extension's own origin (and `sender.origin`, when present, matches). This covers the popup and the options page; the options page opens in a tab, so it does carry `sender.tab`. Any other sender with `sender.tab` is treated as a content script and may send only `hello` and `route`; every other message type from it is rejected, as is any sender without `sender.tab` that is not an extension page.
+- **Payload validation**: message types are looked up with `Object.hasOwn`, ids must be non-negative integers, scope and mode are checked against allow-lists, aliases are stripped of control characters and truncated to 40 characters, stored state is re-sanitized on every read.
+- **Request-ID dedupe**: each click carries a random request ID (the content script generates 32 hex characters with `crypto.getRandomValues`, because `crypto.randomUUID` is unavailable on plain `http://` pages; the worker accepts `[A-Za-z0-9-]{8,64}`). The worker remembers recent IDs in memory only (60 s, at most 256) and rejects repeats, so a click is dispatched at most once. Results distinguish `dispatched`, definitive `rejected`, and `uncertain`; uncertain outcomes are never retried automatically.
+- The worker also sends messages to content scripts (`state`, `notice`). The content script ignores them unless they come from this extension and not from a tab.
+
+## Content Security Policy
+
+`manifest.json` sets a strict policy for extension pages:
+
+```text
+default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none';
+object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+```
+
+There are no inline scripts, no `eval`, no `new Function`, and no remote code. The extension code makes no `fetch`, XMLHttpRequest, WebSocket, EventSource or `sendBeacon` calls (`connect-src 'none'` also blocks them from extension pages).
+
+## Content script threat boundaries
+
+- Runs in the **isolated world**, **top frame only** (`allFrames: false`), as a classic script. It does not patch `history`, `window.open`, or any page API, and does not run page-provided code.
+- **Inert until handshake**: it starts in passthrough mode, sends `hello` (carrying no URL or page data) to the worker, and intercepts clicks only after the worker replies that a route is active for this tab. Pause, permission changes, route changes and destination closure make the worker push an inactive state. Scripts on tabs without a route stay passthrough.
+- It reads only the clicked link's `href`, `target` and `download` attributes (plus `base[target]` and the document base URI for resolution). It does not read page text, form values, cookies, storage or the clipboard.
+- **Synthetic and untrusted events are ignored** (`event.isTrusted` must be true), as are already-prevented events and clicks with modifiers or a non-primary button.
+- **Credential-bearing URLs** (`user:pass@host`) are never routed, by the content script and again by the worker.
+- No `innerHTML`. In-page notices are built with DOM APIs, rendered with `textContent` inside a **closed shadow root**, and use fixed text from a built-in table (the worker can only select a code, not supply text).
+- Idempotent: repeated injection reuses the first live instance, so there is one listener and one routing message per click. Each instance keeps a handle to the runtime it was installed with. After the extension is reloaded or removed, the orphaned instance notices that its runtime id is gone, detaches its own listeners and falls back to native behavior, and a fresh injection takes over. Even if two instances were ever live at once, the second sees the click as already prevented (`defaultPrevented`) and does not route, so a click is never routed twice.
+- Prerendered documents send their `hello` only after activation (`prerenderingchange`), and the worker answers an inert snapshot to senders that are not in an active top-frame document. On tabs without a route the only message the script ever sends is the payload-free `hello`.
+
+## Storage
+
+- `chrome.storage.session` holds routing state (see [PRIVACY.md](PRIVACY.md)). The worker sets its access level to `TRUSTED_CONTEXTS`, so content scripts cannot read it.
+- `chrome.storage.local` holds only the three default preferences.
+- `chrome.storage.sync` is never used. Link URLs, query strings, titles and click or browsing history are never stored.
+
+## Limits of this design
+
+- **A granted host permission technically enables access to website contents**, even though this code only reads link attributes. Permissions are an access boundary, not a sandbox against future code changes: a modified or malicious version of the extension that holds the same permissions could do more. Grant the narrowest access you need and revoke it afterwards; avoid all-sites access unless you need window-wide routing on arbitrary sites. Review the source before loading it.
+- **Navigation differs from native clicks.** Destination pages are opened with `tabs.create` / `tabs.update`, which can differ from a native click in referrer, opener relationship, `rel`, `ping`, user activation and site-specific session or SSO flows. The destination website receives an ordinary navigation request. The best-effort fallback after a definitive failure (`location.assign` / `window.open(..., 'noopener')`) has the same caveats.
+- No self-updater: updates are manual, so you decide when new code runs.
+- Routes depend on session IDs; they are never restored after a restart.
+- Other known limitations (SPA handlers, shadow DOM, iframes, focus behavior, etc.) are listed in the README under "Known limitations and deviations". Not-implemented features (site allow/blocklist, context menu, domain routing, import/export) are listed there too.
+
+## Static review is not a certification
+
+The code was written to a security-minded specification and covered by 80 automated unit and mock tests (including a static audit of the extension sources for network APIs, `eval`, `innerHTML`, `storage.sync`, console logging and remote URLs) and a headless real-browser smoke test (24 checks, Chrome for Testing 152 and Edge 158, macOS, using test-only host permissions). No independent security audit or penetration test has been done. The `activeTab` path, permission prompts, the popup and options UI, branded Chrome stable, Windows and Linux have not been verified in a real browser (see the README "Verification status"). Do not treat the absence of known issues as proof that none exist.
+
+## Reporting issues
+
+Please open an issue in the project repository. Describe the browser and version, platform, steps to reproduce, and expected versus actual behavior. Do not include private URLs or personal data in the report.

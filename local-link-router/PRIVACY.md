@@ -1,0 +1,45 @@
+# Privacy
+
+Local Link Router works entirely inside your browser.
+
+## No data leaves your browser
+
+- No analytics, telemetry, tracking, crash reporting, accounts or cloud sync.
+- No remote configuration and no remote code. All code ships in the extension package.
+- The extension itself makes no network requests (the manifest CSP sets `connect-src 'none'` for extension pages, and the code contains no `fetch`, XMLHttpRequest, WebSocket, EventSource or `sendBeacon`).
+- When a link is routed, the browser opens the link you clicked in the destination window. The destination website receives an ordinary navigation request, just as if you had opened the link yourself (details such as the referrer can differ from a native click; see SECURITY.md).
+
+## What is stored
+
+### `chrome.storage.session` (in memory, cleared when the browser session ends)
+
+Readable only by extension pages; content scripts cannot access it. Contents:
+
+- Routing rules: random rule ID, scope (`tab` or `window`), the source tab or window ID, the destination window ID, enabled flag, opening mode, activate/focus options, the dedicated tab ID, and a "destination closed" flag. These are browser-session IDs, not durable identities.
+- The pause flag.
+- Session-local window labels ("Window 1", ...) and any aliases you typed for windows.
+- A change counter.
+
+It is reset on extension install, update or reload, and at browser startup. Rules are removed as their tabs and windows close. Rules are never restored across a browser restart.
+
+### `chrome.storage.local` (persistent)
+
+Only your defaults for new routes: opening mode (new tab / reuse dedicated tab), activate destination tab, and focus destination window.
+
+### Never stored
+
+- Link URLs or query strings.
+- Page titles.
+- Browsing history or click history.
+
+A link URL exists only transiently in memory while a click is being routed, and is discarded afterwards. Short-lived request IDs (32 random hex characters, containing no URL) are kept in memory for de-duplication. On tabs without a route, the content script sends only a payload-free handshake message that contains no URL or page data.
+
+`chrome.storage.sync` is never used.
+
+## Site access
+
+The extension requests no site access at install. Temporary access comes from opening the popup on a tab. Persistent access is granted only if you click the grant buttons and confirm the browser prompt. Granting access to a site lets the browser run the extension's content script there; the code is designed to read only the address of links you click on routed tabs. A host permission technically allows more, which is why it is opt-in and revocable at any time (popup, options page, or the browser's extension details page).
+
+## Deleting your data
+
+Remove the extension from `chrome://extensions` or `edge://extensions`. This deletes everything it stored. To clear only the session data without removing it, use **Clear route** / **Clear all rules**, or reload the extension.

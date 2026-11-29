@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Link Router</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <h1>Local Link Router</h1>
+    <button type="button" id="pause" aria-pressed="false">Pause</button>
+  </header>
+
+  <p id="status" class="status" role="status" aria-live="polite">Loading…</p>
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <form id="route-form" novalidate>
+    <fieldset>
+      <legend>Route clicks from</legend>
+      <label><input type="radio" name="scope" value="tab" checked> Current tab</label>
+      <label><input type="radio" name="scope" value="window"> Entire current window</label>
+      <p id="scope-note" class="note"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Destination window</legend>
+      <div class="row">
+        <select id="destination" aria-label="Destination window"></select>
+        <button type="button" id="new-window">New window</button>
+      </div>
+      <p id="no-destinations" class="note" hidden>No other browser window is open. Use “New window” to create one.</p>
+      <div class="row alias-row">
+        <input type="text" id="alias" maxlength="40" placeholder="Alias for selected window (this session)" aria-label="Alias for selected destination window">
+        <button type="button" id="save-alias">Save alias</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Opening behavior</legend>
+      <label><input type="radio" name="mode" value="new-tab" checked> New tab</label>
+      <label><input type="radio" name="mode" value="reuse-tab"> Reuse dedicated tab</label>
+      <p id="reuse-warning" class="note warn" hidden>The dedicated tab is navigated on every routed click, replacing whatever you opened in it. Other tabs are never touched.</p>
+      <label><input type="checkbox" id="activate" checked> Activate destination tab</label>
+      <label><input type="checkbox" id="focus"> Focus destination window</label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" id="set" class="primary">Set route</button>
+      <button type="button" id="toggle">Disable route</button>
+      <button type="button" id="clear">Clear route</button>
+    </div>
+  </form>
+
+  <section class="site" aria-labelledby="site-heading">
+    <h2 id="site-heading">Site access</h2>
+    <p id="site-status"></p>
+    <p class="note">Opening this popup authorizes only the current tab, temporarily (until it navigates to another site or closes). Persistent access lets routing keep working on this site after reloads and in new tabs; it applies to the whole extension, not only to this window.</p>
+    <div class="row">
+      <button type="button" id="grant-site" hidden>Grant persistent access</button>
+      <button type="button" id="revoke-site" hidden>Revoke site access</button>
+    </div>
+    <details id="broad">
+      <summary>Access to all HTTP(S) sites (optional)</summary>
+      <p class="note">Needed only if a window rule should cover every site you open in that window. The browser will show a warning that the extension can “read and change” data on all websites: the code is designed only to read clicked link addresses, but the permission technically allows more.</p>
+      <label><input type="checkbox" id="broad-confirm"> I understand</label>
+      <div class="row">
+        <button type="button" id="grant-broad" disabled>Grant access to all sites</button>
+        <button type="button" id="revoke-broad" hidden>Revoke access to all sites</button>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <button type="button" id="open-options" class="link">Manage rules and permissions</button>
+  </footer>
+</body>
+</html>

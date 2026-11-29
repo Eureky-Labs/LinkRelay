@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Link Router — Rules and permissions</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body class="page">
+  <header class="bar">
+    <h1>Local Link Router — Rules and permissions</h1>
+    <button type="button" id="pause" aria-pressed="false">Pause</button>
+  </header>
+  <p id="status" class="status" role="status" aria-live="polite">Loading…</p>
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <section class="block" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">Active routes (this browser session)</h2>
+    <p class="note">Routes use session-only tab and window IDs. They are cleared when the browser restarts or the extension is reloaded or updated. Create routes from the toolbar popup.</p>
+    <table>
+      <thead>
+        <tr><th scope="col">Source</th><th scope="col">Destination</th><th scope="col">Behavior</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+      </thead>
+      <tbody id="rules"></tbody>
+    </table>
+    <p id="no-rules" class="note" hidden>No routes configured.</p>
+    <button type="button" id="clear-all">Clear all rules</button>
+  </section>
+
+  <section class="block" aria-labelledby="windows-heading">
+    <h2 id="windows-heading">Window aliases (this session)</h2>
+    <p class="note">Labels are numbers assigned by this extension; native window names are not available to extensions. Aliases are forgotten when the window closes.</p>
+    <ul id="windows" class="plain"></ul>
+  </section>
+
+  <section class="block" aria-labelledby="sites-heading">
+    <h2 id="sites-heading">Site access</h2>
+    <p class="note">Persistent site access applies to the whole extension in every window. The routing code only reads the address of links you click on a routed tab, but a host permission technically allows reading and changing page content. Revoke anything you no longer need. You can also manage this from the browser's extension details page.</p>
+    <ul id="origins" class="plain"></ul>
+    <p id="no-origins" class="note" hidden>No persistent site access granted. Routing works only on tabs authorized temporarily by opening the popup.</p>
+    <div class="row">
+      <label><input type="checkbox" id="broad-confirm"> I understand that access to all HTTP(S) sites covers every website.</label>
+    </div>
+    <div class="row">
+      <button type="button" id="grant-broad" disabled>Grant access to all HTTP(S) sites</button>
+      <button type="button" id="revoke-broad" hidden>Revoke access to all HTTP(S) sites</button>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="defaults-heading">
+    <h2 id="defaults-heading">Defaults for new routes</h2>
+    <form id="defaults">
+      <fieldset>
+        <legend>Opening behavior</legend>
+        <label><input type="radio" name="mode" value="new-tab"> New tab</label>
+        <label><input type="radio" name="mode" value="reuse-tab"> Reuse dedicated tab</label>
+        <label><input type="checkbox" id="activate"> Activate destination tab</label>
+        <label><input type="checkbox" id="focus"> Focus destination window</label>
+      </fieldset>
+      <button type="submit" class="primary">Save defaults</button>
+      <span id="saved" class="note" role="status"></span>
+    </form>
+  </section>
+
+  <section class="block" aria-labelledby="keys-heading">
+    <h2 id="keys-heading">Keyboard shortcuts</h2>
+    <p class="note">Alt+Shift+L opens the popup (and authorizes the current tab). “Pause or resume all routing” has no default key. Assign shortcuts at <code>chrome://extensions/shortcuts</code> or <code>edge://extensions/shortcuts</code>.</p>
+  </section>
+</body>
+</html>

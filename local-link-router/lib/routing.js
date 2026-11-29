@@ -1,0 +1,222 @@
+/*
+ * Destination dispatch.
+ *
+ * Every routed click is re-validated here immediately before dispatch: the
+ * sender (derived from `sender.tab`, never from message fields), the active
+ * rule, host access to the source tab, and the destination window.
+ *
+ * Result contract returned to the content script:
+ *   { status: 'dispatched', focusError?: true }
+ *       A destination tab was created or navigated. Optional focus failure is
+ *       reported separately and never triggers another navigation.
+ *   { status: 'rejected', reason, fallback: boolean }
+ *       Definitive failure before any navigation was started. `fallback`
+ *       says whether the content script may approximate the native click.
+ *   { status: 'uncertain', reason }
+ *       A navigation call failed in a way that does not prove nothing
+ *       happened. The content script must not retry or navigate the source.
+ */
+
+import './eligibility.js';
+import { selectRule, ruleProblem } from './state.js';
+import { tabAccess } from './permissions.js';
+
+const E = globalThis.LocalLinkRouterEligibility;
+
+const REQUEST_ID_RE = /^[A-Za-z0-9-]{8,64}$/;
+const DEDUPE_TTL_MS = 60_000;
+const DEDUPE_MAX = 256;
+
+export function rejected(reason, fallback) {
+  return { status: 'rejected', reason, fallback: fallback === true };
+}
+
+function errorText(error) {
+  return String(error && error.message ? error.message : error);
+}
+
+/** Errors that prove the browser refused before creating/navigating anything. */
+function isDefinitiveApiError(error) {
+  return /no (window|tab) with id|invalid url|cannot access|incognito/i.test(errorText(error));
+}
+
+/**
+ * Validate the message sender for a routing request. Only top-frame content
+ * scripts of this extension in non-incognito HTTP(S) tabs may route.
+ */
+export function validateRouteSender(sender, runtimeId) {
+  if (!sender || sender.id !== runtimeId) return 'invalid-sender';
+  if (!sender.tab || !Number.isInteger(sender.tab.id) || sender.tab.id < 0) return 'invalid-sender';
+  if (sender.frameId !== 0) return 'not-top-frame';
+  if (sender.documentLifecycle !== undefined && sender.documentLifecycle !== 'active') return 'inactive-document';
+  if (sender.tab.incognito) return 'incognito';
+  if (!E.isHttpUrl(sender.url)) return 'unsupported-page';
+  return null;
+}
+
+export function createRouter({ chrome, store, now = () => Date.now() }) {
+  const ruleLocks = new Map();
+  const recentRequests = new Map();
+
+  function pruneRequests() {
+    const cutoff = now() - DEDUPE_TTL_MS;
+    for (const [id, at] of recentRequests) {
+      if (at < cutoff || recentRequests.size > DEDUPE_MAX) recentRequests.delete(id);
+      else break;
+    }
+  }
+
+  /** Returns false if this request ID was already seen recently. */
+  function claimRequest(requestId) {
+    pruneRequests();
+    if (recentRequests.has(requestId)) return false;
+    recentRequests.set(requestId, now());
+    return true;
+  }
+
+  /** Serialize work per rule (dedicated-tab creation must not race). */
+  function withRuleLock(ruleId, fn) {
+    const previous = ruleLocks.get(ruleId) || Promise.resolve();
+    const run = previous.then(fn, fn);
+    const tail = run.catch(() => {});
+    ruleLocks.set(ruleId, tail);
+    tail.then(() => {
+      if (ruleLocks.get(ruleId) === tail) ruleLocks.delete(ruleId);
+    });
+    return run;
+  }
+
+  async function markTargetClosed(ruleId) {
+    await store.mutate((state) => {
+      const rule = Object.values(state.rules).find((r) => r.id === ruleId);
+      if (!rule) return { skipWrite: true };
+      rule.targetClosed = true;
+      rule.dedicatedTabId = null;
+      return undefined;
+    });
+  }
+
+  async function openNewTab(rule, url) {
+    try {
+      await chrome.tabs.create({ windowId: rule.targetWindowId, url, active: rule.activateTargetTab });
+      return null;
+    } catch (error) {
+      if (isDefinitiveApiError(error)) return rejected('target-unavailable', true);
+      return { status: 'uncertain', reason: 'create-failed' };
+    }
+  }
+
+  async function openInDedicatedTab(ruleId, url) {
+    return withRuleLock(ruleId, async () => {
+      // Re-read inside the lock: a concurrent click may have just created
+      // the dedicated tab, or the rule may have changed.
+      const state = await store.read();
+      const rule = Object.values(state.rules).find((r) => r.id === ruleId);
+      if (!rule || !rule.enabled || rule.mode !== 'reuse-tab') return rejected('route-changed', true);
+
+      if (rule.dedicatedTabId !== null) {
+        let existing = null;
+        try {
+          existing = await chrome.tabs.get(rule.dedicatedTabId);
+        } catch {
+          existing = null;
+        }
+        if (existing && existing.windowId === rule.targetWindowId) {
+          const props = { url };
+          if (rule.activateTargetTab) props.active = true;
+          try {
+            await chrome.tabs.update(existing.id, props);
+            return null;
+          } catch (error) {
+            if (!/no tab with id/i.test(errorText(error))) {
+              return { status: 'uncertain', reason: 'update-failed' };
+            }
+            // Tab vanished between get() and update(): create a new one.
+          }
+        }
+      }
+
+      let created;
+      try {
+        created = await chrome.tabs.create({
+          windowId: rule.targetWindowId, url, active: rule.activateTargetTab
+        });
+      } catch (error) {
+        if (isDefinitiveApiError(error)) return rejected('target-unavailable', true);
+        return { status: 'uncertain', reason: 'create-failed' };
+      }
+      await store.mutate((s) => {
+        const current = Object.values(s.rules).find((r) => r.id === ruleId);
+        if (!current) return { skipWrite: true };
+        current.dedicatedTabId = created.id;
+        return undefined;
+      });
+      return null;
+    });
+  }
+
+  /**
+   * Handle a `{type:'route', requestId, url}` message from a content script.
+   */
+  async function route(message, sender) {
+    const senderProblem = validateRouteSender(sender, chrome.runtime.id);
+    if (senderProblem) return rejected(senderProblem, false);
+    if (!message || typeof message.requestId !== 'string' || !REQUEST_ID_RE.test(message.requestId)) {
+      return rejected('invalid-message', false);
+    }
+    const checked = E.validateDestinationUrl(message.url);
+    if (!checked.ok) return rejected(checked.reason, false);
+    if (!claimRequest(message.requestId)) return rejected('duplicate', false);
+
+    let tab;
+    try {
+      tab = await chrome.tabs.get(sender.tab.id);
+    } catch {
+      return rejected('source-gone', false);
+    }
+    if (tab.incognito) return rejected('incognito', false);
+    const access = tabAccess(tab);
+    if (access !== 'granted') return rejected(access === 'unsupported' ? 'unsupported-page' : 'no-permission', true);
+
+    const sourceWindow = await chrome.windows.get(tab.windowId).catch(() => null);
+    if (!sourceWindow || sourceWindow.type !== 'normal' || sourceWindow.incognito) {
+      return rejected('unsupported-page', true);
+    }
+
+    const state = await store.read();
+    const { rule, reason } = selectRule(state, tab.id, tab.windowId);
+    if (!rule) return rejected(reason, true);
+    const problem = ruleProblem(rule, tab.windowId);
+    if (problem) return rejected(problem, true);
+
+    let target;
+    try {
+      target = await chrome.windows.get(rule.targetWindowId);
+    } catch {
+      target = null;
+    }
+    if (!target) {
+      await markTargetClosed(rule.id);
+      return rejected('target-closed', true);
+    }
+    if (target.type !== 'normal' || target.incognito) return rejected('target-invalid', true);
+    if (target.id === tab.windowId) return rejected('same-window', true);
+
+    const failure = rule.mode === 'reuse-tab'
+      ? await openInDedicatedTab(rule.id, checked.url)
+      : await openNewTab(rule, checked.url);
+    if (failure) return failure;
+
+    const result = { status: 'dispatched' };
+    if (rule.focusTargetWindow) {
+      try {
+        await chrome.windows.update(rule.targetWindowId, { focused: true });
+      } catch {
+        result.focusError = true;
+      }
+    }
+    return result;
+  }
+
+  return { route, withRuleLock, _recentRequests: recentRequests };
+}
