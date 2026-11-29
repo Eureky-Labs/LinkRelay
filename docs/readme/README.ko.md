@@ -4,7 +4,10 @@
 
 <h1 align="center">LinkRelay</h1>
 
-<p align="center"><sub>제작: <a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+<p align="center">
+  <sub>제작:</sub>&nbsp;
+  <a href="https://eurekylabs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../linkrelay/icons/maker/eureky-labs-reverse.svg"><img src="../../linkrelay/icons/maker/eureky-labs-color.svg" height="22" align="absmiddle" alt="Eureky Labs"></picture></a>
+</p>
 
 <p align="center">
   브라우저 창 하나에서 링크를 클릭하면, 고른 창에서 열려요.<br>

@@ -4,7 +4,10 @@
 
 <h1 align="center">LinkRelay</h1>
 
-<p align="center"><sub><a href="https://eurekylabs.com">Eureky Labs</a> 出品</sub></p>
+<p align="center">
+  <a href="https://eurekylabs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../linkrelay/icons/maker/eureky-labs-reverse.svg"><img src="../../linkrelay/icons/maker/eureky-labs-color.svg" height="22" align="absmiddle" alt="Eureky Labs"></picture></a>
+  &nbsp;<sub>出品</sub>
+</p>
 
 <p align="center">
   在一个浏览器窗口里点击链接，链接会在你指定的窗口中打开。<br>

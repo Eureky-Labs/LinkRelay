@@ -4,7 +4,10 @@
 
 <h1 align="center">LinkRelay</h1>
 
-<p align="center"><sub>par <a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+<p align="center">
+  <sub>par</sub>&nbsp;
+  <a href="https://eurekylabs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../linkrelay/icons/maker/eureky-labs-reverse.svg"><img src="../../linkrelay/icons/maker/eureky-labs-color.svg" height="22" align="absmiddle" alt="Eureky Labs"></picture></a>
+</p>
 
 <p align="center">
   Cliquez sur un lien dans une fenêtre du navigateur. Il s’ouvre dans la fenêtre que vous choisissez.<br>

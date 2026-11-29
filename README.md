@@ -4,7 +4,10 @@
 
 <h1 align="center">LinkRelay</h1>
 
-<p align="center"><sub>by <a href="https://eurekylabs.com">Eureky Labs</a></sub></p>
+<p align="center">
+  <sub>by</sub>&nbsp;
+  <a href="https://eurekylabs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="linkrelay/icons/maker/eureky-labs-reverse.svg"><img src="linkrelay/icons/maker/eureky-labs-color.svg" height="22" align="absmiddle" alt="Eureky Labs"></picture></a>
+</p>
 
 <p align="center">
   Click a link in one browser window. It opens in the window you choose.<br>
