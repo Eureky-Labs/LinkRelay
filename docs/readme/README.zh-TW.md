@@ -133,6 +133,8 @@ Copyright (C) 2026 Eureky Labs
 
 LinkRelay 是自由軟體：你可以依照自由軟體基金會發布的 GNU General Public License 第 3 版（GPL-3.0-only）的條款，重新散布或修改本軟體。我們希望它對你有用，但不提供任何擔保，包括適銷性或特定用途適用性的默示擔保。詳見 [LICENSE](../../LICENSE)。本段為授權條款的中文說明，具法律效力的是 LICENSE 檔案中的英文原文。
 
+Eureky Labs 的名稱與 logo 是 Eureky Labs 的商標，不在 GPL 授權範圍內，詳見 [TRADEMARKS.md](../../TRADEMARKS.md)。
+
 第三方素材：
 
 - 內含的 [Inter](https://rsms.me/inter/) 字型採用 SIL Open Font License 1.1（[`linkrelay/fonts/OFL.txt`](../../linkrelay/fonts/OFL.txt)）。

@@ -133,6 +133,8 @@ Copyright (C) 2026 Eureky Labs
 
 O LinkRelay é software livre: você pode redistribuí-lo e/ou modificá-lo sob os termos da GNU General Public License, versão 3, publicada pela Free Software Foundation (GPL-3.0-only). Ele é distribuído na esperança de que seja útil, mas SEM QUALQUER GARANTIA; sem sequer a garantia implícita de COMERCIALIZAÇÃO ou ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA. Veja [LICENSE](../../LICENSE). O texto em inglês da licença em LICENSE é o oficial.
 
+O nome e o logotipo da Eureky Labs são marcas da Eureky Labs e não estão cobertos pela GPL; veja [TRADEMARKS.md](../../TRADEMARKS.md).
+
 Material de terceiros:
 
 - A fonte [Inter](https://rsms.me/inter/) incluída está sob a SIL Open Font License 1.1 ([`linkrelay/fonts/OFL.txt`](../../linkrelay/fonts/OFL.txt)).

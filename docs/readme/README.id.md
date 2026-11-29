@@ -133,6 +133,8 @@ Copyright (C) 2026 Eureky Labs
 
 LinkRelay adalah perangkat lunak bebas: Anda dapat mendistribusikan ulang dan/atau memodifikasinya di bawah ketentuan GNU General Public License versi 3, sebagaimana diterbitkan oleh Free Software Foundation (GPL-3.0-only). Perangkat lunak ini didistribusikan dengan harapan dapat berguna, tetapi TANPA JAMINAN APA PUN, bahkan tanpa jaminan tersirat tentang KELAYAKAN UNTUK DIPERDAGANGKAN atau KESESUAIAN UNTUK TUJUAN TERTENTU. Lihat [LICENSE](../../LICENSE). Teks lisensi dalam bahasa Inggris di LICENSE adalah yang resmi.
 
+Nama dan logo Eureky Labs adalah merek dagang Eureky Labs dan tidak termasuk dalam lisensi GPL; lihat [TRADEMARKS.md](../../TRADEMARKS.md).
+
 Materi pihak ketiga:
 
 - Font [Inter](https://rsms.me/inter/) yang disertakan berada di bawah SIL Open Font License 1.1 ([`linkrelay/fonts/OFL.txt`](../../linkrelay/fonts/OFL.txt)).

@@ -65,3 +65,5 @@ npm run check   # must pass
 ## License
 
 By contributing, you agree that your contributions are licensed under the GNU General Public License, version 3 only (GPL-3.0-only), the same license as the project.
+
+The Eureky Labs name and logo aren't part of that license. See [TRADEMARKS.md](TRADEMARKS.md).
