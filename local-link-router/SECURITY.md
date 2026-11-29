@@ -11,9 +11,10 @@ Declared in `manifest.json`:
 | `activeTab` | When the user opens the popup (toolbar click or Alt+Shift+L), the browser grants temporary access to the current tab. This lets the worker see that tab's URL and inject the content script, without any standing host permission. |
 | `scripting` | `chrome.scripting.executeScript` (inject the content script into an authorized tab) and `registerContentScripts` (register the content script for origins the user explicitly granted). |
 | `storage` | `storage.session` for session-only routing rules; `storage.local` for three non-sensitive defaults (opening mode, activate tab, focus window) and the site allowlist/blocklist (host names only). |
+| `optional_permissions`: `contextMenus` | Never granted at install. Requested only when you click **Enable context menu** on the options page (FR-16). It adds menu items and gives no access to page contents. A menu click grants `activeTab` for that tab, like opening the popup. Revoke it with **Disable context menu** or from the browser's extension details page. |
 | `optional_host_permissions`: `http://*/*`, `https://*/*` | Never granted at install. Requested at runtime only on a user gesture, either for one origin pattern or, after an explicit "I understand" confirmation, for all HTTP(S) sites. Grants are extension-wide, not limited to the source window. |
 
-Explicitly **not** requested: `tabs`, `history`, `cookies`, `webRequest`, `debugger`, `nativeMessaging`, `unlimitedStorage`, `contextMenus`, `externally_connectable`, and any mandatory `host_permissions`.
+Explicitly **not** requested: `tabs`, `history`, `cookies`, `webRequest`, `debugger`, `nativeMessaging`, `unlimitedStorage`, `externally_connectable`, any mandatory `host_permissions`, and `contextMenus` as a mandatory permission (it is optional only).
 
 ### Access check without the `tabs` permission
 
@@ -68,7 +69,7 @@ There are no inline scripts, no `eval`, no `new Function`, and no remote code. T
 
 ## Static review is not a certification
 
-The code was written to a security-minded specification and covered by 89 automated unit and mock tests (including a static audit of the extension sources for network APIs, `eval`, `innerHTML`, `storage.sync`, console logging and remote URLs) and a headless real-browser smoke test (27 checks, Chrome for Testing 152 and Edge 158, macOS, using test-only host permissions). No independent security audit or penetration test has been done. A quick manual pass of the popup, `activeTab`, permission prompts and options page was reported working by the user (macOS, browser not recorded); the full manual checklist, the site-list UI, Windows and Linux have not been verified in a real browser (see the README "Verification status"). Do not treat the absence of known issues as proof that none exist.
+The code was written to a security-minded specification and covered by 95 automated unit and mock tests (including a static audit of the extension sources for network APIs, `eval`, `innerHTML`, `storage.sync`, console logging and remote URLs) and a headless real-browser smoke test (28 checks, Chrome for Testing 152 and Edge 158, macOS, using test-only host permissions). No independent security audit or penetration test has been done. A quick manual pass of the popup, `activeTab`, permission prompts and options page was reported working by the user (macOS, browser not recorded); the full manual checklist, the site-list UI, clicking the context-menu items, Windows and Linux have not been verified in a real browser (see the README "Verification status"). Do not treat the absence of known issues as proof that none exist.
 
 ## Reporting issues
 

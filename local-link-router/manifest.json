@@ -5,6 +5,7 @@
   "description": "Route links between browser windows locally.",
   "minimum_chrome_version": "116",
   "permissions": ["activeTab", "scripting", "storage"],
+  "optional_permissions": ["contextMenus"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "background": {
     "service_worker": "background.js",

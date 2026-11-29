@@ -36,7 +36,21 @@ chrome.tabs.onActivated.addListener(({ tabId }) => run(() => controller.onTabAct
 chrome.windows.onRemoved.addListener((windowId) => run(() => controller.onWindowRemoved(windowId)));
 chrome.windows.onFocusChanged.addListener((windowId) => run(() => controller.onWindowFocused(windowId)));
 
-chrome.permissions.onAdded.addListener(() => run(() => controller.onPermissionsChanged()));
+// FR-16: `contextMenus` is an optional permission, so the API only exists
+// once granted. Register the click listener at top level when available,
+// and again right after the permission is granted while this worker lives.
+let menuListening = false;
+function listenForMenuClicks() {
+  if (menuListening || !chrome.contextMenus) return;
+  chrome.contextMenus.onClicked.addListener((info, tab) => run(() => controller.onMenuClicked(info, tab)));
+  menuListening = true;
+}
+listenForMenuClicks();
+
+chrome.permissions.onAdded.addListener(() => {
+  listenForMenuClicks();
+  run(() => controller.onPermissionsChanged());
+});
 chrome.permissions.onRemoved.addListener(() => run(() => controller.onPermissionsChanged()));
 
 chrome.commands.onCommand.addListener((command) => {

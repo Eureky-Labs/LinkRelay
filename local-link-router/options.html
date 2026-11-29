@@ -91,6 +91,16 @@
     </form>
   </section>
 
+  <section class="block" aria-labelledby="menu-heading">
+    <h2 id="menu-heading">Context menu (optional)</h2>
+    <p class="note">Adds <strong>Open link in route destination</strong> to the right-click menu of links, and <strong>Pause or resume all routing</strong> to the toolbar icon's menu. The link item sends the link to the destination of the route that applies to the current tab, with the same checks as a routed click (pause, site lists, site access). It needs the optional “context menus” permission, which grants no access to page contents.</p>
+    <p id="menu-status" class="note"></p>
+    <div class="row">
+      <button type="button" id="grant-menu" hidden>Enable context menu</button>
+      <button type="button" id="revoke-menu" hidden>Disable context menu</button>
+    </div>
+  </section>
+
   <section class="block" aria-labelledby="keys-heading">
     <h2 id="keys-heading">Keyboard shortcuts</h2>
     <p class="note">Alt+Shift+L opens the popup (and authorizes the current tab). “Pause or resume all routing” has no default key. Assign shortcuts at <code>chrome://extensions/shortcuts</code> or <code>edge://extensions/shortcuts</code>.</p>

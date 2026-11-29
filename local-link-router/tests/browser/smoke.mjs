@@ -8,7 +8,7 @@
  * network access is needed (smoke.test is mapped to 127.0.0.1).
  *
  * DEVIATION (test-only): the copy of the extension under test gets
- * `host_permissions: ["http://smoke.test/*"]` added to its manifest, because a
+ * `host_permissions: ["http://smoke.test/*"]` (and the optional `contextMenus` permission) added to its manifest, because a
  * permission prompt / action click cannot be automated. This exercises the
  * persistent-site-access path (registered content scripts) but NOT the
  * activeTab path or the permission prompt itself.
@@ -77,6 +77,10 @@ for (const f of ['manifest.json', 'background.js', 'content.js', 'popup.html', '
 }
 const manifest = JSON.parse(readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
 manifest.host_permissions = [`http://${HOST}/*`];
+// FR-16: grant the optional contextMenus permission up front in the copy
+// (the permission prompt cannot be automated).
+manifest.permissions = [...manifest.permissions, 'contextMenus'];
+delete manifest.optional_permissions;
 writeFileSync(path.join(extDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 
 // ---------------------------------------------------------------- launch
@@ -195,6 +199,16 @@ try {
   const page = await attach(pageTarget.targetId);
   const P = (expr) => cdp.eval(page, expr);
   record('source page is an insecure context (like a plain http:// site)', (await P('window.isSecureContext')) === false);
+
+  // ---- FR-16: the worker created both context-menu items (update() rejects for unknown ids)
+  let menuCheck = '';
+  for (let i = 0; i < 20; i++) {
+    menuCheck = await X(`try { await chrome.contextMenus.update('llr-open-link', {});
+      await chrome.contextMenus.update('llr-toggle-pause', {}); return 'ok'; } catch (e) { return String(e.message || e); }`);
+    if (menuCheck === 'ok') break;
+    await sleep(200);
+  }
+  record('context menu items created when the optional permission is held', menuCheck === 'ok', menuCheck);
 
   const tabsInB = () => X(`return (await chrome.tabs.query({ windowId: ${ids.B} })).map(t => t.url);`);
   const send = (msg) => X(`return await chrome.runtime.sendMessage(${JSON.stringify(msg)});`);

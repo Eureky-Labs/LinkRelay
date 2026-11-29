@@ -24,6 +24,7 @@ test('manifest is MV3 with the minimal permission set', () => {
   assert.equal(manifest.manifest_version, 3);
   assert.deepEqual([...manifest.permissions].sort(), ['activeTab', 'scripting', 'storage']);
   assert.deepEqual(manifest.optional_host_permissions, ['http://*/*', 'https://*/*']);
+  assert.deepEqual(manifest.optional_permissions, ['contextMenus'], 'context menu is opt-in');
   assert.equal(manifest.host_permissions, undefined, 'no mandatory host access');
   assert.equal(manifest.content_scripts, undefined, 'no static content scripts');
   assert.equal(manifest.externally_connectable, undefined);

@@ -139,6 +139,12 @@ function renderSiteLists() {
   }
 }
 
+function renderMenu() {
+  $('menu-status').textContent = view.contextMenu ? 'Context menu items are enabled.' : 'Context menu items are off.';
+  $('grant-menu').hidden = view.contextMenu;
+  $('revoke-menu').hidden = !view.contextMenu;
+}
+
 function renderDefaults() {
   document.querySelector(`input[name="mode"][value="${view.prefs.mode}"]`).checked = true;
   $('activate').checked = view.prefs.activateTargetTab;
@@ -159,6 +165,7 @@ async function refresh() {
   renderWindows();
   renderOrigins();
   renderSiteLists();
+  renderMenu();
 }
 
 function main() {
@@ -215,6 +222,18 @@ function main() {
       await refresh();
     });
   }
+  // Permission request first in the handler: it needs the user gesture.
+  $('grant-menu').addEventListener('click', () => {
+    showError(null);
+    chrome.permissions.request({ permissions: ['contextMenus'] }).then(
+      (granted) => { if (!granted) showError('permission-denied'); return refresh(); },
+      () => showError('permission-denied')
+    );
+  });
+  $('revoke-menu').addEventListener('click', () => {
+    showError(null);
+    chrome.permissions.remove({ permissions: ['contextMenus'] }).then(refresh, () => showError('internal-error'));
+  });
   chrome.permissions.onAdded.addListener(refresh);
   chrome.permissions.onRemoved.addListener(refresh);
   refresh().then(() => { if (view) renderDefaults(); });

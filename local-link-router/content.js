@@ -37,6 +37,8 @@
     'target-closed': 'Local Link Router: the destination window was closed. Choose a new destination in the extension popup.',
     'uncertain': 'Local Link Router: the link may not have opened in the destination window. Check it before retrying.',
     'failed': 'Local Link Router: the link could not be routed. Open the extension popup for details.',
+    'menu-local-network': 'Local Link Router: links to local-network addresses are not opened in another window from a public page. Open the link normally instead.',
+    'menu-failed': 'Local Link Router: this link was not opened. There is no active route on this page, routing is paused, or this site is excluded. Open the extension popup for details.',
     'unavailable': 'Local Link Router: the extension is unavailable (it may have been reloaded). Reload this page.'
   };
 

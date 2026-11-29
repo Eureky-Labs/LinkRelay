@@ -20,7 +20,7 @@
 import './eligibility.js';
 import { selectRule, ruleProblem } from './state.js';
 import { tabAccess } from './permissions.js';
-import { emptySiteLists, siteProblem, crossesIntoLocalNetwork } from './sites.js';
+import { emptySiteLists, siteProblem, crossesIntoLocalNetwork, isLocalNetworkHost, pageHost } from './sites.js';
 
 const E = globalThis.LocalLinkRouterEligibility;
 
@@ -168,10 +168,32 @@ export function createRouter({ chrome, store, readSites = async () => emptySiteL
     const checked = E.validateDestinationUrl(message.url);
     if (!checked.ok) return rejected(checked.reason, false);
     if (!claimRequest(message.requestId)) return rejected('duplicate', false);
+    return dispatchFromTab(sender.tab.id, checked.url);
+  }
 
+  /**
+   * FR-16: "Open link in route destination" from the link context menu. The
+   * tab comes from the browser's menu event; the link may be in a subframe,
+   * so the local-network guard also considers the frame's URL. Uses the same
+   * rule, site-list and destination checks as a routed click.
+   */
+  async function openLink(tabId, linkUrl, frameUrl) {
+    if (!Number.isInteger(tabId) || tabId < 0) return rejected('invalid-sender', false);
+    const checked = E.validateDestinationUrl(linkUrl);
+    if (!checked.ok) return rejected(checked.reason, false);
+    const frameHost = typeof frameUrl === 'string' ? pageHost(frameUrl) : null;
+    if (frameHost && !isLocalNetworkHost(frameHost) && crossesIntoLocalNetwork(frameUrl, checked.url)) {
+      return rejected('local-network', false);
+    }
+    return dispatchFromTab(tabId, checked.url);
+  }
+
+  /** Everything after sender/message validation; `url` is already validated. */
+  async function dispatchFromTab(tabId, url) {
+    const checked = { url };
     let tab;
     try {
-      tab = await chrome.tabs.get(sender.tab.id);
+      tab = await chrome.tabs.get(tabId);
     } catch {
       return rejected('source-gone', false);
     }
@@ -227,5 +249,5 @@ export function createRouter({ chrome, store, readSites = async () => emptySiteL
     return result;
   }
 
-  return { route, withRuleLock, _recentRequests: recentRequests };
+  return { route, openLink, withRuleLock, _recentRequests: recentRequests };
 }

@@ -89,6 +89,15 @@ Decide on which pages a click may be routed. The lists match the **page you clic
 
 Separately, a link from a public page to a **local-network address** (`localhost`, `*.local`, loopback, private or link-local IP literals) is never routed; it keeps its native navigation. See [SECURITY.md](SECURITY.md).
 
+## Context menu (optional)
+
+Off by default. On the options page, **Context menu (optional) → Enable context menu** asks the browser for the optional "context menus" permission. Once granted:
+
+- Right-click a link → **Open link in route destination**. The link opens in the destination window of the route that applies to the current tab (tab route, else window route), with the same checks as a routed click: pause, the site lists, site access, the local-network guard, and the destination window still existing. Links in iframes work through this menu (normal clicks route only in the top frame). If the link cannot be sent, nothing opens and the page shows a short notice explaining why.
+- Right-click the toolbar icon → **Pause or resume all routing**.
+
+**Disable context menu** removes the permission again. The keyboard shortcuts are described under [Pause and resume](#pause-and-resume).
+
 ## Resetting rules
 
 - **Clear route** in the popup removes the route for the selected scope.
@@ -165,8 +174,9 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 **Feature status**
 
-- Implemented (P1/P2): FR-13 site allowlist/blocklist plus per-site grant/revoke, session-local window aliases, an options page managing multiple rules, keyboard shortcut (popup, plus a pause toggle command).
-- Not implemented: FR-16 context-menu action; FR-17 domain-based routing and import/export.
+- Implemented (P1/P2): FR-13 site allowlist/blocklist plus per-site grant/revoke, FR-16 optional context-menu action, session-local window aliases, an options page managing multiple rules, keyboard shortcut (popup, plus a pause toggle command).
+- Not implemented: FR-17 domain-based routing and import/export.
+- FR-16 uses an *optional* `contextMenus` permission, so the menu does not exist until you enable it. A menu that the browser keeps after the permission is revoked (until the worker restarts) does nothing: clicks are ignored without the permission.
 - FR-13 matches host names (with subdomains) of the source page only. There are no wildcard paths, per-port or per-scheme entries, and no destination-based lists (that would be FR-17).
 - Links from a public page to literal local-network hosts are not routed (security guard, see SECURITY.md). Host names that merely resolve to private addresses are not detected.
 
@@ -200,8 +210,8 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 ## Verification status
 
-- **Automated Node suite:** 89 tests (`npm test`) pass on Node 24.22.3. They run against a fake `chrome` API; the content-script tests run the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM.
-- **Automated real-browser smoke test** (`tests/browser/smoke.mjs`), run on 2026-11-29 on macOS (Apple Silicon), headless: Chrome for Testing 152.0.7977.75, 27/27 checks passed; Microsoft Edge 158.0.4370.45, 27/27 checks passed. It covers basic A to B routing, `target=_blank`, ineligible clicks staying native, reuse of the dedicated tab, pause/resume, the site blocklist (add and remove), a loopback link not being routed, same-origin reload, routing after the service worker was stopped, a window rule, and a closed destination (native fallback, badge `!`). Test-only deviation: the copy of the extension under test gets `host_permissions: ["http://smoke.test/*"]`, because permission prompts and toolbar clicks cannot be automated. So it exercises the persistent-site-access path (registered content scripts plus `executeScript`) but **not** `activeTab`, permission prompts, or the popup and options page UI.
+- **Automated Node suite:** 95 tests (`npm test`) pass on Node 24.22.3. They run against a fake `chrome` API; the content-script tests run the real `content.js` and `eligibility.js` in a `node:vm` context with a fake DOM.
+- **Automated real-browser smoke test** (`tests/browser/smoke.mjs`), run on 2026-11-29 on macOS (Apple Silicon), headless: Chrome for Testing 152.0.7977.75, 28/28 checks passed; Microsoft Edge 158.0.4370.45, 28/28 checks passed. It covers basic A to B routing, `target=_blank`, ineligible clicks staying native, reuse of the dedicated tab, pause/resume, the site blocklist (add and remove), a loopback link not being routed, both context-menu items being created when the permission is held, same-origin reload, routing after the service worker was stopped, a window rule, and a closed destination (native fallback, badge `!`). Test-only deviation: the copy of the extension under test gets `host_permissions: ["http://smoke.test/*"]` and the `contextMenus` permission pre-granted, because permission prompts and toolbar clicks cannot be automated. So it exercises the persistent-site-access path (registered content scripts plus `executeScript`) but **not** `activeTab`, permission prompts, or the popup and options page UI.
 - **Quick manual pass (user-reported, 2026-11-29, macOS, browser/version not recorded):** the user reported that a short manual check worked: loading unpacked, an A to B route set from the popup via the toolbar click (`activeTab` path), the permission prompt for site access and revocation in the browser's extension settings, the options page, and the focus / background-tab options. The full manual checklist rows were not filled in.
 - **Still unverified in a real browser:**
   - loss of temporary access after a cross-origin navigation, and reauthorization on reopening the popup;
@@ -209,6 +219,7 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
   - SPA, shadow DOM, iframe and SSO sites;
   - which branded browser the manual pass used; Chrome and Edge not each confirmed manually;
   - Windows and Linux;
+  - clicking the FR-16 context-menu items (menus cannot be opened by the automation), and the enable/disable permission prompt;
   - the FR-13 site-list controls in the popup and options page (added after the manual pass; covered by Node tests and, through worker messages, by the smoke test only).
 - Use the manual checklist in [TESTING.md](TESTING.md) to verify, and record results there. The manual Result cells there are still "Not run".
 - This is not a security certification; see [SECURITY.md](SECURITY.md).

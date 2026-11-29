@@ -35,6 +35,8 @@ It is reset on extension install, update or reload, and at browser startup. Rule
 
 A link URL exists only transiently in memory while a click is being routed, and is discarded afterwards. Short-lived request IDs (32 random hex characters, containing no URL) are kept in memory for de-duplication. On tabs without a route, the content script sends only a payload-free handshake message that contains no URL or page data.
 
+The optional context menu (FR-16) stores nothing: the link address from a menu click is used once for the same checks as a routed click and then discarded.
+
 `chrome.storage.sync` is never used.
 
 ## Site access

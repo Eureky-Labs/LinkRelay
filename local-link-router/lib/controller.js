@@ -22,6 +22,9 @@ import {
 } from './sites.js';
 
 const PING_TIMEOUT_MS = 1000;
+export const MENU_OPEN_LINK = 'llr-open-link';
+export const MENU_TOGGLE_PAUSE = 'llr-toggle-pause';
+const HTTP_PATTERNS = Object.freeze(['http://*/*', 'https://*/*']);
 const BADGE_COLORS = Object.freeze({ on: '#1a7f37', warn: '#b35900' });
 
 const isId = (v) => Number.isInteger(v) && v >= 0;
@@ -248,6 +251,7 @@ export function createController(chrome) {
     await store.reset();
     await safe(reconcileRegistrations(chrome));
     await safe(chrome.action.setBadgeText({ text: '' }));
+    await ensureMenus();
     await syncAll();
   }
 
@@ -330,8 +334,61 @@ export function createController(chrome) {
     await syncTabById(tabId);
   }
 
+  // ------------------------------------------- context menu (FR-16)
+
+  async function menuGranted() {
+    return !!chrome.contextMenus &&
+      await safe(chrome.permissions.contains({ permissions: ['contextMenus'] }), false);
+  }
+
+  function createMenu(props) {
+    return new Promise((resolve) => {
+      try {
+        chrome.contextMenus.create(props, () => { void chrome.runtime.lastError; resolve(); });
+      } catch {
+        resolve();
+      }
+    });
+  }
+
+  /** Idempotently (re)create the menu items when the optional permission is held. */
+  async function ensureMenus() {
+    if (!chrome.contextMenus) return false;
+    await safe(chrome.contextMenus.removeAll());
+    if (!(await menuGranted())) return false;
+    await createMenu({
+      id: MENU_OPEN_LINK,
+      title: 'Open link in route destination',
+      contexts: ['link'],
+      documentUrlPatterns: [...HTTP_PATTERNS],
+      targetUrlPatterns: [...HTTP_PATTERNS]
+    });
+    await createMenu({ id: MENU_TOGGLE_PAUSE, title: 'Pause or resume all routing', contexts: ['action'] });
+    return true;
+  }
+
+  async function onMenuClicked(info, tab) {
+    await ready();
+    if (!info || !(await menuGranted())) return null;
+    if (info.menuItemId === MENU_TOGGLE_PAUSE) return togglePause();
+    if (info.menuItemId !== MENU_OPEN_LINK || !tab || !isId(tab.id)) return null;
+    const result = await router.openLink(tab.id, info.linkUrl, info.frameUrl);
+    if (result.status !== 'dispatched') {
+      // The menu click granted activeTab, so a notice can be shown even on
+      // a page without a content script yet. The link itself is not opened.
+      const code = result.status === 'uncertain' ? 'uncertain'
+        : result.reason === 'target-closed' ? 'target-closed'
+          : result.reason === 'local-network' ? 'menu-local-network' : 'menu-failed';
+      const reply = await sendToTab(tab.id, { type: 'notice', code });
+      if (!reply && (await injectInto(chrome, tab.id)).ok) await sendToTab(tab.id, { type: 'notice', code });
+      await syncTabById(tab.id);
+    }
+    return result;
+  }
+
   async function onPermissionsChanged() {
     await ready();
+    await ensureMenus();
     await safe(reconcileRegistrations(chrome));
     await injectRelevantTabs();
     await syncAll();
@@ -619,7 +676,8 @@ export function createController(chrome) {
       origins: httpOrigins(all.origins),
       broad: hasBroadAccess(all.origins),
       prefs: await readPreferences(chrome.storage.local),
-      sites: await safe(sites.read(), emptySiteLists())
+      sites: await safe(sites.read(), emptySiteLists()),
+      contextMenu: await safe(chrome.permissions.contains({ permissions: ['contextMenus'] }), false)
     };
   }
 
@@ -760,6 +818,8 @@ export function createController(chrome) {
       if (active) await syncTabById(active.id);
     },
     onPermissionsChanged,
+    onMenuClicked,
+    ensureMenus,
     togglePause,
     syncAll
   };

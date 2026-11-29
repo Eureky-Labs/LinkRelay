@@ -44,7 +44,18 @@ export function createFakeChrome() {
   const badges = new Map();
   const failures = { focus: false, create: null, update: null };
 
-  const permissions = { origins: [] };
+  const permissions = { origins: [], apis: [] };
+  const menus = new Map();
+  const menusApi = {
+    create(props, callback) {
+      if (menus.has(props.id)) throw new Error(`Cannot create item with duplicate id ${props.id}`);
+      menus.set(props.id, clone(props));
+      if (callback) callback();
+      return props.id;
+    },
+    async removeAll() { menus.clear(); },
+    onClicked: { addListener() {} }
+  };
   let registered = [];
 
   function hasAccess(tab) {
@@ -136,13 +147,17 @@ export function createFakeChrome() {
       }
     },
     permissions: {
-      async getAll() { return { origins: [...permissions.origins], permissions: ['activeTab', 'scripting', 'storage'] }; },
-      async contains({ origins }) {
-        return origins.every((o) => permissions.origins.includes(o) ||
+      async getAll() { return { origins: [...permissions.origins], permissions: ['activeTab', 'scripting', 'storage', ...permissions.apis] }; },
+      async contains({ origins = [], permissions: apis = [] }) {
+        return apis.every((a) => permissions.apis.includes(a)) && origins.every((o) => permissions.origins.includes(o) ||
           permissions.origins.some((p) => originMatches(p, o.replace(/\*$/, ''))));
       },
-      async request({ origins }) { permissions.origins.push(...origins); return true; },
-      async remove({ origins }) { permissions.origins = permissions.origins.filter((o) => !origins.includes(o)); return true; }
+      async request({ origins = [], permissions: apis = [] }) { permissions.origins.push(...origins); permissions.apis.push(...apis); return true; },
+      async remove({ origins = [], permissions: apis = [] }) {
+        permissions.origins = permissions.origins.filter((o) => !origins.includes(o));
+        permissions.apis = permissions.apis.filter((a) => !apis.includes(a));
+        return true;
+      }
     },
     scripting: {
       async executeScript({ target }) {
@@ -165,6 +180,7 @@ export function createFakeChrome() {
         registered = registered.filter((s) => ids && !ids.includes(s.id));
       }
     },
+    get contextMenus() { return permissions.apis.includes('contextMenus') ? menusApi : undefined; },
     action: {
       async setBadgeText({ tabId, text }) { badges.set(tabId ?? 'global', text); },
       async setBadgeBackgroundColor() {},
@@ -212,7 +228,7 @@ export function createFakeChrome() {
 
   return {
     chrome,
-    windows, tabs, log, badges, failures, permissions,
+    windows, tabs, log, badges, failures, permissions, menus,
     get registered() { return registered; },
     addWindow, addTab, removeTab, removeWindow, moveTab, senderFor, extensionSender,
     attachContent(tabId) { const t = tabs.get(tabId); t.listener = defaultContentListener(t); }
