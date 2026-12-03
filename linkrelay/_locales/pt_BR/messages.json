@@ -1,7 +1,11 @@
 {
   "extName": {
+    "message": "LinkRelay – Abra links em outra janela",
+    "description": "Extension name in the store, the extensions page and permission prompts: the brand LinkRelay (never translated), a dash, then a short translated phrase saying what it does. 45 characters at most."
+  },
+  "extTitle": {
     "message": "LinkRelay",
-    "description": "Extension name (brand, not translated)."
+    "description": "Toolbar button tooltip: the brand only (not translated)."
   },
   "extDescription": {
     "message": "Clique em um link em uma janela do navegador e ele abre em outra que você escolher. Funciona localmente, sem conta.",

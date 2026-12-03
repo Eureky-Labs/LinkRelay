@@ -1,7 +1,11 @@
 {
   "extName": {
+    "message": "LinkRelay – Buka tautan di jendela lain",
+    "description": "Extension name in the store, the extensions page and permission prompts: the brand LinkRelay (never translated), a dash, then a short translated phrase saying what it does. 45 characters at most."
+  },
+  "extTitle": {
     "message": "LinkRelay",
-    "description": "Extension name (brand, not translated)."
+    "description": "Toolbar button tooltip: the brand only (not translated)."
   },
   "extDescription": {
     "message": "Klik tautan di satu jendela browser dan tautan terbuka di jendela lain yang Anda pilih. Berjalan lokal, tanpa akun.",

@@ -2,7 +2,7 @@
   <img src="../../linkrelay/icons/icon-128.png" width="72" height="72" alt="">
 </p>
 
-<h1 align="center">LinkRelay</h1>
+<h1 align="center">LinkRelay – 在另一个窗口打开链接</h1>
 
 <p align="center">
   <a href="https://eurekylabs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="../../linkrelay/icons/maker/eureky-labs-reverse.svg"><img src="../../linkrelay/icons/maker/eureky-labs-color.svg" height="22" align="absmiddle" alt="Eureky Labs"></picture></a>

@@ -92,7 +92,9 @@ test('_locales covers the manifest strings in every shipped language', () => {
     const messages = JSON.parse(readFileSync(path.join(ROOT, '_locales', dir, 'messages.json'), 'utf8'));
     for (const ref of refs) assert.ok(messages[ref] && messages[ref].message, `${dir}: ${ref}`);
     assert.ok(messages.extDescription.message.length <= 132, `${dir}: store description length`);
-    assert.equal(messages.extName.message, 'LinkRelay');
+    assert.ok(messages.extName.message.startsWith('LinkRelay – '), `${dir}: name starts with the brand`);
+    assert.ok(messages.extName.message.length <= 45, `${dir}: name length`);
+    assert.equal(messages.extTitle.message, 'LinkRelay');
   }
 });
 

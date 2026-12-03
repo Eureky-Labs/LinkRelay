@@ -2,7 +2,7 @@
   <img src="../../linkrelay/icons/icon-128.png" width="72" height="72" alt="">
 </p>
 
-<h1 align="center">LinkRelay</h1>
+<h1 align="center">LinkRelay – Abra links em outra janela</h1>
 
 <p align="center">
   <sub>por</sub>&nbsp;

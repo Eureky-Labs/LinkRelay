@@ -1,7 +1,11 @@
 {
   "extName": {
+    "message": "LinkRelay – 在另一个窗口打开链接",
+    "description": "Extension name in the store, the extensions page and permission prompts: the brand LinkRelay (never translated), a dash, then a short translated phrase saying what it does. 45 characters at most."
+  },
+  "extTitle": {
     "message": "LinkRelay",
-    "description": "Extension name (brand, not translated)."
+    "description": "Toolbar button tooltip: the brand only (not translated)."
   },
   "extDescription": {
     "message": "在一个浏览器窗口点击链接，就会在你选择的另一个窗口打开。仅在本机运行，无需账号。",

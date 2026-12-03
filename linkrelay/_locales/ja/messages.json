@@ -1,7 +1,11 @@
 {
   "extName": {
+    "message": "LinkRelay – リンクを別のウィンドウで開く",
+    "description": "Extension name in the store, the extensions page and permission prompts: the brand LinkRelay (never translated), a dash, then a short translated phrase saying what it does. 45 characters at most."
+  },
+  "extTitle": {
     "message": "LinkRelay",
-    "description": "Extension name (brand, not translated)."
+    "description": "Toolbar button tooltip: the brand only (not translated)."
   },
   "extDescription": {
     "message": "ブラウザのウィンドウでクリックしたリンクを、選んだ別のウィンドウで開きます。ローカルで動作し、アカウントは不要です。",

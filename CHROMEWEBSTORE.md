@@ -1,6 +1,6 @@
 # Chrome Web Store listing: LinkRelay
 
-> Last updated: 2026-11-29
+> Last updated: 2026-12-03
 
 Everything the Chrome Web Store developer dashboard asks for, ready to paste. The store strips Markdown from descriptions, so copy the text inside the code blocks as plain text.
 
@@ -21,14 +21,14 @@ Everything the Chrome Web Store developer dashboard asks for, ready to paste. Th
 
 | Field | Value |
 |---|---|
-| Name (manifest) | LinkRelay |
+| Name (manifest) | LinkRelay – Open Links in Another Window (`__MSG_extName__`, localized; the toolbar tooltip is just LinkRelay) |
 | Version | 1.0.0 (bump `manifest.json` for every upload; the store rejects a version that isn't higher) |
 | Manifest | V3, `minimum_chrome_version` 116 |
 | Package | `dist/linkrelay-1.0.0.zip` from `npm run package` |
 
 ## Store listing tab
 
-**Name:** LinkRelay. It comes from the manifest; localized names are the same brand.
+**Name:** LinkRelay – Open Links in Another Window. It comes from the manifest. Each language shows the brand LinkRelay followed by a translated description (45 characters at most, from `extName` in `_locales/<dir>/messages.json`). One plain description, no keyword list: the store treats keyword lists in names as spam.
 
 **Summary** (from `_locales/en/messages.json`, 106 of 132 characters; each of the 12 languages has its own in `_locales/`):
 

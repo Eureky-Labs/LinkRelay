@@ -25,7 +25,7 @@ Facts about AMO come from Mozilla's Extension Workshop pages and the public AMO 
 
 | Field | Value |
 |---|---|
-| Name (manifest) | LinkRelay (`__MSG_extName__`, localized) |
+| Name (manifest) | LinkRelay – Open Links in Another Window (`__MSG_extName__`, localized; the toolbar tooltip is just LinkRelay) |
 | Version | 1.0.0 (bump `linkrelay/manifest.json` for every upload; AMO rejects a version number that already exists for the add-on) |
 | Manifest | V3, event page (`background.scripts: ["background.js"]`, `type: "module"`) |
 | Add-on ID | `linkrelay@eurekylabs.com` (`browser_specific_settings.gecko.id`). Permanent on AMO. Never change it. |
@@ -54,7 +54,7 @@ The Firefox zip has the same runtime files as the Chrome zip. Only `manifest.jso
 
 | Field | Value |
 |---|---|
-| Name | `LinkRelay`. Nearly all listing text, including the name, can be localized, but the name is the same brand in every language. **Not verified:** AMO's character limit for the name (the Extension Workshop pages state none); LinkRelay is short. |
+| Name | `LinkRelay – Open Links in Another Window`, from the manifest. Each language shows the brand LinkRelay followed by a translated description (`extName` in `_locales/<dir>/messages.json`, 45 characters at most). **Not verified:** AMO's character limit for the name (the Extension Workshop pages state none); 45 characters should fit. |
 | Add-on URL | `linkrelay` (generated from the name; click **Edit** if you want another). It is permanent and must be unique. A lookup of `https://addons.mozilla.org/api/v5/addons/addon/linkrelay/` on 2026-11-30 returned "Not found", so the slug looked free. |
 | Experimental | Leave unticked. |
 | Requires payment, non-free services or extra hardware | Leave unticked. LinkRelay is free and needs nothing else. |

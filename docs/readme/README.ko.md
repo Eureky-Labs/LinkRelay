@@ -2,7 +2,7 @@
   <img src="../../linkrelay/icons/icon-128.png" width="72" height="72" alt="">
 </p>
 
-<h1 align="center">LinkRelay</h1>
+<h1 align="center">LinkRelay – 다른 창에서 링크 열기</h1>
 
 <p align="center">
   <sub>제작:</sub>&nbsp;
