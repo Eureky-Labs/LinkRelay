@@ -89,7 +89,7 @@ LinkRelay non memorizza mai i link su cui fai clic né la cronologia di navigazi
 | `scripting` | Aggiunge l’ascoltatore dei clic alla scheda che hai configurato. Legge solo l’indirizzo di un link su cui fai clic. |
 | `storage` | Mantiene i percorsi nella memoria della sessione e salva le tue impostazioni su questo dispositivo. |
 | `contextMenus` *(facoltativa)* | Solo se attivi il menu contestuale nelle Impostazioni. |
-| Accesso ai siti *(facoltativo)* | Non viene mai richiesto durante l’installazione. Solo quando scegli **Consenti sempre …** per un sito, oppure **Consenti tutti i siti web** nelle Impostazioni, in modo che ogni scheda di una finestra possa inviare link. Puoi rimuoverlo in qualsiasi momento. |
+| Accesso ai siti *(facoltativo)* | Non compare nella richiesta di installazione. La pagina di benvenuto che si apre dopo l’installazione spiega perché LinkRelay ne ha bisogno e cosa non ne farà, poi chiede tutti i siti web; puoi scegliere **Non ora**. Puoi anche consentire un solo sito con **Consenti sempre …**, oppure tutti i siti web nelle Impostazioni, in modo che ogni scheda di una finestra possa inviare link. Puoi rimuoverlo in qualsiasi momento. |
 
 ## Lingue
 

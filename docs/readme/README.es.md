@@ -89,7 +89,7 @@ LinkRelay nunca guarda los enlaces en los que haces clic ni tu historial de nave
 | `scripting` | Añade el detector de clics a la pestaña que has configurado. Solo lee la dirección del enlace en el que haces clic. |
 | `storage` | Guarda las rutas en la memoria de la sesión y tus ajustes en este dispositivo. |
 | `contextMenus` *(opcional)* | Solo si activas el menú de clic derecho en Ajustes. |
-| Acceso a sitios *(opcional)* | No se solicita nunca al instalar. Solo cuando eliges **Permitir … siempre** para un sitio, o **Permitir todos los sitios web** en Ajustes, para que todas las pestañas de una ventana puedan enviar enlaces. Puedes quitarlo en cualquier momento. |
+| Acceso a sitios *(opcional)* | No aparece en el aviso de instalación. La página de bienvenida que se abre tras instalar explica por qué LinkRelay lo necesita y qué no hará con él, y luego pide todos los sitios web; puedes elegir **Ahora no**. También puedes permitir un solo sitio con **Permitir … siempre**, o todos los sitios web en Ajustes, para que todas las pestañas de una ventana puedan enviar enlaces. Puedes quitarlo en cualquier momento. |
 
 ## Idiomas
 

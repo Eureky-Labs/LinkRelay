@@ -89,7 +89,7 @@ LinkRelay ne conserve jamais les liens sur lesquels vous cliquez ni votre histor
 | `scripting` | Ajoute l’écouteur de clics à l’onglet que vous avez configuré. Il ne lit que l’adresse d’un lien sur lequel vous cliquez. |
 | `storage` | Conserve les redirections dans la mémoire de la session et enregistre vos paramètres sur cet appareil. |
 | `contextMenus` *(facultative)* | Uniquement si vous activez le menu contextuel dans les Paramètres. |
-| Accès aux sites *(facultatif)* | Jamais demandé à l’installation. Seulement quand vous choisissez **Toujours autoriser …** pour un site, ou **Autoriser tous les sites web** dans les Paramètres, afin que tous les onglets d’une fenêtre puissent envoyer des liens. Vous pouvez le retirer à tout moment. |
+| Accès aux sites *(facultatif)* | Absent de la fenêtre d’installation. La page d’accueil qui s’ouvre après l’installation explique pourquoi LinkRelay en a besoin et ce qu’il n’en fera pas, puis demande tous les sites web ; vous pouvez choisir **Pas maintenant**. Vous pouvez aussi autoriser un seul site avec **Toujours autoriser …**, ou tous les sites web dans les Paramètres, afin que tous les onglets d’une fenêtre puissent envoyer des liens. Vous pouvez le retirer à tout moment. |
 
 ## Langues
 

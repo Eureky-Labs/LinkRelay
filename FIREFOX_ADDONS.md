@@ -16,7 +16,7 @@ Facts about AMO come from Mozilla's Extension Workshop pages and the public AMO 
    npm test && npm run check && npm run package
    ```
    This writes `dist/linkrelay-firefox-<version>.zip` (and the Chrome zip) at the repository root. Check the new zip's `manifest.json`: `menus` is under `permissions`, there is no `optional_permissions`, and `browser_specific_settings.gecko` holds the ID, `strict_min_version` and `data_collection_permissions`.
-4. **Run Mozilla's linter** on the new zip: `npx web-ext lint` on the unzipped package. It reported 0 errors, 0 warnings, 0 notices on 2026-11-30, and the AMO upload runs the same validator.
+4. **Run Mozilla's linter** on the new zip: `npx web-ext lint` on the unzipped package. On 2026-11-30 it reported 0 errors, 0 notices and 1 warning. The warning is about Firefox for Android only (`data_collection_permissions` needs Android 142); LinkRelay doesn't support Android (it has no windows API), so it is expected. The AMO upload runs the same validator.
 5. **Load the zip once** in Firefox (about:debugging → This Firefox → Load Temporary Add-on) and click through the panel, Settings and welcome pages (see `linkrelay/TESTING.md`, section B2).
 6. **Re-read the Add-on Policies.** Mozilla's page says a revised version takes effect on 2026-12-01. I could not see what changes, so skim https://extensionworkshop.com/documentation/publish/add-on-policies/ before you submit.
 7. In the Developer Hub: choose **On this site** (listed), upload the zip, then follow the steps below.
@@ -109,7 +109,7 @@ Keep a list of search results, articles or documentation in one window and read 
 
 **Privacy**
 
-LinkRelay runs entirely in your browser. There is no account, no analytics and no tracking, and the extension makes no network requests of its own. It never stores the links you click or your browsing history. It collects no data and says so to Firefox (the install prompt shows that no data is collected). It asks for no site access when you install it: opening its panel gives it temporary access to the current tab only. If you want every tab in a window to send links, you can allow specific sites, or all sites, and remove that access at any time.
+LinkRelay runs entirely in your browser. There is no account, no analytics and no tracking, and the extension makes no network requests of its own. It never stores the links you click or your browsing history. It collects no data and says so to Firefox (the install prompt shows that no data is collected). Its install prompt asks for no site access. Right after install, its welcome page explains why it asks for access to all websites and what it won't do with it, and you can say no: then opening its panel gives it temporary access to the current tab only. You can allow specific sites, or all sites, at any time, and remove that access at any time.
 
 Routes last until you close the browser.
 
@@ -162,7 +162,7 @@ AMO has no per-permission justification field (unlike the Chrome Web Store). Fir
 | `scripting` | permission | No warning |
 | `storage` | permission | No warning |
 | `menus` | permission (Firefox cannot make it optional) | No warning, and no access to pages |
-| `http://*/*`, `https://*/*` | optional host permissions | Not requested at install; asked for per site, or for all sites only if the user opts in in Settings |
+| `http://*/*`, `https://*/*` | optional host permissions | Not in the install prompt. The welcome page explains it and asks for all sites (the user can choose "Not now"); also asked for per site in the panel, or for all sites in Settings |
 
 The right-click menu items stay off until the user turns them on in Settings (stored setting `menuEnabled`, default off). In Chrome the same switch is the optional `contextMenus` permission.
 
@@ -230,7 +230,7 @@ Paste into **Notes for Reviewers** on the Describe Add-on page (it is also under
 LinkRelay 1.0.0 by Eureky Labs. Source: https://github.com/Eureky-Labs/LinkRelay (GPL-3.0-only).
 
 SOURCE CODE
-No source submission is needed: there is no bundler, minifier, transpiler, template engine or generated JavaScript. The .js files in the package are the files in the repository, as written. The only derived file is manifest.json: it is generated from linkrelay/manifest.json by linkrelay/tools/firefox-manifest.mjs (event-page background, gecko ID, strict_min_version, data_collection_permissions, and menus as a required permission instead of the optional contextMenus that Chrome uses). The package is built by "cd linkrelay && npm run package" from the repository root; it only zips files. Mozilla's web-ext lint reports 0 errors, 0 warnings and 0 notices on this package.
+No source submission is needed: there is no bundler, minifier, transpiler, template engine or generated JavaScript. The .js files in the package are the files in the repository, as written. The only derived file is manifest.json: it is generated from linkrelay/manifest.json by linkrelay/tools/firefox-manifest.mjs (event-page background, gecko ID, strict_min_version, data_collection_permissions, and menus as a required permission instead of the optional contextMenus that Chrome uses). The package is built by "cd linkrelay && npm run package" from the repository root; it only zips files. Mozilla's web-ext lint reports no errors on this package; its one warning concerns Firefox for Android, which this add-on doesn't support (no windows API).
 
 HOW TO TEST
 1. Open two Firefox windows (A and B).
@@ -247,7 +247,7 @@ PERMISSIONS
 - scripting: injects LinkRelay's click listener into the tab the user set up, and into tabs on sites the user chose to allow. The script reads only the address of a link the user clicks on a routed tab; it does not read or change page content.
 - storage: routes in session memory; settings and site lists on this device. Nothing is synced.
 - menus: required in the Firefox build because Firefox cannot make menus/contextMenus optional (its schema allows only menus.overrideContext as optional). It shows no install prompt and gives no access to pages. The right-click items ("Open link in the route's window", and "Pause or resume all routing" on the toolbar icon's menu) are still off until the user turns them on in Settings (stored setting menuEnabled, default off).
-- optional_host_permissions http://*/*, https://*/*: never requested at install. Requested only when the user clicks "Always allow" for one site in the panel, or "Allow all websites" in Settings, so that every tab in a window, including tabs opened later, can send links without opening the panel on each tab. The user can remove it at any time in the panel, in Settings, or in about:addons.
+- optional_host_permissions http://*/*, https://*/*: not in the install prompt. Requested only on a user click: "Allow all websites" on the welcome page shown after install (which first explains why it's needed and what the extension doesn't do with it, and offers "Not now"), "Always allow" for one site in the panel, or "Allow all websites" in Settings, so that every tab in a window, including tabs opened later, can send links without opening the panel on each tab. The user can remove it at any time in the panel, in Settings, or in about:addons.
 - No tabs permission: LinkRelay never reads tab URLs or titles. Incognito is not_allowed.
 
 FIREFOX-SPECIFIC BEHAVIOR

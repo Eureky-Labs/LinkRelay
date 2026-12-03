@@ -96,7 +96,7 @@ LinkRelay never stores the links you click or your browsing history, and sends n
 | `scripting` | Adds the click listener to the tab you set up. It reads only the address of a link you click. |
 | `storage` | Keeps routes in session memory and saves your settings on this device. |
 | `contextMenus` *(optional)* | Only if you turn on the right-click menu in Settings. Firefox calls it `menus` and can't make it optional, so there it's held from install. It shows no prompt and gives no access to pages, and the menu still stays off until you turn it on. |
-| Site access *(optional)* | Never requested at install. Only when you choose **Always allow** for a site, or **Allow all websites** in Settings, so that every tab in a window can send links. You can remove it at any time. |
+| Site access *(optional)* | Not in the install prompt. The welcome page that opens after install explains why LinkRelay needs it and what it won't do with it, then asks for all websites; you can choose **Not now**. You can also allow one site with **Always allow**, or all websites in Settings, so that every tab in a window can send links. You can remove it at any time. |
 
 ## Languages
 

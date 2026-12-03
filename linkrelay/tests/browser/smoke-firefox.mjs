@@ -211,6 +211,21 @@ try {
   const fact = await X(`return document.querySelector('.hero__fact .chip').textContent;`);
   record('welcome page names Firefox as the supported browser', /Firefox 140/.test(fact) && !/Chrome/.test(fact), fact);
 
+  // ---- the welcome page asks for all websites up front, and says why and what it isn't used for
+  // (the test copy holds only the test site, so the ask shows unless screenshots added <all_urls>)
+  const ask = await X(`const shown = (id) => !document.getElementById(id).hidden;
+    const card = document.getElementById('access');
+    return { actions: shown('access-actions'), cta: shown('cta-access'), on: shown('access-on'),
+      words: [...card.querySelectorAll('h2, .card__head p, h3, .access-ask__col p, li, .access-ask__uses, .access-ask__fine')]
+        .every((n) => n.textContent.trim().length > 0) };`);
+  record('welcome page asks for all websites, with the reasons and what it won\'t do',
+    SHOTS ? ask.on && !ask.actions && !ask.cta && ask.words : ask.actions && ask.cta && !ask.on && ask.words, JSON.stringify(ask));
+  if (!SHOTS) {
+    const skipped = await X(`document.getElementById('skip-all').click();
+      return { note: !document.getElementById('access-skipped').hidden, actions: !document.getElementById('access-actions').hidden };`);
+    record('"Not now" closes the ask and says how to allow sites later', skipped.note && !skipped.actions, JSON.stringify(skipped));
+  }
+
   const promiseStyle = await X(`const p = chrome.tabs.query({});
     return { chromePromise: !!p && typeof p.then === 'function', hasBrowser: typeof browser === 'object' };`);
   record('chrome.* returns promises in Firefox MV3', promiseStyle.chromePromise, JSON.stringify(promiseStyle));
@@ -341,6 +356,12 @@ try {
     const panelTab = await X(`return (await chrome.tabs.create({ windowId: ${ids.A}, url: chrome.runtime.getURL('popup.html'), active: false })).id;`);
     await sleep(1200);
     await shot(ids.A, panelTab, 'panel', 400, 1000);
+    // The same panel with its form open (Change), to show the route options.
+    const panelCtx = (await contexts()).find((c) => c.url.startsWith(`${EXT}/popup.html`))?.context;
+    if (panelCtx) {
+      await bidi.run(panelCtx, `document.getElementById('edit').click(); return true;`);
+      await shot(ids.A, panelTab, 'panel-form', 400, 1000);
+    }
     await X(`await chrome.tabs.remove(${panelTab}); await chrome.tabs.update(${ids.tabA}, { active: true });
       await chrome.windows.update(${ids.A}, { width: 1280, height: 900 });`);
     await sleep(300);

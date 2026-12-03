@@ -48,8 +48,9 @@ function unsupported() {
   return view.site.access === 'unsupported';
 }
 
-function howText(settings) {
-  const parts = [t(settings.mode === 'reuse-tab' ? 'how.reuse' : 'how.newTab')];
+/** "New tab · Switch to it · …"; withMode false leaves out the opening mode (shown on its own). */
+function howText(settings, withMode = true) {
+  const parts = withMode ? [t(settings.mode === 'reuse-tab' ? 'how.reuse' : 'how.newTab')] : [];
   parts.push(t(settings.activateTargetTab ? 'how.activate' : 'how.background'));
   if (settings.focusTargetWindow) parts.push(t('how.focus'));
   return parts.join(' · ');
@@ -189,7 +190,7 @@ function readOptions() {
 
 function renderOptionsSummary() {
   const settings = readOptions();
-  $('more-summary').textContent = howText(settings);
+  $('more-summary').textContent = howText(settings, false);
   $('reuse-warning').hidden = settings.mode !== 'reuse-tab';
 }
 

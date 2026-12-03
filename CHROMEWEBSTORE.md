@@ -62,7 +62,7 @@ HOW TO USE IT
 4. Click a link. It opens in the other window.
 
 PRIVACY
-LinkRelay runs entirely in your browser. There is no account, no analytics and no tracking, and the extension makes no network requests of its own. It never stores the links you click or your browsing history. It asks for no site access when you install it: opening its panel gives it temporary access to the current tab only. If you want every tab in a window to send links, you can allow specific sites, or all sites, and remove that access at any time.
+LinkRelay runs entirely in your browser. There is no account, no analytics and no tracking, and the extension makes no network requests of its own. It never stores the links you click or your browsing history. Its install prompt asks for no site access. Right after install, its welcome page explains why it asks for access to all websites and what it won't do with it, and you can say no: then opening its panel gives it temporary access to the current tab only. You can allow specific sites, or all sites, at any time, and remove that access at any time.
 
 Routes last until you close the browser.
 
@@ -122,7 +122,7 @@ LinkRelay opens links that the user clicks in one browser window in another brow
 | `scripting` | permissions | Adds LinkRelay's click listener to the tab the user set up, and to tabs on sites the user chose to allow. The script only reads the address of a link the user clicks on a routed tab. It does not read or change page content. |
 | `storage` | permissions | Keeps the user's routes in session memory, which is cleared when the browser closes. On this device it saves the user's settings: default opening mode, interface language, icon color, and the allowed and blocked site lists. Nothing is synced or sent anywhere. |
 | `contextMenus` | optional permissions | Requested only if the user turns on the right-click menu in Settings. It adds "Open link in the route's window" to the link menu and "Pause or resume all routing" to the toolbar icon's menu. It gives no access to pages. |
-| `http://*/*`, `https://*/*` | optional host permissions | Never requested at install. Requested only when the user clicks "Always allow" for one site in the panel, or "Allow all websites" in Settings, so that every tab in a window, including tabs opened later, can send the links the user clicks without opening the panel on each tab. The user can remove this access at any time in the panel, in Settings, or on the browser's extension page. |
+| `http://*/*`, `https://*/*` | optional host permissions | Not in the install prompt. Requested only on a user click: "Allow all websites" on the welcome page shown after install (which first explains why it's needed and what the extension doesn't do with it, and offers "Not now"), "Always allow" for one site in the panel, or "Allow all websites" in Settings, so that every tab in a window, including tabs opened later, can send the links the user clicks without opening the panel on each tab. The user can remove this access at any time in the panel, in Settings, or on the browser's extension page. |
 
 **Remote code:**
 
@@ -180,7 +180,7 @@ This works once the repository is public. Open the link in a private window to c
 
 ## Review notes
 
-- **Broad host access is optional and user-initiated.** `optional_host_permissions` covers all http(s) sites, which reviewers look at closely. The justification above explains that it is never requested at install. If review asks, point to `linkrelay/SECURITY.md` and `linkrelay/PRIVACY.md`.
+- **Broad host access is optional and user-initiated.** `optional_host_permissions` covers all http(s) sites, which reviewers look at closely. The justification above explains that it is not in the install prompt and is requested only on a click, after the welcome page explains it. If review asks, point to `linkrelay/SECURITY.md` and `linkrelay/PRIVACY.md`.
 - **No `tabs` permission.** Window and tab enumeration don't need it, and the extension never reads tab URLs or titles.
 - **Incognito** is `not_allowed`.
 

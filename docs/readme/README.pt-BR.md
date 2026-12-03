@@ -89,7 +89,7 @@ O LinkRelay nunca guarda os links em que você clica nem o seu histórico de nav
 | `scripting` | Adiciona o listener de cliques à guia que você configurou. Ele lê apenas o endereço do link em que você clica. |
 | `storage` | Guarda as rotas na memória da sessão e salva as suas configurações neste dispositivo. |
 | `contextMenus` *(opcional)* | Só se você ativar o menu de clique direito em Configurações. |
-| Acesso a sites *(opcional)* | Nunca é solicitado na instalação. Só quando você escolhe **Sempre permitir** para um site, ou **Permitir todos os sites** em Configurações, para que todas as guias de uma janela possam enviar links. Você pode removê-lo a qualquer momento. |
+| Acesso a sites *(opcional)* | Não aparece na tela de instalação. A página de boas-vindas que abre após a instalação explica por que o LinkRelay precisa dele e o que não fará com ele, e então pede todos os sites; você pode escolher **Agora não**. Você também pode permitir um único site com **Sempre permitir**, ou todos os sites em Configurações, para que todas as guias de uma janela possam enviar links. Você pode removê-lo a qualquer momento. |
 
 ## Idiomas
 

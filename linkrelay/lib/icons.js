@@ -2,10 +2,11 @@
  * UI icons: Lucide (ISC License, Copyright (c) Lucide Contributors), fetched with
  * better-icons (Iconify). Stroke icons on a 24-unit grid, drawn in currentColor.
  * Built with createElementNS, never parsed from HTML strings.
+ * `check` is Lucide's moved down half a unit, so it is centered in its box.
  */
 
 const ICONS = Object.freeze({
-  "check": [["path",{"d":"M20 6L9 17l-5-5"}]],
+  "check": [["path",{"d":"M4 12.5l5 5L20 6.5"}]],
   "arrow-right": [["path",{"d":"M5 12h14m-7-7l7 7l-7 7"}]],
   "pause": [["rect",{"width":"5","height":"18","x":"14","y":"3","rx":"1"}],["rect",{"width":"5","height":"18","x":"5","y":"3","rx":"1"}]],
   "play": [["path",{"d":"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"}]],

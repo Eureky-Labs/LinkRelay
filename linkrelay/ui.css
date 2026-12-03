@@ -360,10 +360,11 @@ svg.i {
   font: 700 15px/1 var(--font);
 }
 
-.dot svg.i { width: 15px; height: 15px; stroke-width: 3; }
+/* Even sizes in the 28px dot, so icons sit on whole pixels (an odd one lands half a pixel off center). */
+.dot svg.i { width: 16px; height: 16px; stroke-width: 3; }
 [data-tone="on"] .dot { border: 0; background: var(--on-fill); box-shadow: 0 2px 6px color-mix(in oklab, var(--on-fill) 40%, transparent); }
 [data-tone="warn"] .dot, [data-tone="paused"] .dot { border: 0; background: var(--warn-fill); box-shadow: 0 2px 6px color-mix(in oklab, var(--warn-fill) 40%, transparent); }
-[data-tone="paused"] .dot svg.i { fill: currentColor; stroke-width: 0; width: 13px; height: 13px; }
+[data-tone="paused"] .dot svg.i { fill: currentColor; stroke-width: 0; width: 14px; height: 14px; }
 
 /* ---------------------------------------------------------- form fields */
 
@@ -422,11 +423,13 @@ select {
 
 .check input:checked { border-color: var(--accent); background: var(--accent); }
 
+/* A 5x9 L turned 45deg: its ink sits about 1px below the box's center, so
+   the box is centered at (8, 6.5) in the 16px inside, which puts the check within a quarter pixel of (8, 8). */
 .check input:checked::after {
   content: "";
   position: absolute;
-  left: 4.5px;
-  top: 1px;
+  left: 5.5px;
+  top: 2px;
   width: 5px;
   height: 9px;
   border: solid #ffffff;
@@ -546,6 +549,9 @@ legend { padding: 0; }
 
 body.popup {
   width: 360px;
+  /* Firefox doesn't widen the panel for its vertical scrollbar when the panel
+     is taller than 600px; the panel then narrows instead of scrolling sideways. */
+  max-width: 100%;
   font-size: 13.5px;
 }
 
@@ -676,7 +682,8 @@ body.popup {
   transition: background-color var(--m-out) var(--ease), border-color var(--m-out) var(--ease);
 }
 
-.dest__tick svg.i { width: 13px; height: 13px; stroke-width: 3.2; }
+/* 14px in the 18px inside of the ring: an even gap, so the check sits on whole pixels. */
+.dest__tick svg.i { width: 14px; height: 14px; stroke-width: 3; }
 
 .dest:has(input:checked) {
   border-color: var(--accent);
@@ -993,11 +1000,12 @@ kbd {
   background: var(--on-fill);
 }
 
+/* Same L as .check: top 5.5px puts the ink's middle on the circle's (10, 11). */
 .facts li::after {
   content: "";
   position: absolute;
   left: 7.5px;
-  top: 5px;
+  top: 5.5px;
   width: 5px;
   height: 9px;
   border: solid #ffffff;
@@ -1237,6 +1245,16 @@ body.welcome { font-size: 16px; }
   gap: 20px;
 }
 
+/* Welcome: the all-websites ask, right under the hero. */
+.section.section--tight { padding: 0 0 32px; scroll-margin-top: 96px; } /* clear the sticky page bar when the hero button jumps here */
+.access-ask { gap: 22px; border-color: color-mix(in oklab, var(--accent) 35%, var(--line)); box-shadow: var(--shadow-sm), 0 0 0 4px var(--ring); }
+.access-ask h2 { font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.025em; }
+.access-ask__col { display: grid; gap: 10px; align-content: start; }
+.access-ask__col > p { color: var(--muted); }
+.access-ask__uses { padding: 12px 16px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+.access-ask__fine { color: var(--muted); font-size: 13px; max-width: 80ch; }
+.access-ask .row .btn { min-height: 44px; padding: 0 20px; border-radius: 14px; font-size: 14.5px; }
+
 .icon-rows { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 
 .icon-rows li {
@@ -1306,7 +1324,7 @@ body.welcome { font-size: 16px; }
 }
 
 @media (max-width: 520px) {
-  .hero .btn, .close .btn { width: 100%; }
+  .hero .btn, .close .btn, .access-ask .row .btn { width: 100%; }
 }
 
 /* ------------------------------------------------------- reduced motion */

@@ -89,7 +89,7 @@ LinkRelay speichert weder die Links, auf die du klickst, noch deinen Browserverl
 | `scripting` | Fügt dem eingerichteten Tab den Klick-Listener hinzu. Gelesen wird nur die Adresse eines Links, auf den du klickst. |
 | `storage` | Hält Weiterleitungen im Arbeitsspeicher der Sitzung und speichert deine Einstellungen auf diesem Gerät. |
 | `contextMenus` *(optional)* | Nur, wenn du das Kontextmenü in den Einstellungen aktivierst. |
-| Websitezugriff *(optional)* | Wird bei der Installation nie angefordert. Nur wenn du für eine Website **… immer erlauben** wählst oder in den Einstellungen **Alle Websites erlauben**, damit jeder Tab eines Fensters Links weiterleiten kann. Du kannst den Zugriff jederzeit entfernen. |
+| Websitezugriff *(optional)* | Nicht im Installationsdialog. Die Willkommensseite, die nach der Installation geöffnet wird, erklärt, wozu LinkRelay den Zugriff braucht und was es damit nicht tut, und fragt dann nach allen Websites; du kannst **Jetzt nicht** wählen. Du kannst auch eine einzelne Website mit **… immer erlauben** freigeben oder in den Einstellungen alle Websites, damit jeder Tab eines Fensters Links weiterleiten kann. Du kannst den Zugriff jederzeit entfernen. |
 
 ## Sprachen
 

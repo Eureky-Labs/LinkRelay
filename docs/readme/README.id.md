@@ -89,7 +89,7 @@ LinkRelay tidak pernah menyimpan tautan yang Anda klik maupun riwayat penjelajah
 | `scripting` | Menambahkan pendengar klik ke tab yang Anda atur. Hanya membaca alamat tautan yang Anda klik. |
 | `storage` | Menyimpan rute di memori sesi dan menyimpan setelan Anda di perangkat ini. |
 | `contextMenus` *(opsional)* | Hanya jika Anda mengaktifkan menu klik kanan di Setelan. |
-| Akses situs *(opsional)* | Tidak pernah diminta saat instalasi. Hanya saat Anda memilih **Selalu izinkan** untuk sebuah situs, atau **Izinkan semua situs web** di Setelan, agar setiap tab di sebuah jendela bisa mengirim tautan. Anda dapat menghapusnya kapan saja. |
+| Akses situs *(opsional)* | Tidak ada di dialog instalasi. Halaman selamat datang yang terbuka setelah instalasi menjelaskan mengapa LinkRelay memerlukannya dan apa yang tidak akan dilakukannya, lalu meminta semua situs web; Anda bisa memilih **Nanti saja**. Anda juga bisa mengizinkan satu situs dengan **Selalu izinkan**, atau semua situs web di Setelan, agar setiap tab di sebuah jendela bisa mengirim tautan. Anda dapat menghapusnya kapan saja. |
 
 ## Bahasa
 

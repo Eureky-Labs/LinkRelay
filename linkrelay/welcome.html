@@ -26,7 +26,8 @@
         <p class="hero__lead enter" data-i18n="welcome.lead"></p>
         <p class="hero__fact enter"><span class="chip" data-tone="accent" data-i18n="welcome.fact"></span></p>
         <div class="hero__actions enter">
-          <a class="btn btn--primary" href="#steps" data-icon="chevron-down"><span data-i18n="welcome.cta">See the three steps</span></a>
+          <a id="cta-access" class="btn btn--primary" href="#access" data-icon="chevron-down" hidden><span data-i18n="welcome.ctaAccess">First, allow all websites</span></a>
+          <a id="cta-steps" class="btn btn--primary" href="#steps" data-icon="chevron-down"><span data-i18n="welcome.cta">See the three steps</span></a>
         </div>
       </div>
 
@@ -40,6 +41,38 @@
           <source src="media/lr-welcome.mp4" type="video/mp4">
         </video>
         <img class="duo-video__poster" src="media/lr-welcome-poster.png" width="1040" height="840" alt="">
+      </div>
+    </section>
+
+    <!-- Asked once, up front: the all-websites permission, why, and what it isn't used for. -->
+    <section id="access" class="section section--tight" aria-labelledby="access-heading">
+      <div class="card access-ask">
+        <div class="card__head">
+          <h2 id="access-heading" data-i18n="welcome.access.heading">Let LinkRelay work on every website</h2>
+          <p data-i18n="welcome.access.lead"></p>
+        </div>
+        <div class="split">
+          <div class="access-ask__col">
+            <h3 data-i18n="welcome.access.whyHeading">Why it’s needed</h3>
+            <p data-i18n="welcome.access.why"></p>
+          </div>
+          <div class="access-ask__col">
+            <h3 data-i18n="welcome.access.notHeading">What LinkRelay won’t do with it</h3>
+            <ul class="facts">
+              <li data-i18n="welcome.access.not1"></li>
+              <li data-i18n="welcome.access.not2"></li>
+              <li data-i18n="welcome.access.not3"></li>
+            </ul>
+          </div>
+        </div>
+        <p class="access-ask__uses" data-i18n="welcome.access.uses"></p>
+        <p class="access-ask__fine" data-i18n="welcome.access.prompt"></p>
+        <div id="access-actions" class="row" hidden>
+          <button type="button" id="grant-all" class="btn btn--primary" data-icon="check"><span data-i18n="access.broad.grant">Allow all websites</span></button>
+          <button type="button" id="skip-all" class="btn btn--quiet"><span data-i18n="welcome.access.later">Not now</span></button>
+        </div>
+        <p id="access-on" class="access-ask__state" hidden><span class="chip" data-tone="on" data-i18n="access.broad.on">All websites are allowed.</span></p>
+        <p id="access-skipped" class="access-ask__state muted" data-i18n="welcome.access.skipped" hidden></p>
       </div>
     </section>
 

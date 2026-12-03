@@ -45,7 +45,7 @@ The optional context menu (FR-16) stores nothing: the link address from a menu c
 
 ## Site access
 
-The extension requests no site access at install. The bundled fonts load from the extension package (the manifest CSP allows `font-src 'self'` only); no font or other resource is fetched from the network. Temporary access comes from opening the popup on a tab. Persistent access is granted only if you click **Always allow** (one site) or **Allow all websites** (Settings page) and confirm the browser prompt. Granting access to a site lets the browser run the extension's content script there; the code is designed to read only the address of links you click on routed tabs. A host permission technically allows more, which is why it is opt-in and revocable at any time (popup, Settings page, or the browser's extension details page).
+The install prompt asks for no site access. The bundled fonts load from the extension package (the manifest CSP allows `font-src 'self'` only); no font or other resource is fetched from the network. Temporary access comes from opening the popup on a tab. Persistent access is granted only if you click **Always allow** (one site) or **Allow all websites** (on the welcome page that opens after install, or on the Settings page) and confirm the browser prompt. The welcome page explains why before asking, and LinkRelay keeps working without it if you choose **Not now**. Granting access to a site lets the browser run the extension's content script there; the code is designed to read only the address of links you click on routed tabs. A host permission technically allows more, which is why it is opt-in and revocable at any time (popup, Settings page, or the browser's extension details page).
 
 ## Deleting your data
 
