@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome and Edge 116 or later">
   <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140 or later">
@@ -45,7 +46,9 @@ Keep search results, a reading list or documentation in one window and read ever
 
 ## Install
 
-**Chrome Web Store / Firefox Add-ons:** coming soon.
+**Chrome Web Store:** [Add LinkRelay to Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). It works in Microsoft Edge too: open the same page in Edge and choose **Allow extensions from other stores** first.
+
+**Firefox Add-ons:** coming soon.
 
 **From source, Chrome or Edge 116+:**
 

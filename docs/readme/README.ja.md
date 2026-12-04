@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="ライセンス: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome と Edge 116 以降に対応">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -46,7 +47,7 @@
 
 ## インストール
 
-**Chrome ウェブストア:** 近日公開予定です。
+**Chrome ウェブストア:** [LinkRelay を Chrome に追加](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj)。Microsoft Edge でも使えます。Edge で同じページを開き、先に **Allow extensions from other stores** を選んでください。
 
 **ソースから**（Chrome または Edge 116 以降）:
 

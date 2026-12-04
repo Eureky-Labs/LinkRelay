@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="许可证：GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="支持 Chrome 和 Edge 116 及以上版本">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -46,7 +47,7 @@
 
 ## 安装
 
-**Chrome 应用商店：** 即将上架。
+**Chrome 应用商店：** [将 LinkRelay 添加到 Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj)。在 Microsoft Edge 中也能使用：在 Edge 中打开同一页面，先选择**Allow extensions from other stores**。
 
 **从源码安装**（Chrome 或 Edge 116 及以上）：
 

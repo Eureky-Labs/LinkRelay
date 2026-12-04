@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="Lizenz: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome und Edge ab Version 116">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -46,7 +47,7 @@ Behalte Suchergebnisse, eine Leseliste oder eine Dokumentation in einem Fenster 
 
 ## Installation
 
-**Chrome Web Store:** demnächst verfügbar.
+**Chrome Web Store:** [LinkRelay zu Chrome hinzufügen](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). Die Erweiterung läuft auch in Microsoft Edge: Öffne dieselbe Seite in Edge und wähle zuerst **Allow extensions from other stores**.
 
 **Aus dem Quellcode** (Chrome oder Edge ab Version 116):
 

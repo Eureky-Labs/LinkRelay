@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="Лицензия: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome и Edge версии 116 и новее">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -46,7 +47,7 @@
 
 ## Установка
 
-**Интернет-магазин Chrome:** скоро.
+**Интернет-магазин Chrome:** [Добавить LinkRelay в Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). Расширение работает и в Microsoft Edge: откройте ту же страницу в Edge и сначала выберите **Allow extensions from other stores**.
 
 **Из исходников** (Chrome или Edge 116+):
 

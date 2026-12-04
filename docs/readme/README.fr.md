@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="Licence : GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome et Edge 116 ou version ultérieure">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -46,7 +47,7 @@ Gardez des résultats de recherche, une liste de lecture ou une documentation da
 
 ## Installation
 
-**Chrome Web Store :** bientôt disponible.
+**Chrome Web Store :** [Ajouter LinkRelay à Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). L’extension fonctionne aussi dans Microsoft Edge : ouvrez la même page dans Edge et choisissez d’abord **Allow extensions from other stores**.
 
 **Depuis les sources** (Chrome ou Edge 116 et versions ultérieures) :
 

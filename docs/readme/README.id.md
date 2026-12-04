@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="Lisensi: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome dan Edge versi 116 atau lebih baru">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -46,7 +47,7 @@ Simpan hasil pencarian, daftar bacaan, atau dokumentasi di satu jendela dan baca
 
 ## Instalasi
 
-**Chrome Web Store:** segera hadir.
+**Chrome Web Store:** [Tambahkan LinkRelay ke Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). Ekstensi ini juga berfungsi di Microsoft Edge: buka halaman yang sama di Edge, lalu pilih **Allow extensions from other stores** terlebih dahulu.
 
 **Dari kode sumber** (Chrome atau Edge 116+):
 
