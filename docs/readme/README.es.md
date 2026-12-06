@@ -123,7 +123,7 @@ linkrelay/            la extensión (carga esta carpeta descomprimida)
 └── tools/            scripts de comprobación y empaquetado
 store-assets/         capturas y cartel promocional para Chrome Web Store
 docs/media/           vídeos de demostración y de bienvenida, y sus fuentes
-CHROMEWEBSTORE.md     ficha de la tienda, justificación de permisos, respuestas sobre privacidad
+docs/store/           ficha de la tienda, justificación de permisos, respuestas sobre privacidad
 ```
 
 ## Contribuir

@@ -123,7 +123,7 @@ linkrelay/            l’extension (chargez ce dossier non empaqueté)
 └── tools/            scripts de vérification et de création du paquet
 store-assets/         captures d’écran et vignette promo du Chrome Web Store
 docs/media/           vidéos de démonstration et d’accueil, et leurs sources
-CHROMEWEBSTORE.md     fiche du store, justification des autorisations, réponses sur la confidentialité
+docs/store/           fiche du store, justification des autorisations, réponses sur la confidentialité
 ```
 
 ## Contribuer

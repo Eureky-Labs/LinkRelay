@@ -123,7 +123,7 @@ linkrelay/            擴充功能本體（以未封裝項目載入這個資料�
 └── tools/            檢查與打包腳本
 store-assets/         Chrome 線上應用程式商店的螢幕截圖與宣傳圖
 docs/media/           示範與歡迎影片，以及它們的原始檔
-CHROMEWEBSTORE.md     商店頁面內容、權限說明、隱私問卷答案
+docs/store/           商店頁面內容、權限說明、隱私問卷答案
 ```
 
 ## 參與貢獻

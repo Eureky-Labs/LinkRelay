@@ -123,7 +123,7 @@ linkrelay/            扩展程序本体（以已解压方式加载这个文件�
 └── tools/            检查和打包脚本
 store-assets/         Chrome 应用商店的屏幕截图和宣传图
 docs/media/           演示和欢迎视频，以及它们的源文件
-CHROMEWEBSTORE.md     商店页面内容、权限说明、隐私问卷答案
+docs/store/           商店页面内容、权限说明、隐私问卷答案
 ```
 
 ## 参与贡献

@@ -123,7 +123,7 @@ linkrelay/            die Erweiterung (diesen Ordner entpackt laden)
 └── tools/            Skripte zum Prüfen und Paketieren
 store-assets/         Screenshots und Promo-Kachel für den Chrome Web Store
 docs/media/           Demo- und Willkommensvideos samt Quellen
-CHROMEWEBSTORE.md     Store-Eintrag, Begründungen der Berechtigungen, Datenschutzangaben
+docs/store/           Store-Eintrag, Begründungen der Berechtigungen, Datenschutzangaben
 ```
 
 ## Mitwirken

@@ -123,7 +123,7 @@ linkrelay/            a extensão (carregue esta pasta sem compactação)
 └── tools/            scripts de verificação e empacotamento
 store-assets/         capturas de tela e banner promocional da Chrome Web Store
 docs/media/           vídeos de demonstração e de boas-vindas, e seus arquivos-fonte
-CHROMEWEBSTORE.md     ficha da loja, justificativas de permissões, respostas de privacidade
+docs/store/           ficha da loja, justificativas de permissões, respostas de privacidade
 ```
 
 ## Contribuindo

@@ -1,21 +1,17 @@
 # Chrome Web Store listing: LinkRelay
 
-> Last updated: 2026-12-06
+> Last updated: 2026-12-07
 
-Everything the Chrome Web Store developer dashboard asks for, ready to paste. The store strips Markdown from descriptions, so copy the text inside the code blocks as plain text.
+What LinkRelay tells the Chrome Web Store: the listing text, the permission justifications and the privacy answers, kept here so anyone can check them against the code. The store strips Markdown from descriptions, so the text inside the code blocks is plain text.
 
-## Before you submit
+## Building the package
 
-1. **Developer account.** Register at https://chrome.google.com/webstore/devconsole (one-time US$5 fee), set the publisher name to Eureky Labs, and verify contact@eurekylabs.com as the contact email (see Account and contact below).
-2. **Make the GitHub repository public.** The privacy policy URL below points to GitHub and must load for anyone.
-3. **Build the package.**
-   ```sh
-   cd linkrelay
-   npm test && npm run check && npm run package
-   ```
-   This writes `dist/linkrelay-<version>.zip` at the repository root, with runtime files only.
-4. **Load the zip's contents unpacked once and click through the popup, settings and welcome pages** (see `linkrelay/TESTING.md`).
-5. In the dashboard: **New item**, upload the zip, then fill in the tabs below.
+```sh
+cd linkrelay
+npm test && npm run check && npm run package
+```
+
+This writes `dist/linkrelay-<version>.zip` at the repository root, with runtime files only. Each GitHub release attaches the zip and its SHA-256 checksum.
 
 ## Package
 
@@ -36,7 +32,7 @@ Everything the Chrome Web Store developer dashboard asks for, ready to paste. Th
 Click a link in one browser window and it opens in another window you choose. Runs locally, no account.
 ```
 
-**Description** (English; paste as plain text):
+**Description** (English, plain text):
 
 ```
 LinkRelay opens the links you click in one browser window in another window you choose. The page you clicked on stays where it is.
@@ -76,11 +72,11 @@ https://github.com/Eureky-Labs/LinkRelay
 Made by Eureky Labs: https://eurekylabs.com
 ```
 
-**Category:** choose the closest one in the dashboard's current list; tab and window tools usually go under **Productivity → Tools** or **Make Chrome Yours → Functionality & UI**. The store renamed its categories in 2024, so check the names in the dashboard.
+**Category:** Tools.
 
-**Language:** English is the default. The package has 12 `_locales`, so the dashboard lets you set a description for each of them: pick the language at the top of the Store listing tab and paste its file. The summary for each language comes from its `_locales/<dir>/messages.json` automatically.
+**Language:** English is the default. The package has 12 `_locales`, so the listing has a description for each of them, from these files. The summary for each language comes from its `_locales/<dir>/messages.json` automatically.
 
-| Language | Description file (plain text, paste as is) |
+| Language | Description file (plain text) |
 |---|---|
 | Bahasa Indonesia | `store-assets/descriptions/id.txt` |
 | Deutsch | `store-assets/descriptions/de.txt` |
@@ -119,7 +115,7 @@ LinkRelay opens links that the user clicks in one browser window in another brow
 
 **Permission justifications:**
 
-| Permission | Type | Justification (paste) |
+| Permission | Type | Justification |
 |---|---|---|
 | `activeTab` | permissions | When the user clicks the LinkRelay toolbar icon or presses its keyboard shortcut, LinkRelay gets temporary access to that one tab, so it can send the links the user clicks there to the window they picked. Nothing is accessed before that click, and the access ends when the tab moves to another site or closes. |
 | `scripting` | permissions | Adds LinkRelay's click listener to the tab the user set up, and to tabs on sites the user chose to allow. The script only reads the address of a link the user clicks on a routed tab. It does not read or change page content. |
@@ -137,7 +133,7 @@ All JavaScript ships in the package. The extension-page CSP is `script-src 'self
 
 **Data usage:** tick nothing. LinkRelay collects none of the listed data types.
 
-| Data type | Collected | Notes for your own reference |
+| Data type | Collected | Notes |
 |---|---|---|
 | Personally identifiable information | No | |
 | Health information | No | |
@@ -161,25 +157,22 @@ All JavaScript ships in the package. The extension-page CSP is `script-src 'self
 https://github.com/Eureky-Labs/LinkRelay/blob/main/linkrelay/PRIVACY.md
 ```
 
-This works once the repository is public. Open the link in a private window to check it before you submit.
-
 ## Distribution tab
 
 | Field | Value |
 |---|---|
 | Payment | Free |
-| Visibility | Public. Choose Unlisted if you want a soft launch first. |
+| Visibility | Public |
 | Regions | All regions |
 
-## Account and contact
+## Contact
 
 | Field | Value |
 |---|---|
-| Publisher name | Eureky Labs |
-| Contact email | contact@eurekylabs.com (shown publicly; the dashboard sends a verification email to it) |
-| Homepage URL | https://eurekylabs.com |
+| Publisher | Eureky Labs |
+| Contact email | contact@eurekylabs.com |
+| Homepage URL | https://eurekylabs.com/linkrelay |
 | Support URL | https://github.com/Eureky-Labs/LinkRelay/issues |
-| Trader status | The dashboard asks whether you publish as a trader (EU Digital Services Act). As a business brand, Eureky Labs is likely a trader. A trader's address, phone number and email are shown to users in the EU, so decide this before you submit. |
 
 ## Review notes
 
@@ -187,9 +180,9 @@ This works once the repository is public. Open the link in a private window to c
 - **No `tabs` permission.** Window and tab enumeration don't need it, and the extension never reads tab URLs or titles.
 - **Incognito** is `not_allowed`.
 
-## Microsoft Edge Add-ons (optional, later)
+## Microsoft Edge Add-ons
 
-The same zip can be submitted at https://partner.microsoft.com/dashboard/microsoftedge/ (free). Edge asks for similar listing and privacy fields; the text above can be reused.
+Not listed there yet. Edge can install LinkRelay from the Chrome Web Store after **Allow extensions from other stores**. A Partner Center listing would use the same zip and the text above.
 
 ## Version history
 

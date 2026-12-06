@@ -123,7 +123,7 @@ linkrelay/            ekstensinya (muat folder ini sebagai ekstensi yang belum d
 └── tools/            skrip pemeriksaan dan pengemasan
 store-assets/         tangkapan layar dan ubin promosi Chrome Web Store
 docs/media/           video demo dan video selamat datang, beserta sumbernya
-CHROMEWEBSTORE.md     listing toko, alasan izin, jawaban privasi
+docs/store/           listing toko, alasan izin, jawaban privasi
 ```
 
 ## Berkontribusi

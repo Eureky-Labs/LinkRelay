@@ -123,7 +123,7 @@ linkrelay/            확장 프로그램 본체 (이 폴더를 압축해제된 
 └── tools/            검사 및 패키징 스크립트
 store-assets/         Chrome 웹 스토어 스크린샷과 홍보 이미지
 docs/media/           데모 및 환영 영상과 그 원본
-CHROMEWEBSTORE.md     스토어 등록 정보, 권한 사유, 개인정보 관련 답변
+docs/store/           스토어 등록 정보, 권한 사유, 개인정보 관련 답변
 ```
 
 ## 기여하기

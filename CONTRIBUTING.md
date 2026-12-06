@@ -60,7 +60,7 @@ npm run check   # must pass
 - Load the folder unpacked and try your change in a real browser. `linkrelay/TESTING.md` has the manual checklist, and `tests/browser/smoke.mjs` is an optional headless check.
 - Add or update tests in `linkrelay/tests/` for behavior changes.
 - Keep each pull request to one change, and say in the description what you tested by hand.
-- If you change permissions, stored data or what a page script can see, update `linkrelay/PRIVACY.md`, `linkrelay/SECURITY.md`, `CHROMEWEBSTORE.md` and `FIREFOX_ADDONS.md` in the same pull request. A manifest change also has to work in Firefox: `tools/firefox-manifest.mjs` derives the Firefox manifest, and `tests/firefox.test.js` checks it.
+- If you change permissions, stored data or what a page script can see, update `linkrelay/PRIVACY.md`, `linkrelay/SECURITY.md`, `docs/store/chrome-web-store.md` and `docs/store/firefox-add-ons.md` in the same pull request. A manifest change also has to work in Firefox: `tools/firefox-manifest.mjs` derives the Firefox manifest, and `tests/firefox.test.js` checks it.
 
 ## License
 

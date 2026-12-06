@@ -135,8 +135,7 @@ linkrelay/            the extension (load this folder unpacked)
 └── tools/            check and package scripts, Firefox manifest
 store-assets/         store screenshots, promo tile and translated descriptions
 docs/media/           demo and welcome videos, and their sources
-CHROMEWEBSTORE.md     Chrome Web Store listing, permission justifications, privacy answers
-FIREFOX_ADDONS.md     the same for addons.mozilla.org
+docs/store/           Chrome Web Store and Firefox Add-ons listings, permission justifications, privacy answers
 ```
 
 ## Contributing

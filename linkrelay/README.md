@@ -36,7 +36,7 @@ Firefox can't use `manifest.json` as it is: it has no extension service worker (
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on…** and select that zip.
 
-A temporary add-on is removed when Firefox quits. Release Firefox installs permanent add-ons only when Mozilla has signed them, which happens on addons.mozilla.org (see `FIREFOX_ADDONS.md` at the repository root). After changing the source, rebuild and click **Reload** on the add-on in `about:debugging`.
+A temporary add-on is removed when Firefox quits. Release Firefox installs permanent add-ons only when Mozilla has signed them, which happens on addons.mozilla.org (see [`docs/store/firefox-add-ons.md`](../docs/store/firefox-add-ons.md)). After changing the source, rebuild and click **Reload** on the add-on in `about:debugging`.
 
 ### Pin the toolbar icon
 
