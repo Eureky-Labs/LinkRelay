@@ -1,0 +1,60 @@
+/* LinkRelay marquee promo tile. Scoped under .lrm. */
+
+#lrm-marquee { width: 1400px; margin-inline: auto; }
+
+.lrm {
+  & .ss-stage {
+    --g: 64px;
+    overflow: hidden;
+    border-radius: 0;
+    /* The small tile's ground: the mark's blue with LinkRelay's grid in white */
+    background-color: #2a5fdc;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      radial-gradient(90% 120% at 80% 0%, #3d78f0 0%, transparent 60%),
+      linear-gradient(160deg, #346de9 0%, #2556d2 55%, #1d4ac0 100%);
+    background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+    background-position: -1px -1px, -1px -1px, 0 0, 0 0;
+  }
+
+  /* Copy: the left column, centered on the stage's height */
+  .lrm-copy { position: absolute; left: var(--g); top: 50%; width: 440px; display: grid; gap: 22px; transform: translateY(-50%); }
+  .lrm-brand { display: inline-flex; align-items: center; gap: 16px; color: #fff; font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .lrm-brand img { width: 60px; height: 60px; border-radius: 15px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(6, 20, 70, 0.35); }
+  .lrm-line { color: rgba(255, 255, 255, 0.94); font-size: 40px; font-weight: 650; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+
+  /* Window names, white on the blue */
+  .lrm-label { position: absolute; display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: 17px; font-weight: 600; white-space: nowrap; }
+  .lrm-label--1 { left: 584px; top: 52px; }
+  .lrm-label--2 { left: 1072px; top: 52px; }
+  .lrm-glyph { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #fff; color: var(--lr-ink); font-size: 14px; font-weight: 600; }
+  .lrm-glyph[data-to] { background: var(--lr-accent-soft); color: var(--lr-accent-text); }
+  .lrm-flow { --ss-accent: #fff; }
+  .lrm-flow path { stroke-width: 2px; }
+
+  .ss-window { box-shadow: 0 0 0 1px rgba(8, 24, 80, 0.2), 0 24px 56px rgba(8, 24, 80, 0.35); }
+  .ss-window__body { background: #fff; }
+  .lrm-w1 { position: absolute; left: 584px; top: 96px; width: 456px; height: 520px; z-index: 1; }
+  .lrm-w2 { position: absolute; left: 1072px; top: 96px; width: 420px; height: 520px; }
+  .lrm-tools { display: inline-flex; margin-left: 8px; }
+  .ss-window__tab-label { flex: 1; min-width: 0; }
+  .lrm-tab { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .lrm-tab__title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .lrm-tab__x { flex: none; width: 12px; height: 12px; color: #7a7a82; stroke-width: 2.2; }
+  /* Window 2: the article is the newest tab, active */
+  .lrm-w2 .ss-window__tab[data-active] { background: transparent; color: var(--ss-text-faint); }
+  .lrm-w2 .ss-window__tab:last-child { background: var(--ss-chrome); color: var(--ss-text-strong); }
+  .lrm-w2 .ss-window__tab:last-child .ss-window__favicon { background: var(--ss-accent); }
+
+  .lrm-page { padding: 26px 28px; }
+  .lrm-page__title { color: var(--lr-ink); font-size: 22px; font-weight: 650; letter-spacing: -0.02em; padding-bottom: 14px; border-bottom: 1px solid var(--lr-line); }
+  .lrm-link { display: grid; gap: 8px; justify-items: start; padding: 14px 0; border-bottom: 1px solid #f0f0f3; }
+  .lrm-link__title { color: #1a56c9; font-size: 16px; font-weight: 500; line-height: 1.3; white-space: nowrap; }
+  /* A placeholder sits in a real row's 21px line box, so both rows keep the same air */
+  .lrm-link__line { display: flex; align-items: center; height: 21px; }
+  .lrm-link[data-hot] .lrm-link__title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  .lrm-article { display: grid; gap: 12px; padding: 28px 30px; justify-items: start; }
+  /* Window 2 shows 328px before the edge: the title wraps inside it */
+  .lrm-article__title { display: block; max-width: 260px; color: var(--lr-ink); font-size: 28px; font-weight: 650; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 8px; }
+}
