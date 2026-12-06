@@ -20,6 +20,11 @@ import './store.css'
 // welcome.h1, welcome.lead, step3.title, step3.body); page text comes from
 // linkrelay-shared/copy.json. Film one still with --select '#<stage id> .ss-fit'.
 
+// Load the web font before any stage mounts. A stage resolves its cursor from
+// the first layout; a title that wraps only once Inter is in (French) would
+// otherwise leave the cursor above the link it clicks.
+await document.fonts.load('600 16px Inter')
+
 /** The first sentence of a product string (welcome.lead has two). */
 const firstSentence = (s: string) => s.match(/^.+?(?:[.!?](?=\s|$)|[。！？])/u)?.[0] ?? s
 
@@ -34,15 +39,20 @@ function Sentences({ text }: { text: string }) {
 function FitLine({ className, children }: { className: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-    el.style.fontSize = ''
-    if (el.scrollWidth > el.clientWidth) {
-      const px = parseFloat(getComputedStyle(el).fontSize)
-      el.style.fontSize = `${Math.floor(px * (el.clientWidth / el.scrollWidth) * 2) / 2}px`
+    const fit = () => {
+      const el = ref.current
+      if (!el) return
+      el.style.fontSize = ''
+      if (el.scrollWidth > el.clientWidth) {
+        const px = parseFloat(getComputedStyle(el).fontSize)
+        el.style.fontSize = `${Math.floor(px * (el.clientWidth / el.scrollWidth) * 2) / 2}px`
+      }
     }
+    fit()
+    // Measure again once the web font is in: a fallback face measures narrower
+    document.fonts.ready.then(fit)
   })
-  return <div ref={ref} className={className} style={{ whiteSpace: 'nowrap' }}>{children}</div>
+  return <div ref={ref} className={className} style={{ whiteSpace: 'nowrap', minWidth: 0 }}>{children}</div>
 }
 
 /** A tab title with Chrome's close button at the tab's right end. */
@@ -77,7 +87,7 @@ function ReadingList({ words, children }: { words: boolean; children?: ReactNode
   return (
     <div className="lrs-page">
       <div className="lrs-page__head">
-        <Text className="lrs-page__title">{copy('page.reading')}</Text>
+        <Text className="lrs-page__title" wrap>{copy('page.reading')}</Text>
         <Bar w={132} h={7} r={3.5} tone={2} />
       </div>
       <div className="lrs-links">
@@ -157,7 +167,7 @@ function Overview() {
           >
             <article className="lrs-article">
               <Bar w={88} h={7} r={3.5} tone={3} />
-              <Text className="lrs-article__title">{ARTICLE}</Text>
+              <Text className="lrs-article__title" wrap>{ARTICLE}</Text>
               <div className="lrs-article__by">
                 <Bar w={22} h={22} r={11} tone={2} />
                 <Bar w={120} h={7} r={3.5} tone={2} />
@@ -282,7 +292,7 @@ function SiteLists() {
             toolbar={<Tools badge={false} open={false} />}
           >
             <SettingsPage current="nav.lists">
-              <SitesCard mode="allowlist" blocked={['mail.example.com']} allowed={['northwind.blog', 'en.wikipedia.org']} />
+              <SitesCard mode="allowlist" blocked={['mail.example.com']} allowed={['northwind.blog']} />
             </SettingsPage>
           </Window>
         </>

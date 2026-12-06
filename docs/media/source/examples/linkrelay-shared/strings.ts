@@ -99,14 +99,30 @@ export function makeStr(t: T): Str {
 type Scope = { lang: string; t: T; str: Str; copy: (key: string) => string }
 
 const COPY = copy as Record<string, Record<string, string>>
-const english: Scope = { lang: 'en', t: createTranslator('en') as T, str: STR, copy: (k) => COPY[k]?.en ?? k }
-const Ctx = createContext<Scope>(english)
+
+// ?stress=1 makes every string 40% longer, so scripts/check-text.mjs can prove it catches spills
+const STRESS = typeof location !== 'undefined' && new URLSearchParams(location.search).get('stress') === '1'
+const pad = (s: string) => (STRESS ? `${s} ${s.slice(0, Math.ceil(s.length * 0.4))}` : s)
+
+function translator(lang: string): T {
+  const base = createTranslator(lang) as T
+  if (!STRESS) return base
+  const t = ((key: string, params?: Record<string, string | number>) => pad(base(key, params))) as T
+  t.count = (key, n, params) => pad(base.count(key, n, params))
+  t.locale = base.locale
+  return t
+}
+
+function scope(lang: string, str?: Str): Scope {
+  const t = translator(lang)
+  return { lang, t, str: str ?? makeStr(t), copy: (k) => pad(COPY[k]?.[lang] ?? COPY[k]?.en ?? k) }
+}
+
+const Ctx = createContext<Scope>(scope('en', STRESS ? undefined : STR))
 
 /** Render children in one language; sets lang= so CJK text picks the right glyphs. */
 export function LangScope({ lang, children }: { lang: string; children: ReactNode }) {
-  const t = createTranslator(lang) as T
-  const value: Scope = { lang, t, str: makeStr(t), copy: (k) => COPY[k]?.[lang] ?? COPY[k]?.en ?? k }
-  return createElement(Ctx.Provider, { value }, createElement('div', { lang, style: { display: 'contents' } }, children))
+  return createElement(Ctx.Provider, { value: scope(lang) }, createElement('div', { lang, style: { display: 'contents' } }, children))
 }
 
 export const useT = () => useContext(Ctx).t
