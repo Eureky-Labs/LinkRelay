@@ -7,7 +7,7 @@ import {
 } from './lib/page.js';
 import { icon, decorateIcons } from './lib/icons.js';
 import { ICON_COLORS, toolbarMarkPath } from './lib/appearance.js';
-import { IS_FIREFOX, applyIconColor as showIconColor, loadIconColor } from './lib/page.js';
+import { IS_FIREFOX, IS_MAC, applyIconColor as showIconColor, loadIconColor } from './lib/page.js';
 import { menuPermission } from './lib/permissions.js';
 
 const BROAD_ORIGINS = ['http://*/*', 'https://*/*'];
@@ -324,6 +324,7 @@ function bind() {
 async function main() {
   // Firefox asks for no menu permission (it is held from install); say so.
   if (IS_FIREFOX) document.querySelector('[data-i18n="menu.note"]')?.setAttribute('data-i18n', 'menu.noteFirefox');
+  if (IS_MAC) $('quick-click-label').setAttribute('data-i18n', 'keys.quickClickMac');
   bind();
   try {
     ({ iconColor, iconStyle } = await loadIconColor());

@@ -10,6 +10,8 @@ export const $ = (id) => document.getElementById(id);
 
 /** True in the Firefox build (its extension pages are served from moz-extension:). */
 export const IS_FIREFOX = globalThis.location?.protocol === 'moz-extension:';
+/** macOS: key names follow the Mac keyboard (⌥ Option instead of Alt). */
+export const IS_MAC = /mac/i.test(globalThis.navigator?.userAgentData?.platform || globalThis.navigator?.platform || '');
 
 export async function send(type, payload = {}) {
   try {
