@@ -7,13 +7,14 @@
     --g: 64px;
     overflow: hidden;
     border-radius: 0;
-    /* The small tile's ground: the mark's blue with LinkRelay's grid in white */
-    background-color: #2a5fdc;
+    /* A step lighter than the small tile's blue, lightest behind the mark (#346de9 → #1d4ac0)
+       stands off the ground; LinkRelay's grid in white */
+    background-color: #4a80f0;
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-      radial-gradient(90% 120% at 80% 0%, #3d78f0 0%, transparent 60%),
-      linear-gradient(160deg, #346de9 0%, #2556d2 55%, #1d4ac0 100%);
+      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      radial-gradient(55% 95% at 12% 50%, #6a9bf7 0%, transparent 70%),
+      linear-gradient(160deg, #4f84f1 0%, #4a80f0 50%, #3f74e8 100%);
     background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
     background-position: -1px -1px, -1px -1px, 0 0, 0 0;
   }
