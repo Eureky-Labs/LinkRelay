@@ -9,9 +9,12 @@ FUNKTIONEN
 • Du kannst Fenster benennen, damit sie sich leicht unterscheiden lassen.
 • Mit einem Klick auf „Alle pausieren“ öffnen sich Links für eine Weile wieder ganz normal.
 • Listen erlaubter und blockierter Websites, falls nur einige Websites Links weiterleiten sollen.
+• Bestimmte Links immer im anderen Fenster öffnen, ohne eine Weiterleitung zu starten: Trage Websites wie google.com/maps ein, dann öffnen sich Links dorthin von jeder Seite aus im anderen Fenster. Oder trage Websites ein, auf denen jeder Link dorthin gehen soll.
+• Alt+Shift+Klick (⌥ Wahltaste+⇧ Shift+Klick auf dem Mac) öffnet einen einzelnen Link im anderen Fenster.
+• Auch Links in eingebetteten Seiten (iframes) werden weitergeleitet, auf Websites, auf die LinkRelay zugreifen kann.
 • Das Symbol in der Symbolleiste zeigt ON, wenn Links aus dem aktuellen Tab weitergeleitet werden.
 • Strg-/Cmd-Klick, Mittelklick und Rechtsklick funktionieren weiterhin wie gewohnt.
-• Optionaler Eintrag im Kontextmenü: „Link im Weiterleitungsfenster öffnen“.
+• Optionaler Eintrag im Kontextmenü: „Link im Weiterleitungsfenster öffnen“. Er funktioniert auch ohne Weiterleitung.
 • In 12 Sprachen verfügbar: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
 
 SO FUNKTIONIERT ES

@@ -9,9 +9,12 @@ COSA FA
 • Permette di dare un nome alle finestre per distinguerle facilmente.
 • Con un clic su «Pausa totale» i link si aprono normalmente per un po’.
 • Elenchi di siti consentiti e bloccati, per quando solo alcuni siti devono inviare i link.
+• Apri sempre alcuni link nell’altra finestra, senza avviare un percorso: elenca siti come google.com/maps e i link a quei siti si aprono lì da qualsiasi pagina. Oppure elenca i siti in cui ogni link deve aprirsi lì.
+• Alt+Shift+clic (⌥ Opzione+⇧ Shift+clic su un Mac) invia un singolo link all’altra finestra.
+• Vengono inviati anche i link all’interno di pagine incorporate (iframe), sui siti a cui LinkRelay può accedere.
 • L’icona nella barra degli strumenti mostra ON quando i link della scheda corrente vengono inviati.
 • Ctrl-clic, Cmd-clic, clic con il pulsante centrale e clic destro continuano a funzionare come al solito.
-• Voce facoltativa del menu contestuale: «Apri il link nella finestra del percorso».
+• Voce facoltativa del menu contestuale: «Apri il link nella finestra del percorso». Funziona anche senza un percorso.
 • Disponibile in 12 lingue: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
 
 COME SI USA

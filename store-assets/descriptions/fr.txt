@@ -9,9 +9,12 @@ FONCTIONNALITÉS
 • Permet de nommer les fenêtres pour les distinguer facilement.
 • « Tout suspendre » d’un seul clic, pour que les liens s’ouvrent normalement pendant un moment.
 • Listes de sites autorisés et bloqués, pour que seuls certains sites envoient des liens.
+• Ouvrez toujours certains liens dans l’autre fenêtre, sans démarrer de redirection : ajoutez des sites comme google.com/maps, et les liens vers ces sites s’y ouvrent depuis n’importe quelle page. Ou ajoutez les sites dont chaque lien doit s’y ouvrir.
+• Alt+Shift+clic (⌥ Option+⇧ Shift+clic sur un Mac) envoie un seul lien vers l’autre fenêtre.
+• Les liens situés dans des pages intégrées (iframes) sont aussi envoyés, sur les sites auxquels LinkRelay peut accéder.
 • L’icône de la barre d’outils affiche ON lorsque les liens de l’onglet actuel sont envoyés.
 • Ctrl+clic, Cmd+clic, clic central et clic droit fonctionnent comme d’habitude.
-• Élément facultatif du menu contextuel : « Ouvrir le lien dans la fenêtre de la redirection ».
+• Élément facultatif du menu contextuel : « Ouvrir le lien dans la fenêtre de la redirection ». Il fonctionne aussi sans redirection.
 • Disponible en 12 langues : English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
 
 COMMENT L’UTILISER

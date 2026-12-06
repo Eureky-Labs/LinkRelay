@@ -9,9 +9,12 @@ FUNGSINYA
 • Memungkinkan Anda memberi nama jendela agar mudah dibedakan.
 • Jeda semua dengan satu klik saat tautan perlu terbuka seperti biasa untuk sementara.
 • Daftar situs yang diizinkan dan diblokir, untuk saat hanya sebagian situs yang boleh mengirim tautan.
+• Selalu buka sebagian tautan di jendela lain tanpa memulai rute: daftarkan situs seperti google.com/maps, lalu tautan ke situs itu dibuka di sana dari halaman mana pun. Atau daftarkan situs yang setiap tautannya harus dibuka di sana.
+• Alt+Shift+klik (⌥ Option+⇧ Shift+klik di Mac) mengirim satu tautan ke jendela lain.
+• Tautan di dalam halaman tersemat (iframe) juga dikirim, di situs yang dapat diakses LinkRelay.
 • Ikon toolbar menampilkan ON saat tautan dari tab saat ini sedang dikirim.
 • Ctrl+klik, Cmd+klik, klik tengah, dan klik kanan tetap berfungsi seperti biasa.
-• Item menu klik kanan opsional: "Buka tautan di jendela rute".
+• Item menu klik kanan opsional: "Buka tautan di jendela rute". Item ini juga berfungsi tanpa rute.
 • Tersedia dalam 12 bahasa: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
 
 CARA MENGGUNAKAN

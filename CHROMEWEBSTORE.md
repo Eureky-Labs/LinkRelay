@@ -50,9 +50,12 @@ WHAT IT DOES
 • Lets you name windows so they are easy to tell apart.
 • Pause everything with one click when links should open normally for a while.
 • Allowed and blocked site lists, for when only some sites should send links.
+• Always open some links in the other window, without starting a route: list sites such as google.com/maps, and links to them open there from any page. Or list sites where every link should go there.
+• Alt+Shift-click (Option+Shift-click on a Mac) sends a single link to the other window.
+• Links inside embedded pages (iframes) are sent too, on sites LinkRelay can access.
 • The toolbar icon shows ON when links from the current tab are being sent.
 • Ctrl-click, Cmd-click, middle-click and right-click keep working as usual.
-• Optional right-click menu item: "Open link in the route's window".
+• Optional right-click menu item: "Open link in the route's window". It works without a route too.
 • Available in 12 languages: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
 
 HOW TO USE IT

@@ -9,9 +9,12 @@ QUÉ HACE
 • Permite poner nombre a las ventanas para distinguirlas con facilidad.
 • Con un clic en «Pausar todo», los enlaces se abren con normalidad durante un rato.
 • Listas de sitios permitidos y bloqueados, para cuando solo algunos sitios deban enviar enlaces.
+• Abre siempre algunos enlaces en la otra ventana, sin iniciar una ruta: agrega sitios como google.com/maps y los enlaces a ellos se abren allí desde cualquier página. O agrega sitios donde todos los enlaces deban ir allí.
+• Alt+Shift+clic (⌥ Opción+⇧ Shift+clic en un Mac) envía un solo enlace a la otra ventana.
+• También se envían los enlaces dentro de páginas incrustadas (iframes), en los sitios a los que LinkRelay puede acceder.
 • El icono de la barra de herramientas muestra ON cuando se envían los enlaces de la pestaña actual.
 • Ctrl+clic, Cmd+clic, clic central y clic derecho siguen funcionando como siempre.
-• Elemento opcional del menú contextual: «Abrir enlace en la ventana de la ruta».
+• Elemento opcional del menú contextual: «Abrir enlace en la ventana de la ruta». También funciona sin una ruta.
 • Disponible en 12 idiomas: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
 
 CÓMO USARLO
