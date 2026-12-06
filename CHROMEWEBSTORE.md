@@ -195,7 +195,7 @@ The same zip can be submitted at https://partner.microsoft.com/dashboard/microso
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 1.0.1 | 2026-12-06 | New icon: the arc mark, in all six colours and both styles. Five store screenshots (three new) in all 12 languages, a new promo tile and a marquee tile. Links inside iframes (embedded pages) are routed too, where LinkRelay has access to the iframe's site. New: "Always open in the other window" lists (links to listed sites, every link on listed sites), Alt+Shift+click for one link, and the right-click item now works without a route (it then uses the other window). | Not submitted yet |
+| 1.0.1 | 2026-12-06 | New icon: the arc mark, in all six colours and both styles. Five store screenshots (three new) in all 12 languages, a new promo tile and a marquee tile. Links inside iframes (embedded pages) are routed too, where LinkRelay has access to the iframe's site. New: "Always open in the other window" lists (links to listed sites, every link on listed sites), Alt+Shift+click for one link, and the right-click item now works without a route (it then uses the other window). | Submitted for review 2026-12-06 (auto-publish on approval) |
 | 1.0.0 | 2026-11-29 | First release: route link clicks from a tab or a whole window to another window; new or reused tab; site lists; window names; right-click menu; 12 interface languages. | Submitted 2026-12-03; live on the Chrome Web Store 2026-12-04: https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj |
 
 ## Rejection history
