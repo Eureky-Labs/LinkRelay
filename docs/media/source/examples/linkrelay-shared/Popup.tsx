@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Check, CircleHelp, Pause, Plus, Settings } from 'lucide-react'
+import { useStr } from './strings'
 import './look.css'
 
 // LinkRelay's real popup, rebuilt from linkrelay/popup.html and ui.css as
@@ -10,31 +11,8 @@ import './look.css'
 export const TILE = new URL('./assets/tile.svg', import.meta.url).href
 export const TOOLBAR_ICON = new URL('./assets/toolbar-tile.svg', import.meta.url).href
 
-/** English UI strings, verbatim from linkrelay/lib/locales/en.js */
-export const STR = {
-  app: 'LinkRelay',
-  pauseAll: 'Pause all',
-  offTitle: 'Off for this tab',
-  offBody: 'Pick a window below, then press Start sending links.',
-  onTitle: (w: string) => `On: links go to ${w}`,
-  onBody: 'Click a link on this page and it opens there.',
-  scopeTab: 'This tab',
-  scopeWindow: 'Whole window',
-  destLegend: 'Open them in',
-  newWindow: 'New window',
-  start: 'Start sending links',
-  summaryTo: 'Links open in',
-  on: 'On',
-  howNewTab: 'New tab for each link, switches to it',
-  turnOff: 'Turn off',
-  change: 'Change',
-  remove: 'Remove',
-  settings: 'Settings',
-  guide: 'How it works',
-  window: (n: number) => `Window ${n}`,
-  tabs: (n: number) => (n === 1 ? '1 tab' : `${n} tabs`),
-  lastUsed: 'last used',
-}
+/** English UI strings for the films; store shots use useStr() inside a LangScope. */
+export { STR } from './strings'
 
 /** The extension's toolbar button, with the green ON badge Chrome draws. */
 export function ToolbarIcon({ badge = false, open = false, target = 'lr-icon', style }: { badge?: boolean; open?: boolean; target?: string; style?: CSSProperties }) {
@@ -48,6 +26,7 @@ export function ToolbarIcon({ badge = false, open = false, target = 'lr-icon', s
 
 /** The popup surface: header, content, footer. 360px wide like the real one. */
 export function Popup({ children, className, style, paused = false }: { children: ReactNode; className?: string; style?: CSSProperties; paused?: boolean }) {
+  const STR = useStr()
   return (
     <div className={`lr-popup${className ? ` ${className}` : ''}`} style={style}>
       <div className="lr-top">
@@ -81,6 +60,7 @@ export function StateCard({ tone, title, body }: { tone: 'off' | 'on'; title: Re
 
 /** "This tab / Whole window"; value 0 or 1, the pill slides. */
 export function Scope({ value = 0 }: { value?: 0 | 1 }) {
+  const STR = useStr()
   return (
     <div className="lr-seg" data-value={value}>
       <span data-on={value === 0 || undefined} data-target="lr-scope-tab" data-cursor="pointer">{STR.scopeTab}</span>
@@ -91,11 +71,12 @@ export function Scope({ value = 0 }: { value?: 0 | 1 }) {
 
 /** One destination window card. data-target is `lr-dest-<n>`. */
 export function Dest({ n, alias, meta, selected = false }: { n: number; alias?: string; meta: string; selected?: boolean }) {
+  const STR = useStr()
   return (
     <div className="lr-dest" data-selected={selected || undefined} data-target={`lr-dest-${n}`} data-cursor="pointer">
       <span className="lr-dest__glyph">{n}</span>
       <span>
-        <span className="lr-dest__name">{alias ? `${STR.window(n)} “${alias}”` : STR.window(n)}</span>
+        <span className="lr-dest__name">{alias ? STR.withAlias(STR.window(n), alias) : STR.window(n)}</span>
         <span className="lr-dest__meta">{meta}</span>
       </span>
       <span className="lr-dest__tick"><Check /></span>
@@ -104,6 +85,7 @@ export function Dest({ n, alias, meta, selected = false }: { n: number; alias?: 
 }
 
 export function NewWindowDest() {
+  const STR = useStr()
   return (
     <div className="lr-dest lr-dest--new">
       <span className="lr-dest__glyph"><Plus /></span>
@@ -113,19 +95,21 @@ export function NewWindowDest() {
 }
 
 /** The route form: legend, destination cards, New window, the primary button. */
-export function RouteForm({ children, start = STR.start, newWindow = true }: { children: ReactNode; start?: ReactNode; newWindow?: boolean }) {
+export function RouteForm({ children, start, newWindow = true }: { children: ReactNode; start?: ReactNode; newWindow?: boolean }) {
+  const STR = useStr()
   return (
     <div className="lr-panel">
       <span className="lr-label">{STR.destLegend}</span>
       <div className="lr-dests">{children}</div>
       {newWindow && <NewWindowDest />}
-      <span className="lr-btn lr-btn--primary" data-target="lr-start" data-cursor="pointer">{start}</span>
+      <span className="lr-btn lr-btn--primary" data-target="lr-start" data-cursor="pointer">{start ?? STR.start}</span>
     </div>
   )
 }
 
 /** The summary panel shown once a route exists. */
-export function Summary({ dest, how = STR.howNewTab }: { dest: ReactNode; how?: ReactNode }) {
+export function Summary({ dest, how }: { dest: ReactNode; how?: ReactNode }) {
+  const STR = useStr()
   return (
     <div className="lr-panel">
       <div className="lr-panel__head">
@@ -134,7 +118,7 @@ export function Summary({ dest, how = STR.howNewTab }: { dest: ReactNode; how?: 
       </div>
       <div>
         <p className="lr-summary__dest">{dest}</p>
-        <p className="lr-summary__how">{how}</p>
+        <p className="lr-summary__how">{how ?? STR.howNewTab}</p>
       </div>
       <div className="lr-row">
         <span className="lr-btn">{STR.turnOff}</span>

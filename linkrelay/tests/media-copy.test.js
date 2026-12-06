@@ -1,0 +1,50 @@
+// The store screenshots are React scenes in docs/media/source. Their UI text
+// comes from lib/locales through createTranslator, and the rest (page titles,
+// headlines) from one copy.json. These checks keep both complete in every
+// language, so no screenshot falls back to English or shows a raw key.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { LOCALES } from '../lib/i18n.js';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const SHARED = path.join(ROOT, 'docs/media/source/examples/linkrelay-shared');
+const SCENES = ['linkrelay-shared', 'lr-store', 'lr-marquee'].map((d) => path.join(ROOT, 'docs/media/source/examples', d));
+
+const dictionaries = Object.fromEntries(
+  await Promise.all(LOCALES.map(async (code) => [code, (await import(`../lib/locales/${code}.js`)).default]))
+);
+
+test('scene copy has every locale', () => {
+  const copy = JSON.parse(readFileSync(path.join(SHARED, 'copy.json'), 'utf8'));
+  assert.ok(Object.keys(copy).length > 0);
+  for (const [key, entry] of Object.entries(copy)) {
+    assert.deepEqual(Object.keys(entry).sort(), [...LOCALES].sort(), key);
+    for (const [code, text] of Object.entries(entry)) assert.ok(typeof text === 'string' && text.trim(), `${key} ${code}`);
+  }
+});
+
+test('locale keys the scenes use exist in every locale', () => {
+  const keys = new Set();
+  for (const dir of SCENES.filter(existsSync))
+    for (const f of readdirSync(dir).filter((n) => /\.tsx?$/.test(n))) {
+      const src = readFileSync(path.join(dir, f), 'utf8');
+      for (const [, k] of src.matchAll(/\bt\(\s*'([a-z][\w.]*)'/g)) keys.add(k);
+      for (const [, k] of src.matchAll(/\bt\.count\(\s*'([a-z][\w.]*)'/g)) keys.add(`${k}.other`);
+    }
+  assert.ok(keys.size > 0, 'no t() calls found');
+  for (const k of keys) for (const code of LOCALES) assert.ok(Object.hasOwn(dictionaries[code], k), `${code} lacks ${k}`);
+});
+
+test('sceneLang falls back to English', async () => {
+  const { sceneLang, LANGS, dirName } = await import(path.join(SHARED, 'lang.mjs'));
+  assert.deepEqual(LANGS, [...LOCALES]);
+  assert.equal(sceneLang('?lang=ja'), 'ja');
+  assert.equal(sceneLang('?capture=lr-store&lang=pt-BR'), 'pt-BR');
+  assert.equal(sceneLang(''), 'en');
+  assert.equal(sceneLang('?lang=xx'), 'en');
+  assert.equal(dirName('zh-TW'), 'zh_TW');
+  assert.equal(dirName('ja'), 'ja');
+});

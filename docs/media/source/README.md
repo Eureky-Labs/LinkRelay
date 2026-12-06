@@ -18,7 +18,7 @@ Each scene folder has a `REHEARSAL.md` with its design decisions and known compr
 ## Re-rendering
 
 1. Get a copy of Stageshow (`npx skills add benjitaylor/skills --skill stageshow`, or clone the repository), then run `npm install` in its `stageshow/` folder. Node 20.19 or later and Google Chrome are needed.
-2. Copy `examples/*` from here into Stageshow's `examples/`, and `scripts/record.mjs` into its `scripts/`.
+2. Copy `examples/*` from here into Stageshow's `examples/`, and `scripts/*` into its `scripts/`. Then copy `linkrelay/lib/i18n.js` and the `linkrelay/lib/locales/` folder into Stageshow's `examples/linkrelay-shared/lib/`: the store scenes translate through the extension's own strings.
 3. Start the preview with `npm run dev`. Restart it after adding example folders.
 4. Stills, filmed at 2x:
    ```sh
