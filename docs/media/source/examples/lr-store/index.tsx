@@ -1,7 +1,9 @@
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { EllipsisVertical, Puzzle, X } from 'lucide-react'
 import { Bar, Connector, Stage, Text, Window } from '../../kit'
-import { Dest, Popup, RouteForm, Scope, StateCard, STR, Summary, ToolbarIcon } from '../linkrelay-shared/Popup'
+import { Dest, Popup, RouteForm, Scope, StateCard, Summary, ToolbarIcon } from '../linkrelay-shared/Popup'
+import { LangScope, useCopy, useStr, useT } from '../linkrelay-shared/strings'
+import { sceneLang } from '../linkrelay-shared/lang.mjs'
 import './store.css'
 
 // Two Chrome Web Store screenshots, 1280 × 800 each, full bleed.
@@ -13,11 +15,27 @@ import './store.css'
 // 2. Setup: the popup's first screen as the hero, over the page it belongs
 //    to, copy in the left column.
 //
-// Copy is the product's own (lib/locales/en.js: welcome.h1, welcome.lead,
-// step3.title, step3.body); window names are welcome.mock.from / .to.
-// Film one still with --select '#lrs-overview .ss-fit' or '#lrs-setup .ss-fit'.
+// Copy is the product's own, in the language of ?lang= (lib/locales:
+// welcome.h1, welcome.lead, step3.title, step3.body); page text comes from
+// linkrelay-shared/copy.json. Film one still with --select '#<stage id> .ss-fit'.
 
-const ARTICLE = 'How tide tables are made'
+/** The first sentence of a product string (welcome.lead has two). */
+const firstSentence = (s: string) => s.match(/^.+?(?:[.!?](?=\s|$)|[。！？])/u)?.[0] ?? s
+
+/** One line that shrinks its font to fit its box, for languages that run long. */
+function FitLine({ className, children }: { className: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.fontSize = ''
+    if (el.scrollWidth > el.clientWidth) {
+      const px = parseFloat(getComputedStyle(el).fontSize)
+      el.style.fontSize = `${Math.floor(px * (el.clientWidth / el.scrollWidth) * 2) / 2}px`
+    }
+  })
+  return <div ref={ref} className={className} style={{ whiteSpace: 'nowrap' }}>{children}</div>
+}
 
 /** A tab title with Chrome's close button at the tab's right end. */
 const tab = (title: string) => (
@@ -37,10 +55,12 @@ function Tools({ badge, open }: { badge: boolean; open: boolean }) {
 
 /** The page links are clicked on: a reading list. `words` keeps real titles, else link-blue bars. */
 function ReadingList({ words, children }: { words: boolean; children?: ReactNode }) {
+  const copy = useCopy()
+  const ARTICLE = copy('page.tides')
   const rows: { title?: string; w: number; meta: number }[] = [
-    { title: 'A field guide to city birds', w: 180, meta: 92 },
+    { title: copy('page.birds'), w: 180, meta: 92 },
     { title: ARTICLE, w: 168, meta: 74 },
-    { title: 'Why old bridges hum', w: 150, meta: 86 },
+    { title: copy('page.bridges'), w: 150, meta: 86 },
     { w: 172, meta: 64 },
     { w: 136, meta: 80 },
     { w: 158, meta: 70 },
@@ -49,7 +69,7 @@ function ReadingList({ words, children }: { words: boolean; children?: ReactNode
   return (
     <div className="lrs-page">
       <div className="lrs-page__head">
-        <Text className="lrs-page__title">Saturday reading</Text>
+        <Text className="lrs-page__title">{copy('page.reading')}</Text>
         <Bar w={132} h={7} r={3.5} tone={2} />
       </div>
       <div className="lrs-links">
@@ -70,13 +90,17 @@ function ReadingList({ words, children }: { words: boolean; children?: ReactNode
 }
 
 function Overview() {
+  const t = useT()
+  const STR = useStr()
+  const copy = useCopy()
+  const ARTICLE = copy('page.tides')
   return (
     <Stage width={1280} height={800} className="lr lrs lrs-ov" cursor={{ at: { at: 'lrs-clicked', x: 0.62, y: 0.7 }, kind: 'hand', style: 'large' }}>
       {(_s, rect) => (
         <>
           <div className="lrs-copy">
-            <div className="lrs-h">Open links in another browser window</div>
-            <div className="lrs-sub">Click a link in one window and it opens in the window you pick.</div>
+            <FitLine className="lrs-h">{t('welcome.h1')}</FitLine>
+            <FitLine className="lrs-sub">{firstSentence(t('welcome.lead'))}</FitLine>
           </div>
 
           {/* Window 1: where you click. Front, the popup open under its icon */}
@@ -86,7 +110,7 @@ function Overview() {
           </div>
           <Window
             className="lrs-w1"
-            tabs={[tab('Saturday reading'), tab('Project notes')]}
+            tabs={[tab(copy('page.reading')), tab(copy('page.notes'))]}
             url="northwind.blog/reading"
             urlShape="pill"
             nav
@@ -117,7 +141,7 @@ function Overview() {
           </div>
           <Window
             className="lrs-w2"
-            tabs={[tab('Project plan'), tab('Calendar'), tab(ARTICLE)]}
+            tabs={[tab(copy('page.plan')), tab(copy('page.calendar')), tab(ARTICLE)]}
             url={`northwind.blog/tide-tables`}
             urlShape="pill"
             nav
@@ -151,19 +175,22 @@ function Overview() {
 }
 
 function Setup() {
+  const t = useT()
+  const STR = useStr()
+  const copy = useCopy()
   return (
     <Stage width={1280} height={800} className="lr lrs lrs-su" hover={['lr-start']} cursor={{ at: { at: 'lr-start', x: 0.8, y: 0.62 }, style: 'large' }}>
       {() => (
         <>
           <div className="lrs-copy lrs-copy--side">
-            <div className="lrs-h">Pick a window and start</div>
-            <div className="lrs-sub">Choose where links should open and press Start sending links.</div>
+            <div className="lrs-h">{t('step3.title')}</div>
+            <div className="lrs-sub">{t('step3.body')}</div>
           </div>
           {/* The window, chrome and all: inset top and right, off the bottom */}
           <div className="lrs-zoom">
             <Window
               className="lrs-w1 lrs-w1--su"
-              tabs={[tab('Saturday reading'), tab('Project notes')]}
+              tabs={[tab(copy('page.reading')), tab(copy('page.notes'))]}
               url="northwind.blog/reading"
               urlShape="pill"
               nav
@@ -187,10 +214,11 @@ function Setup() {
 }
 
 export default function LinkRelayStore() {
+  const lang = sceneLang(location.search)
   return (
     <div className="lrs-set">
-      <div id="lrs-overview"><Overview /></div>
-      <div id="lrs-setup"><Setup /></div>
+      <div id="lrs-overview"><LangScope lang={lang}><Overview /></LangScope></div>
+      <div id="lrs-setup"><LangScope lang={lang}><Setup /></LangScope></div>
     </div>
   )
 }
