@@ -20,10 +20,10 @@ import './store.css'
 // welcome.h1, welcome.lead, step3.title, step3.body); page text comes from
 // linkrelay-shared/copy.json. Film one still with --select '#<stage id> .ss-fit'.
 
-// Load the web font before any stage mounts. A stage resolves its cursor from
+// Load the web font (Latin, accented Latin and Cyrillic) before any stage mounts. A stage resolves its cursor from
 // the first layout; a title that wraps only once Inter is in (French) would
 // otherwise leave the cursor above the link it clicks.
-await document.fonts.load('600 16px Inter')
+await Promise.all(['Aa', 'Āā', 'Аа'].map((sample) => document.fonts.load('600 16px Inter', sample)))
 
 /** The first sentence of a product string (welcome.lead has two). */
 const firstSentence = (s: string) => s.match(/^.+?(?:[.!?](?=\s|$)|[。！？])/u)?.[0] ?? s

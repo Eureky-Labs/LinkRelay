@@ -13,6 +13,25 @@
   font-display: block;
 }
 
+/* The extension's other two subsets, with its unicode-ranges: accented Latin
+   beyond Latin-1, and Cyrillic for the Russian screenshots. Latin text keeps
+   the face above, so the films don't change. */
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/inter-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/inter-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 .lr .ss-stage {
   /* LinkRelay raw tokens (light) */
   --lr-bg: #f2f2f4;
@@ -378,9 +397,10 @@
 }
 
 /* ------------------------------------------------------------ settings page */
-/* From linkrelay/ui.css: .pagebar, .settings__layout, .settings__nav, .card, .lists, .list, .facts */
+/* From linkrelay/ui.css: .pagebar, .settings__layout, .settings__nav, .card, .lists, .list, .facts.
+   lr-opt-page / lr-opt-list: lr-demo already has its own .lr-page and .lr-list */
 
-.lr .lr-page {
+.lr .lr-opt-page {
   min-height: 100%;
   color: var(--lr-ink);
   font: 400 14px/1.5 var(--ss-font);
@@ -391,8 +411,8 @@
   background-size: 24px 24px;
   background-position: -1px -1px;
 }
-.lr .lr-page p, .lr .lr-page h2, .lr .lr-page h3, .lr .lr-page ul { margin: 0; }
-.lr .lr-page h2, .lr .lr-page h3 { font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.lr .lr-opt-page p, .lr .lr-opt-page h2, .lr .lr-opt-page h3, .lr .lr-opt-page ul { margin: 0; }
+.lr .lr-opt-page h2, .lr .lr-opt-page h3 { font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
 .lr .lr-pagebar {
   display: flex;
   align-items: center;
@@ -445,10 +465,10 @@
   background: var(--lr-surface);
   box-shadow: var(--lr-shadow-xs);
 }
-.lr .lr-list { display: grid; gap: 8px; padding: 0; list-style: none; }
-.lr .lr-list > li { display: flex; align-items: center; gap: 10px 14px; padding: 10px 14px; border-radius: 14px; background: var(--lr-surface-2); }
-.lr .lr-list code { flex: 1 1 auto; min-width: 0; font: 500 13px/1.4 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
-.lr .lr-list .lr-btn { min-height: 28px; }
+.lr .lr-opt-list { display: grid; gap: 8px; padding: 0; list-style: none; }
+.lr .lr-opt-list > li { display: flex; align-items: center; gap: 10px 14px; padding: 10px 14px; border-radius: 14px; background: var(--lr-surface-2); }
+.lr .lr-opt-list code { flex: 1 1 auto; min-width: 0; font: 500 13px/1.4 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+.lr .lr-opt-list .lr-btn { min-height: 28px; }
 .lr .lr-facts { display: grid; gap: 12px; padding: 0; list-style: none; }
 .lr .lr-facts li { position: relative; padding-left: 32px; text-wrap: balance; word-break: auto-phrase; }
 .lr .lr-facts li:is(:lang(zh), :lang(ko)) { word-break: keep-all; }

@@ -58,3 +58,26 @@ test('sceneLang falls back to English', async () => {
   assert.equal(dirName('zh-TW'), 'zh_TW');
   assert.equal(dirName('ja'), 'ja');
 });
+
+test('scene copy uses the product\'s own terms', () => {
+  const copy = JSON.parse(readFileSync(path.join(SHARED, 'copy.json'), 'utf8'));
+  // pt-BR calls a tab "guia" ("{n} guias"), never "aba"
+  assert.match(dictionaries['pt-BR']['tabs.other'], /guias/);
+  assert.match(copy['shot3.sub']['pt-BR'], /\bguia\b/i);
+  assert.doesNotMatch(copy['shot3.sub']['pt-BR'], /\baba\b/i);
+  // The menu shot's line names the window the way the menu item beside it does
+  for (const [code, phrase] of [['zh-TW', '轉送的視窗'], ['zh-CN', '转发的窗口']]) {
+    assert.ok(dictionaries[code]['menu.openLink'].includes(phrase), code);
+    assert.ok(copy['shot5.sub'][code].includes(phrase), `${code} shot5.sub`);
+  }
+  // German links open themselves: "Links sich öffnen", as in step3.body
+  assert.match(copy['shot4.sub'].de, /sich/);
+});
+
+test('the scenes load every Inter subset the extension ships', () => {
+  const faces = (css) => [...css.matchAll(/@font-face\s*{[^}]*?url\("[^"]*?([\w-]+\.woff2)"\)/g)].map((m) => m[1]).sort();
+  const product = faces(readFileSync(path.join(ROOT, 'linkrelay/ui.css'), 'utf8'));
+  assert.ok(product.length >= 3, 'ui.css faces');
+  assert.deepEqual(faces(readFileSync(path.join(SHARED, 'look.css'), 'utf8')), product);
+  for (const f of product) assert.ok(existsSync(path.join(SHARED, 'assets', f)), `assets/${f}`);
+});

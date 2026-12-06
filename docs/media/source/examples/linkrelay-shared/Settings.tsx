@@ -12,7 +12,7 @@ const NAV = ['nav.general', 'nav.routes', 'nav.windows', 'nav.access', 'nav.list
 export function SettingsPage({ current, children }: { current: (typeof NAV)[number]; children: ReactNode }) {
   const t = useT()
   return (
-    <div className="lr-page">
+    <div className="lr-opt-page">
       <div className="lr-pagebar">
         <span className="lr-brand"><img src={TILE} alt="" /><span>{t('app.name')}</span></span>
         <span className="lr-btn"><Pause />{t('common.pauseAll')}</span>
@@ -37,7 +37,7 @@ function SiteList({ kind, entries }: { kind: 'block' | 'allow'; entries: string[
         <span className="lr-input" />
         <span className="lr-btn">{kind === 'block' ? t('lists.block.add') : t('lists.allow.add')}</span>
       </div>
-      <ul className="lr-list">
+      <ul className="lr-opt-list">
         {entries.map((e) => (
           <li key={e}><code>{e}</code><span className="lr-btn lr-btn--text lr-btn--danger">{t('common.remove')}</span></li>
         ))}

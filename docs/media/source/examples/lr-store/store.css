@@ -121,6 +121,8 @@
   .lrs-link__line { display: flex; align-items: center; height: 21px; }
 
   /* ---------------------------------------------------------- the popup */
+  /* As in linkrelay/ui.css (p { text-wrap: pretty }): no word left alone on a last line */
+  .lr-popup p { text-wrap: pretty; }
   .lrs-popup {
     position: absolute;
     top: 4px;
@@ -152,7 +154,7 @@
   .lrs-w2 .ss-window__tab:last-child .ss-window__favicon { background: var(--ss-accent); }
 
   .lrs-article { display: grid; gap: 14px; padding: 30px 32px; justify-items: start; }
-  .lrs-article__title { color: var(--lr-ink); font-size: 30px; font-weight: 650; line-height: 1.15; letter-spacing: -0.025em; }
+  .lrs-article__title { text-wrap: balance; color: var(--lr-ink); font-size: 30px; font-weight: 650; line-height: 1.15; letter-spacing: -0.025em; }
   .lrs-article__by { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
   .lrs-article__body { display: grid; gap: 11px; width: 100%; margin-top: 10px; }
 }
@@ -192,7 +194,7 @@
   .lrs-wl { position: absolute; left: var(--g); right: var(--g); top: 196px; height: 720px; }
   .lrs-wl .ss-window__tab { width: 220px; }
   .lrs-wl .ss-window__body { background: transparent; }
-  .lr-page { height: 100%; }
+  .lr-opt-page { height: 100%; }
 }
 
 /* -------------------------------------------------- right-click and privacy */

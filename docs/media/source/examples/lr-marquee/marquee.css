@@ -56,5 +56,5 @@
   .lrm-link[data-hot] .lrm-link__title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
   .lrm-article { display: grid; gap: 12px; padding: 28px 30px; justify-items: start; }
   /* Window 2 shows 328px before the edge: the title wraps inside it */
-  .lrm-article__title { display: block; max-width: 260px; color: var(--lr-ink); font-size: 28px; font-weight: 650; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 8px; }
+  .lrm-article__title { display: block; max-width: 260px; text-wrap: balance; color: var(--lr-ink); font-size: 28px; font-weight: 650; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 8px; }
 }

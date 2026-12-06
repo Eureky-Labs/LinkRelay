@@ -118,8 +118,8 @@
     "es": "Cada pestaña envía sus enlaces. Pon nombre a tus ventanas y elige cómo se abren los enlaces.",
     "fr": "Chaque onglet envoie ses liens. Nommez vos fenêtres et choisissez comment les liens s’ouvrent.",
     "it": "Ogni scheda invia i suoi link. Dai un nome alle finestre e scegli come si aprono i link.",
-    "pt-BR": "Cada aba envia seus links. Dê nome às janelas e escolha como os links abrem.",
-    "ru": "Каждая вкладка отправляет свои ссылки. Дайте окнам имена и выберите, как открывать ссылки.",
+    "pt-BR": "Cada guia envia seus links. Dê nome às janelas e escolha como os links abrem.",
+    "ru": "Все вкладки отправляют ссылки. Дайте окнам имена и выберите, как открывать ссылки.",
     "ja": "どのタブのリンクも転送されます。ウィンドウに名前を付け、リンクの開き方を選べます。",
     "ko": "모든 탭의 링크를 보내요. 창에 이름을 붙이고 링크를 여는 방식을 고르세요.",
     "zh-CN": "每个标签页的链接都会转发。为窗口命名，并选择链接的打开方式。",
@@ -156,7 +156,7 @@
   "shot4.sub": {
     "en": "Allow only the sites you pick, or block the ones where links should open as usual.",
     "id": "Izinkan hanya situs pilihan Anda, atau blokir situs yang tautannya harus terbuka seperti biasa.",
-    "de": "Erlaube nur ausgewählte Websites oder blockiere die, auf denen Links normal öffnen sollen.",
+    "de": "Erlaube nur ausgewählte Websites oder blockiere die, auf denen sich Links normal öffnen sollen.",
     "es": "Permite solo los sitios que elijas o bloquea aquellos donde los enlaces deben abrirse como siempre.",
     "fr": "Autorisez seulement les sites choisis, ou bloquez ceux où les liens doivent s’ouvrir normalement.",
     "it": "Consenti solo i siti che scegli, o blocca quelli in cui i link devono aprirsi come sempre.",
@@ -192,7 +192,7 @@
     "ru": "Один клик отправляет ссылку в окно маршрута, и ничего не покидает ваш компьютер.",
     "ja": "ワンクリックで転送先のウィンドウへ。データがパソコンの外に出ることはありません。",
     "ko": "한 번 클릭하면 경로의 창으로 보내요. 어떤 데이터도 컴퓨터 밖으로 나가지 않아요.",
-    "zh-CN": "点一下就转发到目标窗口，任何数据都不会离开你的电脑。",
-    "zh-TW": "點一下就轉送到目標視窗，任何資料都不會離開你的電腦。"
+    "zh-CN": "点一下就在转发的窗口中打开，任何数据都不会离开你的电脑。",
+    "zh-TW": "點一下就在轉送的視窗中開啟，任何資料都不會離開你的電腦。"
   }
 }

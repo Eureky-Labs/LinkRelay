@@ -38,8 +38,9 @@ function audit(lang) {
   const out = []
   // Boxes text must stay inside; ellipsis boxes (tab titles, the Options summary) truncate on purpose
   const BOXES = '.lr-popup, .lr-panel, .lr-card, .lr-nav, .lr-dest, .lr-btn, .lr-state, .lr-seg, .lr-list > li, .ss-window, .lrs-copy, .lrs-menu, .lrs-label, .lrm-copy, .lrm-label'
-  // Copy the scenes set (the popup's own line breaks are the product's)
-  const STUBS = '.lrs-h, .lrs-sub, .lrs-sentence, .lrm-line, .lr-facts li, .lr-card__head p, .lrs-article__title, .lrm-article__title, .lrs-page__title'
+  // Text whose last line is checked: the scenes' copy, and the popup's status
+  // card (the real popup sets p { text-wrap: pretty }, so it has no stubs either)
+  const STUBS = '.lrs-h, .lrs-sub, .lrs-sentence, .lrm-line, .lr-facts li, .lr-card__head p, .lrs-article__title, .lrm-article__title, .lrs-page__title, .lr-state__title, .lr-state__body'
   // Glyph boxes of large type are taller than a tight line box, so the vertical test allows for that
   const inside = (a, b, slack = 1, vslack = slack) => a.left >= b.left - slack && a.right <= b.right + slack && a.top >= b.top - vslack && a.bottom <= b.bottom + vslack
   const meets = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
@@ -97,8 +98,30 @@ function audit(lang) {
       }
       const lines = [...new Set(tops.map(([t]) => t))]
       if (lines.length < 2) continue
-      const last = tops.filter(([t]) => t === lines[lines.length - 1]).map(([, c]) => c).join('')
-      if ([...last].length <= 2) say(`stub last line "${last}" in ${where(el)}`)
+      // Read the last line from the text itself (tops skipped spaces, so words run together)
+      const lastTop = lines[lines.length - 1]
+      let last = ''
+      for (const [n, i] of chars) {
+        const r = document.createRange()
+        r.setStart(n, i)
+        r.setEnd(n, i + 1)
+        const rect = r.getBoundingClientRect()
+        if (Math.round(rect.top) === lastTop || (!rect.width && last)) last += n.textContent[i]
+      }
+      last = last.trim()
+      const letters = [...last.replace(/[\p{P}\p{S}\s]/gu, '')]
+      // A stub: one character once punctuation is set aside ("結」。"), or one short word ("there.")
+      if (letters.length <= 1 || (!/\s/.test(last) && /^[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(letters[0] ?? '') && letters.length <= 6)) say(`stub last line "${last}" in ${where(el)}`)
+    }
+
+    // A side sub of two or more sentences keeps its first sentence on one line
+    for (const sub of stage.querySelectorAll('.lrs-copy--side .lrs-sub')) {
+      const sentences = sub.querySelectorAll('.lrs-sentence')
+      if (sentences.length < 2) continue
+      const r = document.createRange()
+      r.selectNodeContents(sentences[0])
+      const tops = new Set([...r.getClientRects()].filter((x) => x.width > 0.5).map((x) => Math.round(x.top)))
+      if (tops.size > 1) say(`first sentence wraps: "${sentences[0].textContent.slice(0, 40)}"`)
     }
 
     // Copy over the product, and the clicked link under the popup
