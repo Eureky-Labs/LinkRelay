@@ -156,10 +156,15 @@ export function createController(chrome) {
   async function syncTab(tab, state, getWindow) {
     if (!tab || !isId(tab.id)) return null;
     const evaluation = await evaluateTab(tab, state, getWindow);
-    const reply = await sendToTab(tab.id, {
+    const message = {
       type: 'state', active: evaluation.active, seq: state.seq, code: evaluation.code,
       notices: noticeStrings((await translator()).locale)
-    });
+    };
+    const reply = await sendToTab(tab.id, message);
+    // Scripts in subframes (links inside iframes) get the same snapshot, sent
+    // to all frames without waiting. Only the top frame's reply above counts
+    // as readiness for the badge.
+    void safe(chrome.tabs.sendMessage(tab.id, message));
     const ready = !!reply && reply.ready === true;
     let text = '';
     let code = evaluation.code;
@@ -882,16 +887,20 @@ export function createController(chrome) {
   async function handleContentMessage(message, sender) {
     if (message.type === 'route') return router.route(message, sender);
     if (message.type === 'hello') {
-      if (!sender.tab || sender.frameId !== 0 || sender.documentLifecycle === 'prerender') {
+      if (!sender.tab || !Number.isInteger(sender.frameId) || sender.frameId < 0 ||
+          sender.documentLifecycle === 'prerender' || !globalThis.LinkRelayEligibility.isHttpUrl(sender.url)) {
         return { active: false, seq: 0 };
       }
       const tab = await safe(chrome.tabs.get(sender.tab.id));
       if (!tab) return { active: false, seq: 0 };
       const state = await store.read();
       const evaluation = await evaluateTab(tab, state, makeWindowCache());
-      // The script that said hello is live; reflect that on the badge.
-      const text = evaluation.rule ? (evaluation.active ? 'ON' : '!') : '';
-      await setBadge(tab.id, text, evaluation.code);
+      // The top frame's script is live; reflect that on the badge. Subframes
+      // (ads, embeds) say hello too, but the badge follows the top frame.
+      if (sender.frameId === 0) {
+        const text = evaluation.rule ? (evaluation.active ? 'ON' : '!') : '';
+        await setBadge(tab.id, text, evaluation.code);
+      }
       return {
         active: evaluation.active, seq: state.seq, code: evaluation.code,
         notices: noticeStrings((await translator()).locale)

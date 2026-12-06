@@ -42,13 +42,16 @@ function isDefinitiveApiError(error) {
 }
 
 /**
- * Validate the message sender for a routing request. Only top-frame content
- * scripts of this extension in non-incognito HTTP(S) tabs may route.
+ * Validate the message sender for a routing request. Only content scripts of
+ * this extension in non-incognito tabs may route, from an HTTP(S) frame: the
+ * top frame or a subframe (links inside iframes). A subframe click is judged
+ * by its tab's page (route, site lists, access) and, for the local-network
+ * guard, by its own frame as well.
  */
 export function validateRouteSender(sender, runtimeId) {
   if (!sender || sender.id !== runtimeId) return 'invalid-sender';
   if (!sender.tab || !Number.isInteger(sender.tab.id) || sender.tab.id < 0) return 'invalid-sender';
-  if (sender.frameId !== 0) return 'not-top-frame';
+  if (!Number.isInteger(sender.frameId) || sender.frameId < 0) return 'invalid-sender';
   if (sender.documentLifecycle !== undefined && sender.documentLifecycle !== 'active') return 'inactive-document';
   if (sender.tab.incognito) return 'incognito';
   if (!E.isHttpUrl(sender.url)) return 'unsupported-page';
@@ -184,7 +187,17 @@ export function createRouter({ chrome, store, readSites = async () => emptySiteL
     const checked = E.validateDestinationUrl(message.url);
     if (!checked.ok) return rejected(checked.reason, false);
     if (!claimRequest(message.requestId)) return rejected('duplicate', false);
+    // A link in a subframe may reach the local network only if that frame is
+    // local too (same guard as the menu). The native click still happens.
+    if (sender.frameId !== 0 && linksIntoLocalNetworkFrom(sender.url, checked.url)) {
+      return rejected('local-network', true);
+    }
     return dispatchFromTab(sender.tab.id, checked.url);
+  }
+
+  /** True when `url` is a local-network address and `frameUrl` is not provably local. */
+  function linksIntoLocalNetworkFrom(frameUrl, url) {
+    return isLocalNetworkHost(pageHost(url)) && !frameIsLocal(frameUrl);
   }
 
   /**
@@ -200,8 +213,7 @@ export function createRouter({ chrome, store, readSites = async () => emptySiteL
     // Fail closed: a link in a subframe may reach the local network only if
     // that frame is provably local. Frames without a resolvable host
     // (about:blank, srcdoc, data:, unparsable) count as public.
-    if (frameUrl !== undefined && frameUrl !== null && isLocalNetworkHost(pageHost(checked.url)) &&
-        !frameIsLocal(frameUrl)) {
+    if (frameUrl !== undefined && frameUrl !== null && linksIntoLocalNetworkFrom(frameUrl, checked.url)) {
       return rejected('local-network', false);
     }
     return dispatchFromTab(tabId, checked.url);

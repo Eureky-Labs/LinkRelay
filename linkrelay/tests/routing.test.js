@@ -211,7 +211,8 @@ test('reuse: ambiguous update failure is uncertain and does not create another t
 test('sender validation: frames, incognito, missing tab, foreign extension, bad pages', () => {
   const ok = { id: 'x', tab: { id: 1 }, frameId: 0, url: 'https://a.example/' };
   assert.equal(validateRouteSender(ok, 'x'), null);
-  assert.equal(validateRouteSender({ ...ok, frameId: 3 }, 'x'), 'not-top-frame');
+  assert.equal(validateRouteSender({ ...ok, frameId: 3, url: 'https://embed.example/' }, 'x'), null, 'subframes may route');
+  assert.equal(validateRouteSender({ ...ok, frameId: -1 }, 'x'), 'invalid-sender');
   assert.equal(validateRouteSender({ ...ok, tab: { id: 1, incognito: true } }, 'x'), 'incognito');
   assert.equal(validateRouteSender({ ...ok, tab: undefined }, 'x'), 'invalid-sender');
   assert.equal(validateRouteSender({ ...ok, id: 'other' }, 'x'), 'invalid-sender');

@@ -1,7 +1,8 @@
 /*
  * Host permission and content-script registration handling.
  *
- * Two ways the extension can run its top-frame content script:
+ * Two ways the extension can run its content script (in every frame it can
+ * reach, so links inside iframes work too):
  *  1. Restricted tab mode: the user invokes the action (popup / shortcut),
  *     Chrome grants `activeTab` for that tab, and the worker injects with
  *     chrome.scripting.executeScript. Temporary, per tab.
@@ -115,7 +116,8 @@ async function reconcileNow(chrome) {
     existing = [];
   }
   const current = existing[0] ? [...existing[0].matches].sort() : null;
-  const same = current !== null && current.length === wanted.length &&
+  // A registration from an older version (top frame only) is replaced too.
+  const same = current !== null && existing[0].allFrames === true && current.length === wanted.length &&
     current.every((m, i) => m === wanted[i]);
   if (same) return wanted;
   if (current !== null) {
@@ -127,7 +129,7 @@ async function reconcileNow(chrome) {
       matches: wanted,
       js: [...CONTENT_FILES],
       runAt: 'document_start',
-      allFrames: false,
+      allFrames: true,
       world: 'ISOLATED',
       persistAcrossSessions: false
     }]);
@@ -152,11 +154,14 @@ export function tabAccess(tab) {
   return 'granted';
 }
 
-/** Idempotently inject the content script into a tab's top frame. */
+/**
+ * Idempotently inject the content script into a tab: the top frame and every
+ * subframe the extension has host access to (others are skipped).
+ */
 export async function injectInto(chrome, tabId) {
   try {
     await chrome.scripting.executeScript({
-      target: { tabId, allFrames: false },
+      target: { tabId, allFrames: true },
       files: [...CONTENT_FILES],
       world: 'ISOLATED',
       injectImmediately: false

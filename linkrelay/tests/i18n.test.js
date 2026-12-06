@@ -165,7 +165,7 @@ test('content script shows notices in the language the worker sent', () => {
     chrome: { runtime: { id: 'ext', sendMessage: async () => ({ active: false, seq: 1 }), onMessage: { addListener: (fn) => { onMessage = fn; } } } },
     window: { addEventListener() {}, removeEventListener() {} },
     document: { documentElement: html, createElement: node, addEventListener() {}, prerendering: false },
-    location: { href: 'https://source.example/' },
+    location: { href: 'https://source.example/', protocol: 'https:' },
     crypto: globalThis.crypto, setTimeout, clearTimeout, URL
   };
   const ctx = vm.createContext(sandbox);

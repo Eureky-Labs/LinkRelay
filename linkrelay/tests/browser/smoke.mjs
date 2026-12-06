@@ -58,6 +58,21 @@ const server = http.createServer((req, res) => {
   res.setHeader('content-type', 'text/html; charset=utf-8');
   if (url.pathname === '/source') return res.end(PAGE);
   if (url.pathname === '/dest') return res.end(`<!doctype html><title>dest ${url.search}</title><p>dest</p>`);
+  // Links inside iframes: same host, another host the copy may access, and a
+  // host it may not (left native).
+  const port = server.address().port;
+  if (url.pathname === '/framed') {
+    return res.end(`<!doctype html><meta charset="utf-8"><title>framed</title>
+<style>body{margin:0}iframe{display:block;width:400px;height:80px;border:0;margin:0 0 10px}</style>
+<iframe id="same" src="/inner?f=same"></iframe>
+<iframe id="embed" src="http://${EMBED_HOST}:${port}/inner?f=embed"></iframe>
+<iframe id="other" src="http://${OTHER_HOST}:${port}/inner?f=other"></iframe>`);
+  }
+  if (url.pathname === '/inner') {
+    const f = (url.searchParams.get('f') || '').replace(/[^a-z]/g, '');
+    return res.end(`<!doctype html><meta charset="utf-8"><style>body{margin:0}a{display:block;width:300px;height:60px;font-size:18px}</style>
+<a href="http://${HOST}:${port}/dest?n=frame-${f}">link in ${f} frame</a>`);
+  }
   res.statusCode = 404;
   res.end('not found');
 });
@@ -65,6 +80,8 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 // A non-loopback host name makes the pages *insecure contexts*, like ordinary
 // http:// sites (127.0.0.1/localhost would count as secure).
 const HOST = process.env.SMOKE_HOST || 'smoke.test';
+const EMBED_HOST = 'embed.test';
+const OTHER_HOST = 'other.test';
 const BASE = `http://${HOST}:${server.address().port}`;
 
 // ------------------------------------------------------- extension copy
@@ -76,7 +93,7 @@ for (const f of ['manifest.json', 'background.js', 'content.js', 'popup.html', '
   cpSync(path.join(ROOT, f), path.join(extDir, f), { recursive: true });
 }
 const manifest = JSON.parse(readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
-manifest.host_permissions = [`http://${HOST}/*`];
+manifest.host_permissions = [`http://${HOST}/*`, `http://${EMBED_HOST}/*`];
 // FR-16: grant the optional contextMenus permission up front in the copy
 // (the permission prompt cannot be automated). Once the menu permission is
 // required, a stored setting is the menu's on/off switch (as in the Firefox
@@ -94,7 +111,7 @@ const browser = spawn(CHROME, [
   `--user-data-dir=${profile}`, '--remote-debugging-pipe', '--enable-unsafe-extension-debugging',
   '--no-first-run', '--no-default-browser-check', '--use-mock-keychain', '--password-store=basic',
   '--disable-background-networking', '--disable-component-update', '--disable-sync',
-  `--host-resolver-rules=MAP ${HOST} 127.0.0.1`,
+  `--host-resolver-rules=MAP ${HOST} 127.0.0.1, MAP ${EMBED_HOST} 127.0.0.1, MAP ${OTHER_HOST} 127.0.0.1`,
   '--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,HttpsFirstModeIncognito',
   ...(HEADED ? [] : ['--headless=new']), 'about:blank'
 ], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
@@ -362,6 +379,43 @@ try {
     record('service-worker stop', false, `could not stop worker: ${e.message}`);
   }
 
+  // ---- links inside iframes (top page and frames the copy can access)
+  const framed = await X(`return (await chrome.tabs.create({ windowId: ${ids.A}, url: '${BASE}/framed', active: true })).id;`);
+  await waitLoaded(framed);
+  await sleep(600);
+  const frameHosts = await X(`try {
+      const r = await chrome.scripting.executeScript({ target: { tabId: ${framed}, allFrames: true }, func: () => location.host });
+      return r.map((x) => x.result.split(':')[0]).sort().join(',');
+    } catch (e) { return 'threw: ' + (e.message || e); }`);
+  record('executeScript allFrames: frames without access are skipped, not an error',
+    frameHosts === [EMBED_HOST, HOST, HOST].sort().join(','), frameHosts);
+  const setF = await send({ type: 'setRoute', scope: 'tab', tabId: framed, targetWindowId: ids.B,
+    mode: 'new-tab', activateTargetTab: false, focusTargetWindow: false });
+  record('setRoute on a page with iframes injects', setF.ok === true && setF.injectedTabs === 1, JSON.stringify(setF.error || setF.injectedTabs));
+  await sleep(400);
+  const framedTarget = await findTarget((t) => t.type === 'page' && t.url === `${BASE}/framed`);
+  const framedPage = await attach(framedTarget.targetId);
+  async function clickInFrame(id) {
+    const box = await cdp.eval(framedPage, `(() => { const r = document.getElementById('${id}').getBoundingClientRect(); return { x: r.left + 20, y: r.top + 20 }; })()`);
+    for (const type of ['mousePressed', 'mouseReleased']) {
+      await cdp.send('Input.dispatchMouseEvent', { type, x: box.x, y: box.y, button: 'left', clickCount: 1 }, framedPage);
+    }
+    await sleep(900);
+  }
+  for (const [id, label] of [['same', 'same-host iframe'], ['embed', 'cross-host iframe with access']]) {
+    before = await tabsInB();
+    await clickInFrame(id);
+    after = await tabsInB();
+    record(`${label}: link routed to B`, after.length === before.length + 1 && after.includes(`${BASE}/dest?n=frame-${id}`),
+      `${before.length} → ${after.length}`);
+  }
+  before = await tabsInB();
+  await clickInFrame('other');
+  after = await tabsInB();
+  record('cross-host iframe without access: not routed (native)', after.length === before.length);
+  await X(`await chrome.tabs.remove(${framed});`);
+  await sleep(300);
+
   // ---- window rule + new tab in A
   await send({ type: 'clearRoute', scope: 'tab', tabId: ids.tabA });
   const win = await send({ type: 'setRoute', scope: 'window', tabId: ids.tabA, targetWindowId: ids.B,
@@ -382,8 +436,14 @@ try {
 
   // ---- target closes: fallback to native navigation in the source
   await X(`await chrome.windows.remove(${ids.B});`);
-  await sleep(600);
-  const badge2 = await X(`return await chrome.action.getBadgeText({ tabId: ${ids.tabA} });`);
+  // Poll: the worker handles the removal event on its own time. A badge that
+  // stays ON (a stale update winning) still fails.
+  let badge2 = '';
+  for (let i = 0; i < 15; i++) {
+    await sleep(200);
+    badge2 = await X(`return await chrome.action.getBadgeText({ tabId: ${ids.tabA} });`);
+    if (badge2 === '!') break;
+  }
   record('badge shows ! after destination closed', badge2 === '!', `badge=${JSON.stringify(badge2)}`);
   await clickLink('#rel');
   src = await P('location.href');

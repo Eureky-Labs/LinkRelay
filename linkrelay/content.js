@@ -1,5 +1,8 @@
 /*
- * Top-frame content script (isolated world, classic script).
+ * Content script (isolated world, classic script). Runs in the top frame and
+ * in every subframe the extension has host access to, so links inside
+ * iframes are routed too; the worker judges a subframe click by its tab's
+ * page, plus the local-network guard on the frame itself.
  *
  * - Inert by default ("passthrough"). It only intercepts clicks after the
  *   service worker confirms an active route for this tab (handshake), and goes
@@ -31,6 +34,9 @@
 
   const E = globalThis.LinkRelayEligibility;
   if (!E) return; // eligibility.js must be injected first
+  // Only web pages: a frame without a web address (about:blank, srcdoc) is
+  // left alone, since the worker would refuse its clicks.
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
 
   const RESPONSE_TIMEOUT_MS = 8000;
   // Notice codes -> string keys. The worker sends the strings in the user's

@@ -46,7 +46,7 @@ export function createFakeChrome({ firefox = false } = {}) {
   let nextTabId = 100;
   const windows = new Map();
   const tabs = new Map();
-  const log = { created: [], updated: [], focused: [], injected: [], messages: [] };
+  const log = { created: [], updated: [], focused: [], injected: [], injectTargets: [], messages: [] };
   const badges = new Map();
   const titles = new Map();
   const icons = new Map();
@@ -154,9 +154,9 @@ export function createFakeChrome({ firefox = false } = {}) {
         log.updated.push({ id, ...props });
         return publicTab(t);
       },
-      async sendMessage(tabId, message) {
+      async sendMessage(tabId, message, options) {
         const t = tabs.get(tabId);
-        log.messages.push({ tabId, message });
+        log.messages.push({ tabId, message, options });
         if (!t || typeof t.listener !== 'function') {
           throw new Error('Could not establish connection. Receiving end does not exist.');
         }
@@ -181,6 +181,7 @@ export function createFakeChrome({ firefox = false } = {}) {
         const t = tabs.get(target.tabId);
         if (!t || !hasAccess(t)) throw new Error('Cannot access contents of the page.');
         log.injected.push(target.tabId);
+        log.injectTargets.push({ ...target });
         if (!t.listener) t.listener = defaultContentListener(t);
         return [{ result: undefined }];
       },
@@ -239,9 +240,10 @@ export function createFakeChrome({ firefox = false } = {}) {
   function moveTab(id, windowId) { tabs.get(id).windowId = windowId; }
 
   /** Sender object as Chrome would construct it for a content script message. */
-  function senderFor(tabId, { frameId = 0 } = {}) {
+  function senderFor(tabId, { frameId = 0, url } = {}) {
     const t = tabs.get(tabId);
-    return { id: chrome.runtime.id, tab: publicTab(t), frameId, url: t.realUrl, origin: new URL(t.realUrl).origin };
+    const frameUrl = url ?? t.realUrl;
+    return { id: chrome.runtime.id, tab: publicTab(t), frameId, url: frameUrl, origin: new URL(frameUrl).origin };
   }
 
   const extensionSender = { id: chrome.runtime.id, url: 'chrome-extension://test-extension-id/popup.html' };

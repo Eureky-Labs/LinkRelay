@@ -247,7 +247,7 @@ test('permission grant registers scripts for exact patterns; revocation unregist
   f.permissions.origins.push('https://docs.example/*');
   await c.onPermissionsChanged();
   assert.deepEqual(f.registered.map((s) => [s.id, s.matches, s.runAt, s.allFrames, s.world, s.persistAcrossSessions]),
-    [[CONTENT_SCRIPT_ID, ['https://docs.example/*'], 'document_start', false, 'ISOLATED', false]]);
+    [[CONTENT_SCRIPT_ID, ['https://docs.example/*'], 'document_start', true, 'ISOLATED', false]]);
   f.permissions.origins.push('http://*/*', 'https://*/*');
   await c.onPermissionsChanged();
   assert.deepEqual(f.registered[0].matches, ['http://*/*', 'https://*/*', 'https://docs.example/*']);

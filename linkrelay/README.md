@@ -116,7 +116,7 @@ Separately, a link from a public page to a **local-network address** (`localhost
 
 Off by default. On the Settings page, **Right-click menu and shortcuts → Right-click menu → Turn on right-click menu** asks the browser for the optional "context menus" permission. Firefox can't make that permission optional, so the Firefox build holds `menus` from install (Firefox shows no prompt for it, and it gives no access to pages). There the button only switches the menu on, a setting stored as `menuEnabled` in `chrome.storage.local`. Once it's on:
 
-- Right-click a link → **Open link in the route’s window**. The link opens in the destination window of the route that applies to the current tab (tab route, else window route), with the same checks as a routed click: pause, the site lists, site access, the local-network guard, and the destination window still existing. Links in iframes work through this menu (normal clicks route only in the top frame). If the link cannot be sent, nothing opens and the page shows a short notice explaining why.
+- Right-click a link → **Open link in the route’s window**. The link opens in the destination window of the route that applies to the current tab (tab route, else window route), with the same checks as a routed click: pause, the site lists, site access, the local-network guard, and the destination window still existing. It also works for links in iframes LinkRelay can't reach (see below). If the link cannot be sent, nothing opens and the page shows a short notice explaining why.
 - Right-click the toolbar icon → **Pause or resume all routing**.
 
 **Turn off right-click menu** removes the permission again (in Firefox, switches the menu off). The keyboard shortcuts are described under [Pause and resume](#pause-and-resume).
@@ -173,7 +173,7 @@ See [TESTING.md](TESTING.md) for what is covered and for the manual browser chec
 linkrelay/
 ├── manifest.json        MV3 manifest (permissions, CSP incl. font-src 'self', commands)
 ├── background.js         service worker entry (event page in Firefox); registers listeners synchronously
-├── content.js            top-frame content script (classic script, inert until handshake)
+├── content.js            content script, top frame and reachable iframes (classic script, inert until handshake)
 ├── popup.html/.js        toolbar popup
 ├── options.html/.js      Settings page: language, defaults, routes, window names, site access, site lists, menu
 ├── welcome.html/.js      first-install page with the three setup steps
@@ -216,7 +216,8 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 **What is not routed**
 
 - The click listener runs in the bubble phase on `window`, after page handlers. Links whose page handler calls `preventDefault()` (many SPA routers) or `stopPropagation()` are not routed; native behavior is kept.
-- Not routed: closed shadow DOM, cross-origin and same-origin iframes (top frame only), scripted navigation (`window.open`, `location` assignments), form submissions, the PDF viewer, browser internal pages and extension store pages.
+- Links inside iframes are routed when LinkRelay has access to the iframe's site too. The route and the site lists follow the page in the tab, not the iframe. Clicking the toolbar icon or choosing **Always allow** only covers the page's own site, so an iframe from another site (an embedded post, a user-made page such as those on muse.ai) needs **all websites** access; otherwise the right-click menu still works there. Frames without a web address (`about:blank`, `srcdoc`) are not reached. A routed click opens the link with the browser's tab API, so an iframe's `sandbox` restrictions on pop-ups don't apply to it, as with the browser's own **Open link in new tab**.
+- Not routed: closed shadow DOM, iframes LinkRelay has no access to, scripted navigation (`window.open`, `location` assignments), form submissions, the PDF viewer, browser internal pages and extension store pages.
 - Incognito is not allowed (`"incognito": "not_allowed"`).
 - Response-driven downloads (`Content-Disposition`) cannot be detected beforehand and may open as a download in the destination window.
 

@@ -33,7 +33,7 @@ function anchor(attrs) {
   };
 }
 
-function createPage({ respond, prerendering = false } = {}) {
+function createPage({ respond, prerendering = false, url = PAGE } = {}) {
   const listeners = {};
   const docListeners = {};
   const sent = [];
@@ -66,7 +66,7 @@ function createPage({ respond, prerendering = false } = {}) {
       querySelector: () => null,
       addEventListener(type, fn) { (docListeners[type] ||= []).push(fn); }
     },
-    location: { href: PAGE, assign(url) { navigations.push(url); } },
+    location: { href: url, protocol: new URL(url).protocol, assign(to) { navigations.push(to); } },
     // Plain http:// pages are not secure contexts: no crypto.randomUUID().
     crypto: { getRandomValues: (a) => globalThis.crypto.getRandomValues(a) },
     setTimeout, clearTimeout, URL, console
@@ -279,4 +279,15 @@ test('prerendered documents handshake only after activation', async () => {
   await flush();
   assert.equal(page.sent.filter((m) => m.type === 'hello').length, 1);
   assert.equal(page.click().prevented, 1);
+});
+
+test('frames without a web address (about:blank, srcdoc) stay untouched', async () => {
+  for (const url of ['about:blank', 'about:srcdoc']) {
+    const page = createPage({ url });
+    page.inject();
+    await flush();
+    assert.equal(page.sent.length, 0, `${url}: no hello`);
+    assert.equal((page.listeners.click || []).length, 0, `${url}: no click listener`);
+    assert.equal(page.click().prevented, 0, url);
+  }
 });
