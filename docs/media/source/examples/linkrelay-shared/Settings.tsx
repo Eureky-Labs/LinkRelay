@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Pause } from 'lucide-react'
+import { Pause, ShieldCheck } from 'lucide-react'
 import { TILE } from './Popup'
 import { useT } from './strings'
 
@@ -68,12 +68,13 @@ export function SitesCard({ mode, blocked, allowed }: { mode: 'all' | 'allowlist
   )
 }
 
-/** The "Privacy" card (options.html #privacy): green-checked facts. */
+/** The "Privacy" card (options.html #privacy): green-checked facts. The shield
+    beside the heading is the scene's, not the settings page's. */
 export function PrivacyCard({ facts = ['privacy.local', 'privacy.reads', 'privacy.session'] }: { facts?: string[] }) {
   const t = useT()
   return (
     <section className="lr-card">
-      <div className="lr-card__head"><h2>{t('privacy.heading')}</h2></div>
+      <div className="lr-card__head lr-card__head--icon"><span className="lr-card__icon"><ShieldCheck /></span><h2>{t('privacy.heading')}</h2></div>
       <ul className="lr-facts">{facts.map((k) => <li key={k}>{t(k)}</li>)}</ul>
     </section>
   )

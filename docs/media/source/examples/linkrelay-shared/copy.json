@@ -106,15 +106,15 @@
     "it": "Invia i link da un’intera finestra",
     "pt-BR": "Envie links da janela inteira",
     "ru": "Отправляйте ссылки из всего окна",
-    "ja": "ウィンドウ全体のリンクを転送",
+    "ja": "ウィンドウごと​リンクを転送",
     "ko": "창 전체에서 링크 보내기",
-    "zh-CN": "转发整个窗口的链接",
-    "zh-TW": "轉送整個視窗的連結"
+    "zh-CN": "转发整个窗口",
+    "zh-TW": "轉送整個視窗"
   },
   "shot3.sub": {
     "en": "Every tab sends its links. Name your windows and choose how links open.",
     "id": "Setiap tab mengirim tautannya. Beri nama jendela Anda dan pilih cara tautan dibuka.",
-    "de": "Jeder Tab leitet seine Links weiter. Benennen Sie Ihre Fenster und wählen Sie, wie Links öffnen.",
+    "de": "Jeder Tab leitet seine Links weiter. Benenne deine Fenster und wähle, wie Links sich öffnen.",
     "es": "Cada pestaña envía sus enlaces. Pon nombre a tus ventanas y elige cómo se abren los enlaces.",
     "fr": "Chaque onglet envoie ses liens. Nommez vos fenêtres et choisissez comment les liens s’ouvrent.",
     "it": "Ogni scheda invia i suoi link. Dai un nome alle finestre e scegli come si aprono i link.",
@@ -142,7 +142,7 @@
   "shot4.h": {
     "en": "Choose which sites send links",
     "id": "Pilih situs yang mengirim tautan",
-    "de": "Wählen Sie, welche Websites Links weiterleiten",
+    "de": "Wähle, welche Websites Links weiterleiten",
     "es": "Elige qué sitios envían enlaces",
     "fr": "Choisissez les sites qui envoient les liens",
     "it": "Scegli quali siti inviano i link",
@@ -156,7 +156,7 @@
   "shot4.sub": {
     "en": "Allow only the sites you pick, or block the ones where links should open as usual.",
     "id": "Izinkan hanya situs pilihan Anda, atau blokir situs yang tautannya harus terbuka seperti biasa.",
-    "de": "Erlauben Sie nur ausgewählte Websites oder blockieren Sie die, auf denen Links normal öffnen sollen.",
+    "de": "Erlaube nur ausgewählte Websites oder blockiere die, auf denen Links normal öffnen sollen.",
     "es": "Permite solo los sitios que elijas o bloquea aquellos donde los enlaces deben abrirse como siempre.",
     "fr": "Autorisez seulement les sites choisis, ou bloquez ceux où les liens doivent s’ouvrir normalement.",
     "it": "Consenti solo i siti che scegli, o blocca quelli in cui i link devono aprirsi come sempre.",
@@ -184,7 +184,7 @@
   "shot5.sub": {
     "en": "One click sends that link to the route’s window, and nothing leaves your computer.",
     "id": "Satu klik mengirim tautan itu ke jendela rute, dan tidak ada yang keluar dari komputer Anda.",
-    "de": "Ein Klick schickt den Link ins Weiterleitungsfenster, und nichts verlässt Ihren Computer.",
+    "de": "Ein Klick schickt den Link ins Weiterleitungsfenster, und nichts verlässt deinen Computer.",
     "es": "Un clic envía ese enlace a la ventana de la ruta, y nada sale de tu equipo.",
     "fr": "Un clic envoie ce lien dans la fenêtre de la redirection, et rien ne quitte votre ordinateur.",
     "it": "Un clic invia quel link alla finestra del percorso, e nulla lascia il tuo computer.",

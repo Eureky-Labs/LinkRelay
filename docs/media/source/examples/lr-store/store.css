@@ -157,9 +157,14 @@
 /* ----------------------------------------------------------------- setup */
 .lrs-su {
   /* Copy in the left column, centered on the stage's height, on the set's 64px gutter */
-  .lrs-copy--side { top: 50%; left: var(--g); width: 340px; gap: 20px; transform: translateY(-50%); }
-  .lrs-copy--side .lrs-h { font-size: 50px; line-height: 1.06; white-space: normal; hyphens: auto; }
-  .lrs-copy--side .lrs-sub { font-size: 23px; }
+  /* 380 wide: seven CJK characters at 50px fit one line */
+  .lrs-copy--side { top: 50%; left: var(--g); width: 380px; gap: 20px; transform: translateY(-50%); }
+  /* Whole phrases per line: auto-phrase for Japanese, balanced lines, hyphens for long words */
+  .lrs-copy--side .lrs-h { font-size: 50px; line-height: 1.06; white-space: normal; hyphens: auto; word-break: auto-phrase; text-wrap: balance; }
+  .lrs-copy--side .lrs-sub { font-size: 23px; word-break: auto-phrase; }
+  .lrs-copy--side .lrs-sentence { display: block; text-wrap: balance; }
+  /* Chinese and Korean break only at punctuation and spaces, never inside a word */
+  .lrs-copy--side :is(.lrs-h, .lrs-sub):is(:lang(zh), :lang(ko)) { word-break: keep-all; }
 
   /* The window at true size on the same gutter, top and right, off the
      bottom: 744 wide, wider than the 736 of it that shows; the popup, whole,

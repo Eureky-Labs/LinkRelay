@@ -23,6 +23,13 @@ import './store.css'
 /** The first sentence of a product string (welcome.lead has two). */
 const firstSentence = (s: string) => s.match(/^.+?(?:[.!?](?=\s|$)|[。！？])/u)?.[0] ?? s
 
+/** A paragraph set one sentence per line block, so a short first sentence
+    never breaks across lines and the next one starts fresh. */
+function Sentences({ text }: { text: string }) {
+  const parts = text.match(/[^.!?。！？]+(?:[.!?](?=\s|$)|[。！？])?\s*/gu) ?? [text]
+  return <>{parts.map((p, i) => <span key={i} className="lrs-sentence">{p.trim()}</span>)}</>
+}
+
 /** One line that shrinks its font to fit its box, for languages that run long. */
 function FitLine({ className, children }: { className: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -185,7 +192,7 @@ function Setup() {
         <>
           <div className="lrs-copy lrs-copy--side">
             <div className="lrs-h">{t('step3.title')}</div>
-            <div className="lrs-sub">{t('step3.body')}</div>
+            <div className="lrs-sub"><Sentences text={t('step3.body')} /></div>
           </div>
           {/* The window, chrome and all: inset top and right, off the bottom */}
           <div className="lrs-zoom">
@@ -227,7 +234,7 @@ function WholeWindow() {
         <>
           <div className="lrs-copy lrs-copy--side">
             <div className="lrs-h">{copy('shot3.h')}</div>
-            <div className="lrs-sub">{copy('shot3.sub')}</div>
+            <div className="lrs-sub"><Sentences text={copy('shot3.sub')} /></div>
           </div>
           <div className="lrs-zoom">
             <Window
