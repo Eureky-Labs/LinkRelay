@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { Check, CircleHelp, Pause, Plus, Settings } from 'lucide-react'
-import { useStr } from './strings'
+import { useStr, useT } from './strings'
 import './look.css'
 
 // LinkRelay's real popup, rebuilt from linkrelay/popup.html and ui.css as
@@ -95,13 +95,14 @@ export function NewWindowDest() {
 }
 
 /** The route form: legend, destination cards, New window, the primary button. */
-export function RouteForm({ children, start, newWindow = true }: { children: ReactNode; start?: ReactNode; newWindow?: boolean }) {
+export function RouteForm({ children, start, newWindow = true, after }: { children: ReactNode; start?: ReactNode; newWindow?: boolean; after?: ReactNode }) {
   const STR = useStr()
   return (
     <div className="lr-panel">
       <span className="lr-label">{STR.destLegend}</span>
       <div className="lr-dests">{children}</div>
       {newWindow && <NewWindowDest />}
+      {after}
       <span className="lr-btn lr-btn--primary" data-target="lr-start" data-cursor="pointer">{start ?? STR.start}</span>
     </div>
   )
@@ -126,6 +127,29 @@ export function Summary({ dest, how }: { dest: ReactNode; how?: ReactNode }) {
         <span className="lr-grow" />
         <span className="lr-btn lr-btn--text lr-btn--danger">{STR.remove}</span>
       </div>
+    </div>
+  )
+}
+
+/** "Opening": a new tab for each link, or one tab reused (popup.html fieldset.modes). */
+export function Modes({ value = 'new' }: { value?: 'new' | 'reuse' }) {
+  const t = useT()
+  return (
+    <div className="lr-modes">
+      <span className="lr-label">{t('mode.legend')}</span>
+      <span className="lr-check" data-on={value === 'new' || undefined}><span className="lr-check__box" />{t('mode.newTab')}</span>
+      <span className="lr-check" data-on={value === 'reuse' || undefined}><span className="lr-check__box" />{t('mode.reuse')}</span>
+    </div>
+  )
+}
+
+/** The collapsed "Options" row; its summary is popup.js howText() without the mode. */
+export function MoreRow() {
+  const t = useT()
+  return (
+    <div className="lr-more">
+      <span className="lr-more__label">{t('more.summary')}</span>
+      <span className="lr-more__summary">{t('how.activate')}</span>
     </div>
   )
 }

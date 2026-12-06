@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { EllipsisVertical, Puzzle, X } from 'lucide-react'
 import { Bar, Connector, Stage, Text, Window } from '../../kit'
-import { Dest, Popup, RouteForm, Scope, StateCard, Summary, ToolbarIcon } from '../linkrelay-shared/Popup'
+import { Dest, Modes, MoreRow, Popup, RouteForm, Scope, StateCard, Summary, TOOLBAR_ICON, ToolbarIcon } from '../linkrelay-shared/Popup'
+import { PrivacyCard, SettingsPage, SitesCard } from '../linkrelay-shared/Settings'
 import { LangScope, useCopy, useStr, useT } from '../linkrelay-shared/strings'
 import { sceneLang } from '../linkrelay-shared/lang.mjs'
 import './store.css'
@@ -213,12 +214,135 @@ function Setup() {
   )
 }
 
+/** 3. Whole window: the popup's form with the scope on Whole window, a named
+    window and the Opening choices. Same frame as Setup, more tabs in the strip.
+    All sites are allowed (the welcome page asks for that first), so the popup's
+    "only on sites you have allowed" note is not shown. */
+function WholeWindow() {
+  const STR = useStr()
+  const copy = useCopy()
+  return (
+    <Stage width={1280} height={800} className="lr lrs lrs-su lrs-sc" cursor={{ at: { at: 'lr-scope-window', x: 0.62, y: 0.66 }, style: 'large' }}>
+      {() => (
+        <>
+          <div className="lrs-copy lrs-copy--side">
+            <div className="lrs-h">{copy('shot3.h')}</div>
+            <div className="lrs-sub">{copy('shot3.sub')}</div>
+          </div>
+          <div className="lrs-zoom">
+            <Window
+              className="lrs-w1 lrs-w1--su"
+              tabs={[tab(copy('page.reading')), tab(copy('page.notes')), tab(copy('page.plan')), tab(copy('page.calendar'))]}
+              url="northwind.blog/reading"
+              urlShape="pill"
+              nav
+              toolbar={<Tools badge={false} open />}
+            >
+              <ReadingList words={false} />
+              <Popup className="lrs-popup lrs-popup--setup">
+                <StateCard tone="off" title={STR.offTitle} body={STR.offBody} />
+                <Scope value={1} />
+                <RouteForm after={<><Modes value="new" /><MoreRow /></>}>
+                  <Dest n={2} alias={copy('alias.research')} meta={`${STR.tabs(4)} · ${STR.lastUsed}`} selected />
+                </RouteForm>
+              </Popup>
+            </Window>
+          </div>
+        </>
+      )}
+    </Stage>
+  )
+}
+
+/** 4. Site lists: the settings page, scrolled to Allowed and blocked sites. */
+function SiteLists() {
+  const t = useT()
+  const copy = useCopy()
+  return (
+    <Stage width={1280} height={800} className="lr lrs lrs-li">
+      {() => (
+        <>
+          <div className="lrs-copy">
+            <FitLine className="lrs-h">{copy('shot4.h')}</FitLine>
+            <FitLine className="lrs-sub">{copy('shot4.sub')}</FitLine>
+          </div>
+          <Window
+            className="lrs-wl"
+            tabs={[tab(t('settings.docTitle'))]}
+            url="chrome-extension://kflaicgnamhmgffflgcaepgmfcibkadj/options.html"
+            urlShape="pill"
+            nav
+            toolbar={<Tools badge={false} open={false} />}
+          >
+            <SettingsPage current="nav.lists">
+              <SitesCard mode="allowlist" blocked={['mail.example.com']} allowed={['northwind.blog', 'en.wikipedia.org']} />
+            </SettingsPage>
+          </Window>
+        </>
+      )}
+    </Stage>
+  )
+}
+
+/** Chrome's link menu: its own items as bars, LinkRelay's item real and hovered. */
+function LinkMenu() {
+  const t = useT()
+  const bar = (w: number) => <span className="lrs-menu__item"><Bar w={w} h={7} r={3.5} tone={2} /></span>
+  return (
+    <div className="lrs-menu">
+      {bar(128)}{bar(150)}{bar(176)}
+      <span className="lrs-menu__sep" />
+      {bar(112)}{bar(124)}
+      <span className="lrs-menu__sep" />
+      <span className="lrs-menu__item lrs-menu__item--lr" data-target="lrs-menu-item">
+        <img src={TOOLBAR_ICON} alt="" />
+        <span>{t('menu.openLink')}</span>
+      </span>
+      <span className="lrs-menu__sep" />
+      {bar(84)}
+    </div>
+  )
+}
+
+/** 5. The right-click menu on a link, and the privacy facts beside it. */
+function MenuPrivacy() {
+  const copy = useCopy()
+  return (
+    <Stage width={1280} height={800} className="lr lrs lrs-mn" cursor={{ at: { at: 'lrs-menu-item', x: 0.5, y: 0.55 }, style: 'large' }}>
+      {() => (
+        <>
+          <div className="lrs-copy">
+            <FitLine className="lrs-h">{copy('shot5.h')}</FitLine>
+            <FitLine className="lrs-sub">{copy('shot5.sub')}</FitLine>
+          </div>
+          <Window
+            className="lrs-w1 lrs-w1--mn"
+            tabs={[tab(copy('page.reading')), tab(copy('page.notes'))]}
+            url="northwind.blog/reading"
+            urlShape="pill"
+            nav
+            toolbar={<Tools badge open={false} />}
+          >
+            <ReadingList words>
+              <LinkMenu />
+            </ReadingList>
+          </Window>
+          <div className="lrs-privacy"><PrivacyCard /></div>
+        </>
+      )}
+    </Stage>
+  )
+}
+
 export default function LinkRelayStore() {
   const lang = sceneLang(location.search)
   return (
     <div className="lrs-set">
       <div id="lrs-overview"><LangScope lang={lang}><Overview /></LangScope></div>
       <div id="lrs-setup"><LangScope lang={lang}><Setup /></LangScope></div>
+      <div id="lrs-scope"><LangScope lang={lang}><WholeWindow /></LangScope></div>
+      <div id="lrs-lists"><LangScope lang={lang}><SiteLists /></LangScope></div>
+      <div id="lrs-menu"><LangScope lang={lang}><MenuPrivacy /></LangScope></div>
     </div>
   )
 }

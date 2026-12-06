@@ -26,16 +26,26 @@ test('scene copy has every locale', () => {
   }
 });
 
+const sources = () => SCENES.filter(existsSync).flatMap((dir) =>
+  readdirSync(dir).filter((n) => /\.tsx?$/.test(n)).map((f) => readFileSync(path.join(dir, f), 'utf8')));
+
 test('locale keys the scenes use exist in every locale', () => {
   const keys = new Set();
-  for (const dir of SCENES.filter(existsSync))
-    for (const f of readdirSync(dir).filter((n) => /\.tsx?$/.test(n))) {
-      const src = readFileSync(path.join(dir, f), 'utf8');
-      for (const [, k] of src.matchAll(/\bt\(\s*'([a-z][\w.]*)'/g)) keys.add(k);
-      for (const [, k] of src.matchAll(/\bt\.count\(\s*'([a-z][\w.]*)'/g)) keys.add(`${k}.other`);
-    }
+  for (const src of sources()) {
+    for (const [, k] of src.matchAll(/\bt\(\s*'([a-z][\w.]*)'/g)) keys.add(k);
+    for (const [, k] of src.matchAll(/\bt\.count\(\s*'([a-z][\w.]*)'/g)) keys.add(`${k}.other`);
+    // Keys handed to t() through a list ('nav.lists', 'privacy.local'): any literal English has
+    for (const [, k] of src.matchAll(/'([a-z]+(?:\.[a-zA-Z]+)+)'/g)) if (Object.hasOwn(dictionaries.en, k)) keys.add(k);
+  }
   assert.ok(keys.size > 0, 'no t() calls found');
   for (const k of keys) for (const code of LOCALES) assert.ok(Object.hasOwn(dictionaries[code], k), `${code} lacks ${k}`);
+});
+
+test('copy keys the scenes use exist in copy.json', () => {
+  const copy = JSON.parse(readFileSync(path.join(SHARED, 'copy.json'), 'utf8'));
+  const used = new Set(sources().flatMap((src) => [...src.matchAll(/\bcopy\(\s*'([\w.]+)'/g)].map((m) => m[1])));
+  assert.ok(used.size > 0, 'no copy() calls found');
+  for (const k of used) assert.ok(Object.hasOwn(copy, k), `copy.json lacks ${k}`);
 });
 
 test('sceneLang falls back to English', async () => {
