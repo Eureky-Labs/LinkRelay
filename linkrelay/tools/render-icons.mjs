@@ -4,9 +4,10 @@
  * dependencies). Uses a Chromium-based browser's own SVG rasterizer over the
  * DevTools pipe, so the PNGs match what the SVGs look like in the browser.
  *
- * Sources: icons/colors/<color>/ holds the "Depth Pass / Landing" mark (designed
- * in OpenDesign) in six colorways: tile*.svg with the background tile,
- * clear*.svg transparent; -16 and -32 files are hand-tuned for those sizes.
+ * Sources: icons/colors/<color>/ holds the "Arc" mark (designed in OpenDesign)
+ * in six colorways: tile*.svg with the background tile, clear*.svg transparent;
+ * -16 and -32 files are hand-tuned for those sizes. tools/build-icon-svgs.mjs
+ * writes those SVGs; run it first when the mark changes.
  *
  *   colors/blue/tile-16.svg, tile-32.svg, tile.svg -> icon-16/32/48/128.png
  *     (manifest "icons": Chrome Web Store, extensions page; blue is the main color)

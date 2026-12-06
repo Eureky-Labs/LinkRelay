@@ -193,7 +193,7 @@ linkrelay/
 │   ├── appearance.js     toolbar icon color and background setting
 │   ├── icons.js          Lucide UI icons (via better-icons), built with createElementNS
 │   └── locales/          12 dictionaries: en, id, de, es, fr, it, pt-BR, ru, ja, ko, zh-CN, zh-TW
-├── icons/                "Depth Pass / Landing" mark (designed in OpenDesign): colors/<color>/ tile*.svg and clear*.svg in six colorways, rendered PNGs; icon-*.png = blue tile for the manifest
+├── icons/                "Arc" mark (designed in OpenDesign): colors/<color>/ tile*.svg and clear*.svg in six colorways (written by tools/build-icon-svgs.mjs), rendered PNGs; icon-*.png = blue tile for the manifest
 ├── tests/                Node tests, browser/smoke.mjs and smoke-firefox.mjs (real-browser smoke tests), fixtures/ (HTML pages for manual testing)
 ├── tools/                render-icons.mjs (SVG -> PNG via a Chromium binary, CHROME_PATH); static checks; package.mjs (both store zips); firefox-manifest.mjs
 ├── README.md  SECURITY.md  PRIVACY.md  TESTING.md  LICENSE   (LICENSE: GNU GPL v3.0)

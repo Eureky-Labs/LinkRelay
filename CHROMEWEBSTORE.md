@@ -22,9 +22,9 @@ Everything the Chrome Web Store developer dashboard asks for, ready to paste. Th
 | Field | Value |
 |---|---|
 | Name (manifest) | LinkRelay – Open Links in Another Window (`__MSG_extName__`, localized; the toolbar tooltip is just LinkRelay) |
-| Version | 1.0.0 (bump `manifest.json` for every upload; the store rejects a version that isn't higher) |
+| Version | 1.0.1 (bump `manifest.json` for every upload; the store rejects a version that isn't higher) |
 | Manifest | V3, `minimum_chrome_version` 116 |
-| Package | `dist/linkrelay-1.0.0.zip` from `npm run package` |
+| Package | `dist/linkrelay-1.0.1.zip` from `npm run package` |
 
 ## Store listing tab
 
@@ -192,6 +192,7 @@ The same zip can be submitted at https://partner.microsoft.com/dashboard/microso
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
+| 1.0.1 | 2026-12-06 | New icon: the arc mark, in all six colours and both styles. New store screenshots and promo tile. | Not submitted yet |
 | 1.0.0 | 2026-11-29 | First release: route link clicks from a tab or a whole window to another window; new or reused tab; site lists; window names; right-click menu; 12 interface languages. | Submitted 2026-12-03; live on the Chrome Web Store 2026-12-04: https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj |
 
 ## Rejection history

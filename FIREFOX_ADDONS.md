@@ -26,13 +26,13 @@ Facts about AMO come from Mozilla's Extension Workshop pages and the public AMO 
 | Field | Value |
 |---|---|
 | Name (manifest) | LinkRelay – Open Links in Another Window (`__MSG_extName__`, localized; the toolbar tooltip is just LinkRelay) |
-| Version | 1.0.0 (bump `linkrelay/manifest.json` for every upload; AMO rejects a version number that already exists for the add-on) |
+| Version | 1.0.1 (bump `linkrelay/manifest.json` for every upload; AMO rejects a version number that already exists for the add-on) |
 | Manifest | V3, event page (`background.scripts: ["background.js"]`, `type: "module"`) |
 | Add-on ID | `linkrelay@eurekylabs.com` (`browser_specific_settings.gecko.id`). Permanent on AMO. Never change it. |
 | Minimum Firefox | 140.0 (desktop). First release that reads `data_collection_permissions`; also covers `optional_host_permissions` (128) and `commands.openShortcutSettings` (137). 140 is an ESR release. |
 | Data collection | `data_collection_permissions: { required: ["none"] }` |
 | Incognito | `not_allowed` |
-| Package | `dist/linkrelay-firefox-1.0.0.zip` from `npm run package` (limit on AMO: 200 MB; this is under 1 MB) |
+| Package | `dist/linkrelay-firefox-1.0.1.zip` from `npm run package` (limit on AMO: 200 MB; this is under 1 MB) |
 
 The Firefox zip has the same runtime files as the Chrome zip. Only `manifest.json` differs, and it is generated from `linkrelay/manifest.json` by `linkrelay/tools/firefox-manifest.mjs` (the differences are listed at the top of that file).
 
@@ -216,18 +216,20 @@ Mozilla says almost all listing text, including the name, can be localized, with
 
 ## Version notes
 
-The "Version notes" field (release notes, shown on the version's page). Paste for 1.0.0:
+The "Version notes" field (release notes, shown on the version's page). Paste for 1.0.1:
 
 ```
-First release. Route link clicks from one tab, or from a whole window, to another window you choose. New tab or one reused tab, site allow and block lists, window names, optional right-click menu, 12 interface languages. Collects no data.
+New icon: the arc mark, in all six colours and both styles (with and without a background). No other changes.
 ```
+
+1.0.0 (first release): Route link clicks from one tab, or from a whole window, to another window you choose. New tab or one reused tab, site allow and block lists, window names, optional right-click menu, 12 interface languages. Collects no data.
 
 ## Review notes (Notes for Reviewers)
 
 Paste into **Notes for Reviewers** on the Describe Add-on page (it is also under Manage Status & Versions → the version).
 
 ```
-LinkRelay 1.0.0 by Eureky Labs. Source: https://github.com/Eureky-Labs/LinkRelay (GPL-3.0-only).
+LinkRelay 1.0.1 by Eureky Labs. Source: https://github.com/Eureky-Labs/LinkRelay (GPL-3.0-only).
 
 SOURCE CODE
 No source submission is needed: there is no bundler, minifier, transpiler, template engine or generated JavaScript. The .js files in the package are the files in the repository, as written. The only derived file is manifest.json: it is generated from linkrelay/manifest.json by linkrelay/tools/firefox-manifest.mjs (event-page background, gecko ID, strict_min_version, data_collection_permissions, and menus as a required permission instead of the optional contextMenus that Chrome uses). The package is built by "cd linkrelay && npm run package" from the repository root; it only zips files. Mozilla's web-ext lint reports no errors on this package; its one warning concerns Firefox for Android, which this add-on doesn't support (no windows API).
