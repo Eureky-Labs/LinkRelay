@@ -74,6 +74,8 @@ function stateCard() {
   if (unsupported()) return { tone: 'idle', key: 'unsupported' };
   switch (code) {
     case 'ok': return { tone: 'on', key: 'ok', params: { window: target } };
+    case 'auto-site':
+      return { tone: 'on', key: 'autoSite', params: { host: host() }, action: [t('site.unauto'), () => onSiteList('auto', false)] };
     case 'disabled': return { tone: 'idle', key: 'disabled' };
     case 'tab-exception': return { tone: 'idle', key: 'tabException' };
     case 'target-closed': return { tone: 'warn', key: 'targetClosed' };
@@ -244,7 +246,7 @@ function renderSite() {
   $('grant-site').textContent = t('site.grant', { host: h });
   $('revoke-site').hidden = kind !== 'persistent';
 
-  for (const id of ['block-site', 'unblock-site', 'allow-site', 'disallow-site']) $(id).hidden = true;
+  for (const id of ['block-site', 'unblock-site', 'allow-site', 'disallow-site', 'auto-site', 'unauto-site']) $(id).hidden = true;
   const note = $('list-note');
   note.hidden = true;
   if (!site.host) return;
@@ -254,6 +256,12 @@ function renderSite() {
     $('unblock-site').hidden = false;
   } else {
     $('block-site').hidden = false;
+  }
+  if (site.autoBy && site.autoBy.length) {
+    parts.push(t('site.autoBy', { entries: site.autoBy.join(', ') }));
+    $('unauto-site').hidden = false;
+  } else if (!(site.blockedBy && site.blockedBy.length)) {
+    $('auto-site').hidden = false;
   }
   if (site.listMode === 'allowlist') {
     if (site.allowedBy && site.allowedBy.length) {
@@ -419,6 +427,8 @@ function bind() {
   $('revoke-site').addEventListener('click', onRevokeSite);
   $('block-site').addEventListener('click', () => onSiteList('block', true));
   $('unblock-site').addEventListener('click', () => onSiteList('block', false));
+  $('auto-site').addEventListener('click', () => onSiteList('auto', true));
+  $('unauto-site').addEventListener('click', () => onSiteList('auto', false));
   $('allow-site').addEventListener('click', () => onSiteList('allow', true));
   $('disallow-site').addEventListener('click', () => onSiteList('allow', false));
   $('allow-all').addEventListener('click', () => openPage('options.html#access'));

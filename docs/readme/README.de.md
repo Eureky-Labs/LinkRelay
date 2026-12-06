@@ -76,7 +76,9 @@ Behalte Suchergebnisse, eine Leseliste oder eine Dokumentation in einem Fenster 
 - **Alle pausieren** mit einem Klick, wenn sich Links eine Weile normal öffnen sollen.
 - **Website-Listen.** Erlaube oder blockiere bestimmte Websites, oder leite Links nur von Websites weiter, die du aufgelistet hast.
 - **Normale Klicks bleiben normal.** Strg-Klick, Cmd-Klick, Mittelklick, Rechtsklick und Download-Links funktionieren wie gewohnt.
-- **Optionales Kontextmenü:** „Link im Weiterleitungsfenster öffnen“.
+- **Manche Links immer im anderen Fenster öffnen.** Trage Websites wie `google.com/maps` ein, und Links dorthin öffnen sich von jeder Seite aus im anderen Fenster, ohne dass du eine Weiterleitung startest. Oder trage Websites ein, auf denen jeder Link dorthin gehen soll.
+- **Alt+Shift+Klick** (⌥⇧-Klick auf dem Mac) öffnet einen einzelnen Link im anderen Fenster.
+- **Optionales Kontextmenü:** „Link im anderen Fenster öffnen“.
 - **12 Sprachen:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. Die Oberfläche folgt der Sprache deines Browsers, oder du wählst in den Einstellungen eine aus.
 - **Heller und dunkler Modus** und sechs Farben für das Symbol in der Symbolleiste.
 

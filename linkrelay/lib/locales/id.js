@@ -39,6 +39,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': 'Aktif: tautan dibuka di {window}',
   'state.ok.body': 'Klik tautan di halaman ini dan tautan akan terbuka di sana.',
+  'state.autoSite.title': 'Aktif untuk {host}: tautan dibuka di jendela lain',
+  'state.autoSite.body': 'Situs ini ada di daftar “Setiap tautan di situs ini”. Setiap tautan dibuka di jendela lain.',
   'state.noRoute.title': 'Nonaktif untuk tab ini',
   'state.noRoute.body': 'Pilih jendela di bawah, lalu tekan Mulai kirim tautan.',
   'state.paused.title': 'Dijeda',
@@ -129,6 +131,9 @@ export default Object.freeze({
   'site.blockedBy': 'Dinonaktifkan oleh entri {entries}.',
   'site.allowedBy': 'Diizinkan oleh {entries}.',
   'site.notListed': 'Hanya situs yang diizinkan yang mengirim tautan, dan situs ini tidak ada di daftar.',
+  'site.auto': 'Selalu kirim tautan dari situs ini',
+  'site.unauto': 'Berhenti selalu mengirim tautan dari situs ini',
+  'site.autoBy': 'Setiap tautan di situs ini dibuka di jendela lain (entri daftar {entries}).',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': 'Setelan',
@@ -150,6 +155,7 @@ export default Object.freeze({
   'status.notReady': 'Muat ulang halaman untuk memulai',
   'status.siteBlocked': 'Dinonaktifkan di situs ini',
   'status.siteNotAllowed': 'Situs ini tidak ada di daftar yang diizinkan',
+  'status.autoSite': 'Aktif untuk situs ini, tautan dibuka di jendela lain',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': 'Pilih jendela dulu.',
@@ -174,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'Ekstensi tidak menjawab. Tutup panel ini lalu buka lagi.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Buka tautan di jendela rute',
+  'menu.openLink': 'Buka tautan di jendela lain',
   'menu.togglePause': 'Jeda atau lanjutkan semua pengiriman',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -182,7 +188,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay: tautan mungkin tidak terbuka di jendela lain. Periksa di sana sebelum mengklik lagi.',
   'notice.failed': 'LinkRelay: tautan tidak dapat dikirim. Buka ikon toolbar untuk melihat penyebabnya.',
   'notice.menuLocalNetwork': 'LinkRelay: tautan ke alamat jaringan lokal tidak dikirim dari halaman publik. Buka tautan itu secara biasa.',
-  'notice.menuFailed': 'LinkRelay: tautan ini tidak dibuka. Halaman ini tidak punya rute, pengiriman sedang dijeda, atau situs ini dinonaktifkan. Buka ikon toolbar untuk melihat penyebabnya.',
+  'notice.menuFailed': 'LinkRelay: tautan ini tidak dibuka. Pengiriman sedang dijeda, atau LinkRelay dinonaktifkan di situs ini atau di tab ini. Buka ikon toolbar untuk melihat penyebabnya.',
   'notice.unavailable': 'LinkRelay: ekstensi dimuat ulang. Muat ulang halaman ini.',
   'notice.dismiss': 'Tutup',
 
@@ -195,6 +201,7 @@ export default Object.freeze({
   'nav.windows': 'Nama jendela',
   'nav.access': 'Akses situs',
   'nav.lists': 'Daftar situs',
+  'nav.always': 'Jendela lain',
   'nav.extras': 'Menu dan tombol',
   'nav.privacy': 'Privasi',
   'general.heading': 'Bahasa dan default',
@@ -238,10 +245,21 @@ export default Object.freeze({
   'lists.entry': 'Situs',
   'lists.block.add': 'Blokir situs',
   'lists.allow.add': 'Izinkan situs',
+  'always.heading': 'Selalu buka di jendela lain',
+  'always.note': 'Daftar ini berfungsi tanpa memulai rute. LinkRelay perlu akses ke halaman yang Anda klik, jadi izinkan semua situs web di atas agar bisa dipakai di mana saja. Tautan yang Anda klik di jendela lain itu sendiri terbuka seperti biasa.',
+  'always.window.label': 'Jendela lain',
+  'always.window.auto': 'Otomatis: satu-satunya jendela lain, atau jendela baru',
+  'always.links.heading': 'Tautan ke situs ini',
+  'always.links.note': 'Dari halaman mana pun, tautan ke salah satu situs ini dibuka di jendela lain. Tambahkan path untuk mempersempit, misalnya google.com/maps.',
+  'always.links.empty': 'Belum ada situs.',
+  'always.auto.heading': 'Setiap tautan di situs ini',
+  'always.auto.note': 'Di situs ini setiap tautan dibuka di jendela lain, seolah Anda sudah memulai pengiriman tautan dari panel.',
+  'always.auto.empty': 'Belum ada situs.',
+  'always.add': 'Tambah',
   'extras.heading': 'Menu klik kanan dan pintasan',
   'menu.heading': 'Menu klik kanan',
-  'menu.note': 'Menambahkan “Buka tautan di jendela rute” ke menu tautan, dan “Jeda atau lanjutkan semua pengiriman” ke menu ikon toolbar. Browser akan meminta izin menu, yang tidak memberi akses ke halaman.',
-  'menu.noteFirefox': 'Menambahkan “Buka tautan di jendela rute” ke menu tautan, dan “Jeda atau lanjutkan semua pengiriman” ke menu ikon toolbar.',
+  'menu.note': 'Menambahkan “Buka tautan di jendela lain” ke menu tautan, dan “Jeda atau lanjutkan semua pengiriman” ke menu ikon toolbar. Browser akan meminta izin menu, yang tidak memberi akses ke halaman.',
+  'menu.noteFirefox': 'Menambahkan “Buka tautan di jendela lain” ke menu tautan, dan “Jeda atau lanjutkan semua pengiriman” ke menu ikon toolbar.',
   'menu.on': 'Menu klik kanan aktif.',
   'menu.off': 'Menu klik kanan nonaktif.',
   'menu.enable': 'Aktifkan menu klik kanan',
@@ -251,6 +269,7 @@ export default Object.freeze({
   'keys.pause': 'Jeda atau lanjutkan semua pengiriman',
   'keys.none': 'Belum diatur',
   'keys.change': 'Ubah pintasan',
+  'keys.quickClick': 'Alt+Shift+klik tautan untuk membukanya di jendela lain (⌥⇧-klik di Mac)',
   'privacy.heading': 'Privasi',
   'privacy.local': 'Hanya berjalan di komputer ini. Tanpa akun, tanpa analitik, dan tanpa permintaan jaringan sendiri.',
   'privacy.reads': 'Hanya membaca alamat tautan yang Anda klik di halaman yang mengirim tautan.',

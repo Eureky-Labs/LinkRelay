@@ -66,20 +66,50 @@
   }
 
   /**
-   * Pure check of the event-level conditions.
+   * Pure check of the event-level conditions. With `{ quick: true }` the
+   * click must instead carry exactly Alt+Shift (the quick-click shortcut:
+   * open this one link in the other window).
    * @param {{type?:string,isTrusted:boolean,button:number,ctrlKey:boolean,
    *          metaKey:boolean,shiftKey:boolean,altKey:boolean,defaultPrevented:boolean}} ev
    */
-  function classifyEvent(ev) {
+  function classifyEvent(ev, { quick = false } = {}) {
     if (!ev || typeof ev !== 'object') return { eligible: false, reason: 'no-event' };
     if (ev.type !== undefined && ev.type !== 'click') return { eligible: false, reason: 'not-click' };
     if (ev.isTrusted !== true) return { eligible: false, reason: 'untrusted' };
     if (ev.defaultPrevented) return { eligible: false, reason: 'default-prevented' };
     if (ev.button !== 0) return { eligible: false, reason: 'not-primary-button' };
+    if (quick) {
+      if (ev.altKey && ev.shiftKey && !ev.ctrlKey && !ev.metaKey) return { eligible: true };
+      return { eligible: false, reason: 'not-quick-click' };
+    }
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) {
       return { eligible: false, reason: 'modifier-key' };
     }
     return { eligible: true };
+  }
+
+  /**
+   * Whether a link URL matches an entry of the "links to these sites" list:
+   * "host" or "host/path". The host covers its subdomains (no lookalikes);
+   * a path matches itself and anything below it, on segment boundaries.
+   * Entries are already normalized (lowercase host, percent-encoded path).
+   */
+  function matchesLinkEntry(entry, url) {
+    if (typeof entry !== 'string' || entry === '' || typeof url !== 'string') return false;
+    const slash = entry.indexOf('/');
+    const host = slash < 0 ? entry : entry.slice(0, slash);
+    const path = slash < 0 ? '' : entry.slice(slash);
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch {
+      return false;
+    }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+    const h = parsed.hostname.replace(/\.$/, '').toLowerCase();
+    if (!host || !(h === host || h.endsWith(`.${host}`))) return false;
+    if (!path) return true;
+    return parsed.pathname === path || parsed.pathname.startsWith(`${path}/`);
   }
 
   /**
@@ -174,9 +204,9 @@
     return null;
   }
 
-  /** Full decision for a DOM click event. */
-  function evaluateClick(event, doc) {
-    const ev = classifyEvent(event);
+  /** Full decision for a DOM click event (`options` as for classifyEvent). */
+  function evaluateClick(event, doc, options) {
+    const ev = classifyEvent(event, options);
     if (!ev.eligible) return ev;
     const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
     const link = findLink(path, doc);
@@ -189,6 +219,7 @@
     isHttpUrl,
     classifyEvent,
     classifyLink,
+    matchesLinkEntry,
     findLink,
     evaluateClick,
     MAX_URL_LENGTH

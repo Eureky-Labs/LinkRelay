@@ -16,7 +16,8 @@ const STATUS_KEYS = Object.freeze({
   'unsupported-page': 'status.unsupportedPage',
   'not-ready': 'status.notReady',
   'site-blocked': 'status.siteBlocked',
-  'site-not-allowed': 'status.siteNotAllowed'
+  'site-not-allowed': 'status.siteNotAllowed',
+  'auto-site': 'status.autoSite'
 });
 
 const ERROR_KEYS = Object.freeze({

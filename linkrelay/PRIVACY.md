@@ -19,6 +19,7 @@ Readable only by extension pages; content scripts cannot access it. Contents:
 - Routing rules: random rule ID, scope (`tab` or `window`), the source tab or window ID, the destination window ID, enabled flag, opening mode, activate/focus options, the dedicated tab ID, and a "destination closed" flag. These are browser-session IDs, not durable identities.
 - The pause flag.
 - Session-local window labels ("Window 1", ...) and any aliases you typed for windows.
+- Which window is "the other window" for the always-open lists, if one was picked or used: a window ID.
 - A change counter.
 
 It is reset on extension install, update or reload, and at browser startup. Rules are removed as their tabs and windows close. Rules are never restored across a browser restart.
@@ -29,7 +30,10 @@ It is reset on extension install, update or reload, and at browser startup. Rule
 - Your language setting, under the key `uiLanguage`: one of `auto` (follow the browser language), `en`, `id`, `de`, `es`, `fr`, `it`, `pt-BR`, `ru`, `ja`, `ko`, `zh-CN` or `zh-TW`. It holds only that choice.
 - Your toolbar icon look, under the keys `iconColor` (`blue`, `ink`, `orange`, `teal`, `berry` or `violet`) and `iconStyle` (`tile` or `clear`). They hold only those choices.
 - Firefox only: whether the right-click menu is on, under the key `menuEnabled` (`true` or `false`). In Chrome and Edge the browser's permission records this instead.
-- The site allowlist and blocklist, if you use them: the list mode and the **host names you added** (for example `example.com`). Entries are reduced to the host name before saving, so a pasted URL's path, query or fragment is never stored. "Turn off on this site" in the popup stores the current page's host name, and only when you click it. The lists stay on this device until you remove entries or uninstall the extension; they are never synced or sent anywhere.
+- The site allowlist and blocklist, and the **Every link on these sites** list, if you use them: the list mode and the **host names you added** (for example `example.com`). Entries are reduced to the host name before saving, so a pasted URL's path, query or fragment is never stored. "Turn off on this site" and "Always send links from this site" in the popup store the current page's host name, and only when you click them.
+- The **Links to these sites** list, if you use it: the host names you added, each with the **path you typed**, if any (for example `google.com/maps`). Query and fragment are dropped before saving. Nothing is added to it automatically.
+- Whether Alt+Shift+click (quick click) is on, under the key `quickClick`, if you turned it off.
+- The lists stay on this device until you remove entries or uninstall the extension; they are never synced or sent anywhere.
 
 ### Never stored
 

@@ -11,6 +11,7 @@ import { IS_FIREFOX, applyIconColor as showIconColor, loadIconColor } from './li
 import { menuPermission } from './lib/permissions.js';
 
 const BROAD_ORIGINS = ['http://*/*', 'https://*/*'];
+const SITE_LIST_NAMES = ['block', 'allow', 'links', 'auto'];
 let t = createTranslator('en');
 let language = null;
 let view = null;
@@ -109,7 +110,7 @@ function renderSiteLists() {
   const lists = view.sites;
   for (const input of document.querySelectorAll('input[name="site-mode"]')) input.checked = input.value === lists.mode;
   $('allow-unused').hidden = lists.mode === 'allowlist';
-  for (const name of ['block', 'allow']) {
+  for (const name of SITE_LIST_NAMES) {
     const ul = $(`${name}-list`);
     ul.hidden = lists[name].length === 0;
     $(`no-${name}`).hidden = lists[name].length > 0;
@@ -117,6 +118,18 @@ function renderSiteLists() {
       el('span', { class: 'grow' }, el('code', { text: entry })),
       button('common.remove', () => act('removeSite', { list: name, entry }), 'btn--text btn--danger'))));
   }
+}
+
+/** "The other window" for the always-open lists: automatic, or one window. */
+function renderListWindow() {
+  const select = $('list-window');
+  const options = [el('option', { text: t('always.window.auto'), attrs: { value: '' } })];
+  for (const w of view.windows) {
+    options.push(el('option', { text: windowName(t, w.number, w.alias), attrs: { value: String(w.id) } }));
+  }
+  select.replaceChildren(...options);
+  select.value = view.listWindowId === null ? '' : String(view.listWindowId);
+  $('quick-click').checked = view.quickClick === true;
 }
 
 function renderMenu() {
@@ -171,6 +184,7 @@ function render() {
   renderWindows();
   renderOrigins();
   renderSiteLists();
+  renderListWindow();
   renderMenu();
   renderKeys();
 }
@@ -274,7 +288,7 @@ function bind() {
   for (const input of document.querySelectorAll('input[name="site-mode"]')) {
     input.addEventListener('change', () => act('setSiteMode', { mode: input.value }));
   }
-  for (const name of ['block', 'allow']) {
+  for (const name of SITE_LIST_NAMES) {
     $(`${name}-form`).addEventListener('submit', async (event) => {
       event.preventDefault();
       showError(null);
@@ -287,6 +301,11 @@ function bind() {
       await refresh();
     });
   }
+  $('list-window').addEventListener('change', (e) => {
+    const value = e.target.value;
+    act('setListWindow', { windowId: value === '' ? null : Number(value) });
+  });
+  $('quick-click').addEventListener('change', (e) => act('setQuickClick', { enabled: e.target.checked }));
   bindLanguageSelect($('language'), applyLanguage);
   for (const input of document.querySelectorAll('input[name="icon-style"]')) {
     input.addEventListener('change', async () => {

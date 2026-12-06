@@ -39,6 +39,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': 'Ativado: os links vão para {window}',
   'state.ok.body': 'Clique em um link desta página e ele abrirá lá.',
+  'state.autoSite.title': 'Ativado para {host}: os links vão para a outra janela',
+  'state.autoSite.body': 'Este site está na sua lista “Todos os links destes sites”. Todos os links abrem na outra janela.',
   'state.noRoute.title': 'Desativado nesta guia',
   'state.noRoute.body': 'Escolha uma janela abaixo e clique em Começar a enviar links.',
   'state.paused.title': 'Em pausa',
@@ -129,6 +131,9 @@ export default Object.freeze({
   'site.blockedBy': 'Desativado pela entrada {entries}.',
   'site.allowedBy': 'Permitido por {entries}.',
   'site.notListed': 'Só os sites permitidos enviam links, e este não está na lista.',
+  'site.auto': 'Sempre enviar links deste site',
+  'site.unauto': 'Parar de enviar sempre os links deste site',
+  'site.autoBy': 'Todos os links deste site abrem na outra janela (entrada da lista {entries}).',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': 'Configurações',
@@ -150,6 +155,7 @@ export default Object.freeze({
   'status.notReady': 'Recarregue a página para começar',
   'status.siteBlocked': 'Desativado neste site',
   'status.siteNotAllowed': 'Este site não está na lista de permitidos',
+  'status.autoSite': 'Ativado para este site, os links abrem em outra janela',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': 'Escolha uma janela primeiro.',
@@ -174,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'A extensão não respondeu. Feche este painel e abra-o de novo.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Abrir link na janela da rota',
+  'menu.openLink': 'Abrir link na outra janela',
   'menu.togglePause': 'Pausar ou retomar todos os envios',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -182,7 +188,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay: o link pode não ter aberto na outra janela. Confira lá antes de clicar de novo.',
   'notice.failed': 'LinkRelay: não foi possível enviar o link. Abra o ícone da barra de ferramentas para ver o motivo.',
   'notice.menuLocalNetwork': 'LinkRelay: links para endereços da rede local não são enviados de uma página pública. Abra o link normalmente.',
-  'notice.menuFailed': 'LinkRelay: este link não foi aberto. Não há rota nesta página, o envio está em pausa ou este site está desativado. Abra o ícone da barra de ferramentas para ver o motivo.',
+  'notice.menuFailed': 'LinkRelay: este link não foi aberto. O envio está em pausa ou o LinkRelay está desativado neste site ou nesta guia. Abra o ícone da barra de ferramentas para ver o motivo.',
   'notice.unavailable': 'LinkRelay: a extensão foi recarregada. Recarregue esta página.',
   'notice.dismiss': 'Dispensar',
 
@@ -195,6 +201,7 @@ export default Object.freeze({
   'nav.windows': 'Nomes de janelas',
   'nav.access': 'Acesso a sites',
   'nav.lists': 'Listas de sites',
+  'nav.always': 'Outra janela',
   'nav.extras': 'Menu e teclas',
   'nav.privacy': 'Privacidade',
   'general.heading': 'Idioma e padrões',
@@ -238,10 +245,21 @@ export default Object.freeze({
   'lists.entry': 'Site',
   'lists.block.add': 'Bloquear site',
   'lists.allow.add': 'Permitir site',
+  'always.heading': 'Sempre abrir na outra janela',
+  'always.note': 'Estas listas funcionam sem iniciar uma rota. O LinkRelay precisa de acesso à página em que você clica, então permita todos os sites acima para usá-las em qualquer lugar. Os links em que você clica dentro da própria outra janela abrem normalmente.',
+  'always.window.label': 'A outra janela',
+  'always.window.auto': 'Automática: a única outra janela ou uma nova',
+  'always.links.heading': 'Links para estes sites',
+  'always.links.note': 'De qualquer página, um link para um destes sites abre na outra janela. Adicione o caminho do endereço para restringir, como google.com/maps.',
+  'always.links.empty': 'Nenhum site ainda.',
+  'always.auto.heading': 'Todos os links destes sites',
+  'always.auto.note': 'Nestes sites, todos os links abrem na outra janela, como se você tivesse começado a enviar links pelo painel.',
+  'always.auto.empty': 'Nenhum site ainda.',
+  'always.add': 'Adicionar',
   'extras.heading': 'Menu do botão direito e atalhos',
   'menu.heading': 'Menu do botão direito',
-  'menu.note': 'Adiciona “Abrir link na janela da rota” ao menu dos links e “Pausar ou retomar todos os envios” ao menu do ícone da barra de ferramentas. O navegador pede a permissão de menus, que não dá acesso às páginas.',
-  'menu.noteFirefox': 'Adiciona “Abrir link na janela da rota” ao menu dos links e “Pausar ou retomar todos os envios” ao menu do ícone da barra de ferramentas.',
+  'menu.note': 'Adiciona “Abrir link na outra janela” ao menu dos links e “Pausar ou retomar todos os envios” ao menu do ícone da barra de ferramentas. O navegador pede a permissão de menus, que não dá acesso às páginas.',
+  'menu.noteFirefox': 'Adiciona “Abrir link na outra janela” ao menu dos links e “Pausar ou retomar todos os envios” ao menu do ícone da barra de ferramentas.',
   'menu.on': 'O menu do botão direito está ativado.',
   'menu.off': 'O menu do botão direito está desativado.',
   'menu.enable': 'Ativar menu do botão direito',
@@ -251,6 +269,7 @@ export default Object.freeze({
   'keys.pause': 'Pausar ou retomar todos os envios',
   'keys.none': 'Não definido',
   'keys.change': 'Alterar atalhos',
+  'keys.quickClick': 'Alt+Shift+clique em um link o abre na outra janela (⌥⇧+clique no Mac)',
   'privacy.heading': 'Privacidade',
   'privacy.local': 'Funciona somente neste computador. Sem conta, sem análises e sem solicitações de rede próprias.',
   'privacy.reads': 'Lê apenas o endereço de um link em que você clica em uma página que envia links.',

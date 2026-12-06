@@ -22,6 +22,7 @@
       <a href="#windows" data-i18n="nav.windows">Window names</a>
       <a href="#access" data-i18n="nav.access">Site access</a>
       <a href="#lists" data-i18n="nav.lists">Site lists</a>
+      <a href="#always" data-i18n="nav.always">Other window</a>
       <a href="#extras" data-i18n="nav.extras">Menu and keys</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
     </nav>
@@ -143,6 +144,41 @@
         </div>
       </section>
 
+      <section id="always" class="card" aria-labelledby="always-heading">
+        <div class="card__head">
+          <h2 id="always-heading" data-i18n="always.heading">Always open in the other window</h2>
+          <p data-i18n="always.note"></p>
+        </div>
+        <div class="field">
+          <label class="label" for="list-window" data-i18n="always.window.label">The other window</label>
+          <select id="list-window"></select>
+        </div>
+        <div class="lists">
+          <form id="links-form" aria-labelledby="links-heading">
+            <h3 id="links-heading" data-i18n="always.links.heading">Links to these sites</h3>
+            <p class="note" data-i18n="always.links.note"></p>
+            <label class="label" for="links-entry" data-i18n="lists.entry">Site</label>
+            <div class="add-row">
+              <input type="text" id="links-entry" maxlength="2048" autocomplete="off" spellcheck="false">
+              <button type="submit" class="btn" data-i18n="always.add">Add</button>
+            </div>
+            <ul id="links-list" class="list" aria-labelledby="links-heading"></ul>
+            <p id="no-links" class="empty" data-i18n="always.links.empty" hidden></p>
+          </form>
+          <form id="auto-form" aria-labelledby="auto-heading">
+            <h3 id="auto-heading" data-i18n="always.auto.heading">Every link on these sites</h3>
+            <p class="note" data-i18n="always.auto.note"></p>
+            <label class="label" for="auto-entry" data-i18n="lists.entry">Site</label>
+            <div class="add-row">
+              <input type="text" id="auto-entry" maxlength="2048" autocomplete="off" spellcheck="false">
+              <button type="submit" class="btn" data-i18n="always.add">Add</button>
+            </div>
+            <ul id="auto-list" class="list" aria-labelledby="auto-heading"></ul>
+            <p id="no-auto" class="empty" data-i18n="always.auto.empty" hidden></p>
+          </form>
+        </div>
+      </section>
+
       <section id="extras" class="card" aria-labelledby="extras-heading">
         <div class="card__head">
           <h2 id="extras-heading" data-i18n="extras.heading">Right-click menu and shortcuts</h2>
@@ -162,6 +198,7 @@
           <dt data-i18n="keys.open">Open the panel</dt><dd id="key-open"></dd>
           <dt data-i18n="keys.pause">Pause or resume all routing</dt><dd id="key-pause"></dd>
         </dl>
+        <label class="toggle"><span data-i18n="keys.quickClick">Alt+Shift+click a link to open it in the other window (⌥⇧-click on a Mac)</span><input type="checkbox" class="switch" role="switch" id="quick-click"></label>
         <div class="row">
           <button type="button" id="change-keys" class="btn" data-icon="settings"><span data-i18n="keys.change">Change shortcuts</span></button>
         </div>

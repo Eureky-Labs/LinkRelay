@@ -76,7 +76,9 @@ Simpan hasil pencarian, daftar bacaan, atau dokumentasi di satu jendela dan baca
 - **Jeda semua** dengan satu klik saat tautan perlu terbuka seperti biasa untuk sementara.
 - **Daftar situs.** Izinkan atau blokir situs tertentu, atau kirim tautan hanya dari situs yang ada di daftar Anda.
 - **Klik biasa tetap biasa.** Ctrl-klik, Cmd-klik, klik tengah, klik kanan, dan tautan unduhan berfungsi seperti biasa.
-- **Menu klik kanan opsional:** “Buka tautan di jendela rute”.
+- **Selalu buka tautan tertentu di jendela lain.** Daftarkan situs seperti `google.com/maps`, dan tautan ke situs itu terbuka di jendela lain dari halaman mana pun, tanpa memulai rute. Atau daftarkan situs yang semua tautannya harus dibuka di sana.
+- **Alt+Shift+klik** (⌥⇧-klik di Mac) membuka satu tautan di jendela lain.
+- **Menu klik kanan opsional:** “Buka tautan di jendela lain”.
 - **12 bahasa:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. Antarmuka mengikuti bahasa browser Anda, atau pilih sendiri di Setelan.
 - **Mode terang dan gelap**, serta enam warna ikon toolbar.
 

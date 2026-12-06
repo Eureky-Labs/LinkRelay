@@ -48,12 +48,18 @@ test('"Open link in route destination" dispatches through the active rule', asyn
   assert.equal(f.log.created[0].url, 'https://dest.example/page');
 });
 
-test('menu respects pause, missing route, site lists and URL validation, with a notice', async () => {
+test('menu respects pause, site lists and URL validation, with a notice; without a route it uses the other window', async () => {
   const { f, B, src, ui, menu } = await setup();
-  // No route: nothing opens; a notice is shown (script injected via the menu's activeTab grant).
-  assert.equal((await menu(src.id, 'https://dest.example/')).reason, 'no-route');
+  // Paused: nothing opens; a notice is shown (script injected via the menu's activeTab grant).
+  await ui('setPaused', { paused: true });
+  assert.equal((await menu(src.id, 'https://dest.example/')).reason, 'paused');
   const notices = () => f.log.messages.filter((m) => m.tabId === src.id && m.message.type === 'notice');
   assert.equal(notices().at(-1).message.code, 'menu-failed');
+  await ui('setPaused', { paused: false });
+  // No route: the link opens in the other window (here the only other one).
+  assert.equal((await menu(src.id, 'https://dest.example/')).status, 'dispatched');
+  assert.equal(f.log.created.at(-1).windowId, B.id);
+  const opened = f.log.created.length;
 
   await ui('setRoute', { scope: 'tab', tabId: src.id, targetWindowId: B.id, mode: 'new-tab' });
   await ui('setPaused', { paused: true });
@@ -67,7 +73,7 @@ test('menu respects pause, missing route, site lists and URL validation, with a 
   for (const bad of ['javascript:alert(1)', 'https://u:p@dest.example/', 'file:///etc/passwd', undefined]) {
     assert.equal((await menu(src.id, bad)).status, 'rejected', String(bad));
   }
-  assert.equal(f.log.created.length, 0);
+  assert.equal(f.log.created.length, opened);
   assert.equal((await menu(src.id, 'https://dest.example/')).status, 'dispatched');
 });
 

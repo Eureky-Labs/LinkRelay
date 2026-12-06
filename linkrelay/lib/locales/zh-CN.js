@@ -39,6 +39,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': '已开启：链接会在 {window} 中打开',
   'state.ok.body': '在此页面点击链接，就会在那里打开。',
+  'state.autoSite.title': '已对 {host} 开启：链接会在另一个窗口中打开',
+  'state.autoSite.body': '此网站在“这些网站上的所有链接”列表中，所有链接都会在另一个窗口中打开。',
   'state.noRoute.title': '此标签页未转发',
   'state.noRoute.body': '在下方选择一个窗口，然后点击“开始转发链接”。',
   'state.paused.title': '已暂停',
@@ -129,6 +131,9 @@ export default Object.freeze({
   'site.blockedBy': '已被屏蔽条目 {entries} 关闭。',
   'site.allowedBy': '由 {entries} 允许。',
   'site.notListed': '只有允许的网站会转发链接，此网站不在列表中。',
+  'site.auto': '始终转发此网站的链接',
+  'site.unauto': '不再始终转发此网站的链接',
+  'site.autoBy': '此网站上的所有链接都会在另一个窗口中打开（列表条目 {entries}）。',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': '设置',
@@ -150,6 +155,7 @@ export default Object.freeze({
   'status.notReady': '重新加载页面即可开始',
   'status.siteBlocked': '已在此网站关闭',
   'status.siteNotAllowed': '此网站不在允许列表中',
+  'status.autoSite': '已对此网站开启，链接会在另一个窗口中打开',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': '请先选择一个窗口。',
@@ -174,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': '扩展程序没有响应。请关闭此面板后再打开一次。',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': '在转发的窗口中打开链接',
+  'menu.openLink': '在另一个窗口中打开链接',
   'menu.togglePause': '暂停或继续所有转发',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -182,7 +188,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay：链接可能没有在另一个窗口中打开。请先到那里确认，再点击一次。',
   'notice.failed': 'LinkRelay：无法转发此链接。请点击工具栏图标查看原因。',
   'notice.menuLocalNetwork': 'LinkRelay：公开网页上指向局域网地址的链接不会转发。请直接打开此链接。',
-  'notice.menuFailed': 'LinkRelay：此链接没有打开。此页面没有转发规则、转发已暂停，或此网站已关闭转发。请点击工具栏图标查看原因。',
+  'notice.menuFailed': 'LinkRelay：此链接没有打开。转发已暂停，或 LinkRelay 在此网站或此标签页中已关闭。请点击工具栏图标查看原因。',
   'notice.unavailable': 'LinkRelay：扩展程序已重新加载，请重新加载此页面。',
   'notice.dismiss': '关闭',
 
@@ -195,6 +201,7 @@ export default Object.freeze({
   'nav.windows': '窗口名称',
   'nav.access': '网站访问权限',
   'nav.lists': '网站列表',
+  'nav.always': '另一个窗口',
   'nav.extras': '菜单和快捷键',
   'nav.privacy': '隐私',
   'general.heading': '语言和默认值',
@@ -238,10 +245,21 @@ export default Object.freeze({
   'lists.entry': '网站',
   'lists.block.add': '屏蔽网站',
   'lists.allow.add': '允许网站',
+  'always.heading': '始终在另一个窗口中打开',
+  'always.note': '这些列表无需先设置转发规则即可使用。LinkRelay 需要能访问你点击的页面，因此要在所有网站上使用，请先在上方允许所有网站。在另一个窗口内部点击的链接会正常打开。',
+  'always.window.label': '另一个窗口',
+  'always.window.auto': '自动：唯一的另一个窗口，或新窗口',
+  'always.links.heading': '指向这些网站的链接',
+  'always.links.note': '在任何页面上，指向这些网站的链接都会在另一个窗口中打开。可加上路径来缩小范围，例如 google.com/maps。',
+  'always.links.empty': '还没有网站。',
+  'always.auto.heading': '这些网站上的所有链接',
+  'always.auto.note': '在这些网站上，所有链接都会在另一个窗口中打开，就像你在面板中开始转发链接一样。',
+  'always.auto.empty': '还没有网站。',
+  'always.add': '添加',
   'extras.heading': '右键菜单和快捷键',
   'menu.heading': '右键菜单',
-  'menu.note': '在链接的右键菜单中加入“在转发的窗口中打开链接”，并在工具栏图标的菜单中加入“暂停或继续所有转发”。浏览器会请求菜单权限，该权限无法访问网页内容。',
-  'menu.noteFirefox': '在链接的右键菜单中加入“在转发的窗口中打开链接”，并在工具栏图标的菜单中加入“暂停或继续所有转发”。',
+  'menu.note': '在链接的右键菜单中加入“在另一个窗口中打开链接”，并在工具栏图标的菜单中加入“暂停或继续所有转发”。浏览器会请求菜单权限，该权限无法访问网页内容。',
+  'menu.noteFirefox': '在链接的右键菜单中加入“在另一个窗口中打开链接”，并在工具栏图标的菜单中加入“暂停或继续所有转发”。',
   'menu.on': '右键菜单已开启。',
   'menu.off': '右键菜单已关闭。',
   'menu.enable': '开启右键菜单',
@@ -251,6 +269,7 @@ export default Object.freeze({
   'keys.pause': '暂停或继续所有转发',
   'keys.none': '未设置',
   'keys.change': '更改快捷键',
+  'keys.quickClick': 'Alt+Shift+点击链接，可在另一个窗口中打开它（Mac 上为 ⌥⇧+点击）',
   'privacy.heading': '隐私',
   'privacy.local': '仅在这台电脑上运行。无需账号，没有数据分析，也不会自行发出任何网络请求。',
   'privacy.reads': '只会读取你在转发链接的页面上点击的链接地址。',

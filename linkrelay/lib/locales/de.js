@@ -39,6 +39,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': 'An: Links öffnen in {window}',
   'state.ok.body': 'Klicke auf einen Link dieser Seite, dann öffnet er sich dort.',
+  'state.autoSite.title': 'An für {host}: Links öffnen im anderen Fenster',
+  'state.autoSite.body': 'Diese Website steht auf deiner Liste „Jeder Link auf diesen Websites“. Jeder Link öffnet sich im anderen Fenster.',
   'state.noRoute.title': 'Für diesen Tab aus',
   'state.noRoute.body': 'Wähle unten ein Fenster und tippe auf „Weiterleiten starten“.',
   'state.paused.title': 'Pausiert',
@@ -129,6 +131,9 @@ export default Object.freeze({
   'site.blockedBy': 'Ausgeschaltet durch den Eintrag {entries}.',
   'site.allowedBy': 'Erlaubt durch {entries}.',
   'site.notListed': 'Nur erlaubte Websites leiten Links weiter, und diese steht nicht in der Liste.',
+  'site.auto': 'Links von dieser Website immer weiterleiten',
+  'site.unauto': 'Links von dieser Website nicht mehr immer weiterleiten',
+  'site.autoBy': 'Jeder Link auf dieser Website öffnet sich im anderen Fenster (Listeneintrag {entries}).',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': 'Einstellungen',
@@ -150,6 +155,7 @@ export default Object.freeze({
   'status.notReady': 'Seite zum Starten neu laden',
   'status.siteBlocked': 'Auf dieser Website ausgeschaltet',
   'status.siteNotAllowed': 'Diese Website steht nicht auf der Erlaubtliste',
+  'status.autoSite': 'An für diese Website, Links öffnen in einem anderen Fenster',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': 'Wähle zuerst ein Fenster.',
@@ -174,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'Die Erweiterung hat nicht geantwortet. Schließe dieses Panel und öffne es erneut.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Link im Weiterleitungsfenster öffnen',
+  'menu.openLink': 'Link im anderen Fenster öffnen',
   'menu.togglePause': 'Alle Weiterleitungen pausieren oder fortsetzen',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -182,7 +188,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay: Der Link wurde möglicherweise nicht im anderen Fenster geöffnet. Prüfe dort, bevor du erneut klickst.',
   'notice.failed': 'LinkRelay: Der Link konnte nicht gesendet werden. Klicke auf das Symbol in der Symbolleiste, um den Grund zu sehen.',
   'notice.menuLocalNetwork': 'LinkRelay: Links zu Adressen im lokalen Netzwerk werden nicht von öffentlichen Seiten gesendet. Öffne den Link stattdessen normal.',
-  'notice.menuFailed': 'LinkRelay: Dieser Link wurde nicht geöffnet. Auf dieser Seite gibt es keine Weiterleitung, sie ist pausiert oder diese Website ist ausgeschaltet. Klicke auf das Symbol in der Symbolleiste, um den Grund zu sehen.',
+  'notice.menuFailed': 'LinkRelay: Dieser Link wurde nicht geöffnet. Die Weiterleitung ist pausiert, oder LinkRelay ist auf dieser Website oder in diesem Tab ausgeschaltet. Klicke auf das Symbol in der Symbolleiste, um den Grund zu sehen.',
   'notice.unavailable': 'LinkRelay: Die Erweiterung wurde neu geladen. Lade diese Seite neu.',
   'notice.dismiss': 'Schließen',
 
@@ -195,6 +201,7 @@ export default Object.freeze({
   'nav.windows': 'Fensternamen',
   'nav.access': 'Websitezugriff',
   'nav.lists': 'Websitelisten',
+  'nav.always': 'Anderes Fenster',
   'nav.extras': 'Menü und Tasten',
   'nav.privacy': 'Datenschutz',
   'general.heading': 'Sprache und Standardwerte',
@@ -238,10 +245,21 @@ export default Object.freeze({
   'lists.entry': 'Website',
   'lists.block.add': 'Website blockieren',
   'lists.allow.add': 'Website erlauben',
+  'always.heading': 'Immer im anderen Fenster öffnen',
+  'always.note': 'Diese Listen funktionieren, ohne dass du eine Weiterleitung startest. LinkRelay braucht Zugriff auf die Seite, auf die du klickst. Erlaube deshalb oben alle Websites, um sie überall zu nutzen. Links, die du im anderen Fenster selbst anklickst, öffnen sich normal.',
+  'always.window.label': 'Das andere Fenster',
+  'always.window.auto': 'Automatisch: das einzige andere Fenster oder ein neues',
+  'always.links.heading': 'Links zu diesen Websites',
+  'always.links.note': 'Von jeder Seite aus öffnet sich ein Link zu einer dieser Websites im anderen Fenster. Mit einem Pfad grenzt du es ein, etwa google.com/maps.',
+  'always.links.empty': 'Noch keine Websites.',
+  'always.auto.heading': 'Jeder Link auf diesen Websites',
+  'always.auto.note': 'Auf diesen Websites öffnet sich jeder Link im anderen Fenster, als hättest du im Panel das Weiterleiten von Links gestartet.',
+  'always.auto.empty': 'Noch keine Websites.',
+  'always.add': 'Hinzufügen',
   'extras.heading': 'Kontextmenü und Tastenkombinationen',
   'menu.heading': 'Kontextmenü',
-  'menu.note': 'Fügt „Link im Weiterleitungsfenster öffnen“ zum Menü von Links hinzu und „Alle Weiterleitungen pausieren oder fortsetzen“ zum Menü des Symbols in der Symbolleiste. Der Browser fragt nach seiner Menüberechtigung, die keinen Zugriff auf Seiten gibt.',
-  'menu.noteFirefox': 'Fügt „Link im Weiterleitungsfenster öffnen“ zum Menü von Links hinzu und „Alle Weiterleitungen pausieren oder fortsetzen“ zum Menü des Symbols in der Symbolleiste.',
+  'menu.note': 'Fügt „Link im anderen Fenster öffnen“ zum Menü von Links hinzu und „Alle Weiterleitungen pausieren oder fortsetzen“ zum Menü des Symbols in der Symbolleiste. Der Browser fragt nach seiner Menüberechtigung, die keinen Zugriff auf Seiten gibt.',
+  'menu.noteFirefox': 'Fügt „Link im anderen Fenster öffnen“ zum Menü von Links hinzu und „Alle Weiterleitungen pausieren oder fortsetzen“ zum Menü des Symbols in der Symbolleiste.',
   'menu.on': 'Das Kontextmenü ist an.',
   'menu.off': 'Das Kontextmenü ist aus.',
   'menu.enable': 'Kontextmenü einschalten',
@@ -251,6 +269,7 @@ export default Object.freeze({
   'keys.pause': 'Alle Weiterleitungen pausieren oder fortsetzen',
   'keys.none': 'Nicht festgelegt',
   'keys.change': 'Tastenkombinationen ändern',
+  'keys.quickClick': 'Alt+Shift+Klick auf einen Link öffnet ihn im anderen Fenster (⌥⇧-Klick auf dem Mac)',
   'privacy.heading': 'Datenschutz',
   'privacy.local': 'Läuft nur auf diesem Computer. Kein Konto, keine Analyse und keine eigenen Netzwerkanfragen.',
   'privacy.reads': 'Liest nur die Adresse eines Links, auf den du auf einer Seite klickst, die Links weiterleitet.',

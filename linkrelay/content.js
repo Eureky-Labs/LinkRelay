@@ -8,9 +8,12 @@
  *   service worker confirms an active route for this tab (handshake), and goes
  *   back to passthrough on any invalidation message.
  * - Reads only the clicked link's href/target/download attributes. Never reads
- *   page text, form values, cookies, or storage. On unrelated tabs the only
- *   message ever sent is a payload-free `hello` handshake; link URLs are sent
- *   only for clicks on a tab whose route the worker confirmed as active.
+ *   page text, form values, cookies, or storage. Without a click to take, the
+ *   only message ever sent is a payload-free `hello` handshake. A link URL is
+ *   sent only for a click the worker's snapshot says to take: any link on a
+ *   tab with an active route or on an auto-listed site, a link matching the
+ *   user's "links to these sites" list, or an Alt+Shift click (quick click)
+ *   where quick clicks are on.
  * - Idempotent: repeated injection into the same document re-uses the first
  *   instance (one listener, one routing message per click).
  * - Listens in the bubble phase on `window`, i.e. after the page's own
@@ -69,7 +72,14 @@
     }
   }
 
-  const snapshot = { active: false, seq: -1 };
+  const snapshot = { active: false, seq: -1, links: [], quick: false };
+  const MAX_LINK_ENTRIES = 200;
+
+  /** The "links to these sites" entries from the worker (plain strings, bounded). */
+  function linkEntries(value) {
+    if (!Array.isArray(value)) return [];
+    return value.filter((e) => typeof e === 'string' && e.length > 0 && e.length <= 2048).slice(0, MAX_LINK_ENTRIES);
+  }
   // Keep a handle on the runtime this instance was installed with. After an
   // extension reload its `id` becomes undefined even if a newer instance
   // shares this isolated world and the global `chrome` object.
@@ -86,6 +96,8 @@
   /** Orphaned instance: detach so only the live instance handles clicks. */
   function retire() {
     snapshot.active = false;
+    snapshot.links = [];
+    snapshot.quick = false;
     window.removeEventListener('click', onClick, false);
     try { runtime.onMessage.removeListener(onMessage); } catch { /* context gone */ }
   }
@@ -96,6 +108,8 @@
     if (msg.seq < snapshot.seq) return; // stale, out-of-order update
     snapshot.seq = msg.seq;
     snapshot.active = msg.active;
+    snapshot.links = linkEntries(msg.links);
+    snapshot.quick = msg.quick === true;
   }
 
   function hello() {
@@ -176,20 +190,27 @@
     return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
   }
 
-  async function dispatch(url, target, documentUrlAtClick) {
+  /** Why a quick click was refused, as a notice code (it never falls back). */
+  function quickNotice(reason) {
+    if (reason === 'local-network') return 'menu-local-network';
+    if (reason === 'target-closed') return 'target-closed';
+    return 'menu-failed';
+  }
+
+  async function dispatch(url, target, documentUrlAtClick, { force = false } = {}) {
     let result;
     try {
-      result = await withTimeout(
-        runtime.sendMessage({ type: 'route', requestId: newRequestId(), url }),
-        RESPONSE_TIMEOUT_MS
-      );
+      const message = { type: 'route', requestId: newRequestId(), url };
+      if (force) message.force = true;
+      result = await withTimeout(runtime.sendMessage(message), RESPONSE_TIMEOUT_MS);
     } catch (error) {
       snapshot.active = false;
       const text = String(error && error.message ? error.message : error);
       if (/receiving end does not exist|context invalidated/i.test(text)) {
         // Provably never delivered (no worker listener / extension reloaded):
-        // nothing was dispatched, so native-equivalent navigation is safe.
-        if (!fallbackNavigate(url, target, documentUrlAtClick)) showNotice('unavailable');
+        // nothing was dispatched, so native-equivalent navigation is safe. A
+        // quick click asked for the other window, so it only says why.
+        if (force || !fallbackNavigate(url, target, documentUrlAtClick)) showNotice('unavailable');
       } else {
         // e.g. the reply channel closed mid-dispatch: outcome unknown.
         showNotice('uncertain');
@@ -204,8 +225,13 @@
     if (result.status === 'rejected') {
       snapshot.active = false;
       hello(); // resynchronize
+      if (result.reason === 'duplicate') return;
+      if (force) {
+        showNotice(quickNotice(result.reason));
+        return;
+      }
       if (result.fallback === true && fallbackNavigate(url, target, documentUrlAtClick)) return;
-      if (result.reason !== 'duplicate') showNotice('failed');
+      showNotice('failed');
       return;
     }
     // Uncertain completion: never retry automatically, never navigate source.
@@ -213,13 +239,23 @@
   }
 
   function onClick(event) {
-    if (!snapshot.active) return;
+    if (!snapshot.active && !snapshot.quick && snapshot.links.length === 0) return;
     if (!runtimeAlive()) {
       retire();
       return;
     }
+    if (snapshot.quick && event.altKey && event.shiftKey) {
+      // Quick click: this one link goes to the other window.
+      const quick = E.evaluateClick(event, document, { quick: true });
+      if (!quick.eligible) return;
+      event.preventDefault();
+      dispatch(quick.url, quick.target, location.href, { force: true });
+      return;
+    }
     const decision = E.evaluateClick(event, document);
     if (!decision.eligible) return;
+    // Without a route, only links to the listed sites are taken.
+    if (!snapshot.active && !snapshot.links.some((entry) => E.matchesLinkEntry(entry, decision.url))) return;
     event.preventDefault(); // synchronous; propagation is left untouched
     dispatch(decision.url, decision.target, location.href);
   }
@@ -244,7 +280,13 @@
   window.addEventListener('click', onClick, false);
   runtime.onMessage.addListener(onMessage);
   // Back/forward cache restore or prerender activation: re-sync before routing.
-  window.addEventListener('pageshow', (e) => { if (e.persisted) { snapshot.active = false; hello(); } });
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    snapshot.active = false;
+    snapshot.links = [];
+    snapshot.quick = false;
+    hello();
+  });
   if (document.prerendering) {
     document.addEventListener('prerenderingchange', () => hello(), { once: true });
   }

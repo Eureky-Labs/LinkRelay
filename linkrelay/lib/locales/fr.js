@@ -39,6 +39,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': 'Activé : les liens vont dans {window}',
   'state.ok.body': 'Cliquez sur un lien de cette page : il s’ouvre là-bas.',
+  'state.autoSite.title': 'Activé pour {host} : les liens vont dans l’autre fenêtre',
+  'state.autoSite.body': 'Ce site figure dans votre liste « Tous les liens de ces sites ». Chaque lien s’ouvre dans l’autre fenêtre.',
   'state.noRoute.title': 'Désactivé pour cet onglet',
   'state.noRoute.body': 'Choisissez une fenêtre ci-dessous, puis appuyez sur « Envoyer les liens ».',
   'state.paused.title': 'En pause',
@@ -129,6 +131,9 @@ export default Object.freeze({
   'site.blockedBy': 'Désactivé par l’entrée {entries}.',
   'site.allowedBy': 'Autorisé par {entries}.',
   'site.notListed': 'Seuls les sites autorisés envoient des liens, et celui-ci n’est pas dans la liste.',
+  'site.auto': 'Toujours envoyer les liens de ce site',
+  'site.unauto': 'Ne plus envoyer systématiquement les liens de ce site',
+  'site.autoBy': 'Tous les liens de ce site s’ouvrent dans l’autre fenêtre (entrée de la liste {entries}).',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': 'Paramètres',
@@ -150,6 +155,7 @@ export default Object.freeze({
   'status.notReady': 'Rechargez la page pour démarrer',
   'status.siteBlocked': 'Désactivé sur ce site',
   'status.siteNotAllowed': 'Ce site n’est pas dans la liste des sites autorisés',
+  'status.autoSite': 'Activé pour ce site, les liens s’ouvrent dans une autre fenêtre',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': 'Choisissez d’abord une fenêtre.',
@@ -174,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'L’extension n’a pas répondu. Fermez ce panneau et rouvrez-le.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Ouvrir le lien dans la fenêtre de la redirection',
+  'menu.openLink': 'Ouvrir le lien dans l’autre fenêtre',
   'menu.togglePause': 'Suspendre ou reprendre toutes les redirections',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -182,7 +188,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay : le lien ne s’est peut-être pas ouvert dans l’autre fenêtre. Vérifiez-y avant de cliquer de nouveau.',
   'notice.failed': 'LinkRelay : le lien n’a pas pu être envoyé. Ouvrez l’icône de la barre d’outils pour en voir la raison.',
   'notice.menuLocalNetwork': 'LinkRelay : les liens vers des adresses du réseau local ne sont pas envoyés depuis une page publique. Ouvrez plutôt le lien normalement.',
-  'notice.menuFailed': 'LinkRelay : ce lien n’a pas été ouvert. Cette page n’a aucune redirection, les redirections sont suspendues ou ce site est désactivé. Ouvrez l’icône de la barre d’outils pour en voir la raison.',
+  'notice.menuFailed': 'LinkRelay : ce lien n’a pas été ouvert. Les redirections sont suspendues, ou LinkRelay est désactivé sur ce site ou dans cet onglet. Ouvrez l’icône de la barre d’outils pour en voir la raison.',
   'notice.unavailable': 'LinkRelay : l’extension a été rechargée. Rechargez cette page.',
   'notice.dismiss': 'Fermer',
 
@@ -195,6 +201,7 @@ export default Object.freeze({
   'nav.windows': 'Noms des fenêtres',
   'nav.access': 'Accès aux sites',
   'nav.lists': 'Listes de sites',
+  'nav.always': 'Autre fenêtre',
   'nav.extras': 'Menu et raccourcis',
   'nav.privacy': 'Confidentialité',
   'general.heading': 'Langue et valeurs par défaut',
@@ -238,10 +245,21 @@ export default Object.freeze({
   'lists.entry': 'Site',
   'lists.block.add': 'Bloquer le site',
   'lists.allow.add': 'Autoriser le site',
+  'always.heading': 'Toujours ouvrir dans l’autre fenêtre',
+  'always.note': 'Ces listes fonctionnent sans démarrer de redirection. LinkRelay a besoin d’accéder à la page sur laquelle vous cliquez : autorisez donc tous les sites web ci-dessus pour les utiliser partout. Les liens sur lesquels vous cliquez dans l’autre fenêtre elle-même s’ouvrent normalement.',
+  'always.window.label': 'L’autre fenêtre',
+  'always.window.auto': 'Automatique : la seule autre fenêtre, ou une nouvelle',
+  'always.links.heading': 'Liens vers ces sites',
+  'always.links.note': 'Depuis n’importe quelle page, un lien vers l’un de ces sites s’ouvre dans l’autre fenêtre. Ajoutez un chemin pour restreindre, par exemple google.com/maps.',
+  'always.links.empty': 'Aucun site pour l’instant.',
+  'always.auto.heading': 'Tous les liens de ces sites',
+  'always.auto.note': 'Sur ces sites, tous les liens s’ouvrent dans l’autre fenêtre, comme si vous aviez démarré l’envoi des liens depuis le panneau.',
+  'always.auto.empty': 'Aucun site pour l’instant.',
+  'always.add': 'Ajouter',
   'extras.heading': 'Menu contextuel et raccourcis',
   'menu.heading': 'Menu contextuel',
-  'menu.note': 'Ajoute « Ouvrir le lien dans la fenêtre de la redirection » au menu des liens et « Suspendre ou reprendre toutes les redirections » au menu de l’icône de la barre d’outils. Le navigateur demande l’autorisation correspondante pour les menus, qui ne donne aucun accès aux pages.',
-  'menu.noteFirefox': 'Ajoute « Ouvrir le lien dans la fenêtre de la redirection » au menu des liens et « Suspendre ou reprendre toutes les redirections » au menu de l’icône de la barre d’outils.',
+  'menu.note': 'Ajoute « Ouvrir le lien dans l’autre fenêtre » au menu des liens et « Suspendre ou reprendre toutes les redirections » au menu de l’icône de la barre d’outils. Le navigateur demande l’autorisation correspondante pour les menus, qui ne donne aucun accès aux pages.',
+  'menu.noteFirefox': 'Ajoute « Ouvrir le lien dans l’autre fenêtre » au menu des liens et « Suspendre ou reprendre toutes les redirections » au menu de l’icône de la barre d’outils.',
   'menu.on': 'Le menu contextuel est activé.',
   'menu.off': 'Le menu contextuel est désactivé.',
   'menu.enable': 'Activer le menu contextuel',
@@ -251,6 +269,7 @@ export default Object.freeze({
   'keys.pause': 'Suspendre ou reprendre toutes les redirections',
   'keys.none': 'Non défini',
   'keys.change': 'Modifier les raccourcis',
+  'keys.quickClick': 'Alt+Shift+clic sur un lien l’ouvre dans l’autre fenêtre (⌥⇧+clic sur Mac)',
   'privacy.heading': 'Confidentialité',
   'privacy.local': 'Fonctionne uniquement sur cet ordinateur. Aucun compte, aucune analyse et aucune requête réseau propre.',
   'privacy.reads': 'Lit uniquement l’adresse d’un lien sur lequel vous cliquez, sur une page qui envoie des liens.',

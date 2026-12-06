@@ -39,6 +39,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': '켜짐: 링크가 {window}에서 열려요',
   'state.ok.body': '이 페이지에서 링크를 클릭하면 그 창에서 열려요.',
+  'state.autoSite.title': '{host}에서 켜짐: 링크가 다른 창에서 열려요',
+  'state.autoSite.body': '이 사이트는 “이 사이트의 모든 링크” 목록에 있어요. 모든 링크가 다른 창에서 열려요.',
   'state.noRoute.title': '이 탭에서는 꺼져 있어요',
   'state.noRoute.body': '아래에서 창을 고른 다음 링크 보내기 시작을 누르세요.',
   'state.paused.title': '일시중지됨',
@@ -129,6 +131,9 @@ export default Object.freeze({
   'site.blockedBy': '다음 항목 때문에 꺼져 있어요: {entries}',
   'site.allowedBy': '다음 항목으로 허용됨: {entries}',
   'site.notListed': '허용된 사이트만 링크를 보내는데, 이 사이트는 목록에 없어요.',
+  'site.auto': '이 사이트의 링크를 항상 보내기',
+  'site.unauto': '이 사이트의 링크 항상 보내기 해제',
+  'site.autoBy': '이 사이트의 모든 링크가 다른 창에서 열려요(목록 항목 {entries}).',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': '설정',
@@ -150,6 +155,7 @@ export default Object.freeze({
   'status.notReady': '페이지를 새로고침해서 시작하세요',
   'status.siteBlocked': '이 사이트에서 꺼져 있어요',
   'status.siteNotAllowed': '이 사이트는 허용 목록에 없어요',
+  'status.autoSite': '이 사이트에서 켜짐, 링크가 다른 창에서 열려요',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': '먼저 창을 고르세요.',
@@ -174,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': '확장 프로그램이 응답하지 않아요. 이 패널을 닫았다가 다시 여세요.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': '경로의 창에서 링크 열기',
+  'menu.openLink': '다른 창에서 링크 열기',
   'menu.togglePause': '모든 전달 일시중지 또는 다시 시작',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -182,7 +188,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay: 링크가 다른 창에서 열리지 않았을 수 있어요. 다시 클릭하기 전에 그 창을 확인하세요.',
   'notice.failed': 'LinkRelay: 링크를 보내지 못했어요. 도구 모음 아이콘을 열어 이유를 확인하세요.',
   'notice.menuLocalNetwork': 'LinkRelay: 공개 페이지에서는 로컬 네트워크 주소로 링크를 보내지 않아요. 대신 링크를 평소처럼 여세요.',
-  'notice.menuFailed': 'LinkRelay: 이 링크를 열지 못했어요. 이 페이지에 경로가 없거나, 전달이 일시중지됐거나, 이 사이트가 꺼져 있어요. 도구 모음 아이콘을 열어 이유를 확인하세요.',
+  'notice.menuFailed': 'LinkRelay: 이 링크를 열지 못했어요. 전달이 일시중지됐거나, 이 사이트나 이 탭에서 LinkRelay가 꺼져 있어요. 도구 모음 아이콘을 열어 이유를 확인하세요.',
   'notice.unavailable': 'LinkRelay: 확장 프로그램이 다시 로드됐어요. 이 페이지를 새로고침하세요.',
   'notice.dismiss': '닫기',
 
@@ -195,6 +201,7 @@ export default Object.freeze({
   'nav.windows': '창 이름',
   'nav.access': '사이트 액세스',
   'nav.lists': '사이트 목록',
+  'nav.always': '다른 창',
   'nav.extras': '메뉴와 키',
   'nav.privacy': '개인정보 보호',
   'general.heading': '언어와 기본값',
@@ -238,10 +245,21 @@ export default Object.freeze({
   'lists.entry': '사이트',
   'lists.block.add': '사이트 차단',
   'lists.allow.add': '사이트 허용',
+  'always.heading': '항상 다른 창에서 열기',
+  'always.note': '이 목록은 경로를 시작하지 않아도 작동해요. LinkRelay가 클릭한 페이지에 접근할 수 있어야 하므로, 어디서나 쓰려면 위에서 모든 웹사이트를 허용하세요. 다른 창 안에서 클릭한 링크는 평소처럼 열려요.',
+  'always.window.label': '다른 창',
+  'always.window.auto': '자동: 다른 창이 하나뿐이면 그 창, 아니면 새 창',
+  'always.links.heading': '이 사이트로 가는 링크',
+  'always.links.note': '어느 페이지에서든 이 사이트 중 하나로 가는 링크는 다른 창에서 열려요. 주소 뒷부분을 붙이면 범위를 좁힐 수 있어요. 예: google.com/maps',
+  'always.links.empty': '아직 사이트가 없어요.',
+  'always.auto.heading': '이 사이트의 모든 링크',
+  'always.auto.note': '이 사이트에서는 패널에서 링크 보내기를 시작한 것처럼 모든 링크가 다른 창에서 열려요.',
+  'always.auto.empty': '아직 사이트가 없어요.',
+  'always.add': '추가',
   'extras.heading': '오른쪽 클릭 메뉴와 바로가기 키',
   'menu.heading': '오른쪽 클릭 메뉴',
-  'menu.note': '링크 메뉴에 “경로의 창에서 링크 열기”를, 도구 모음 아이콘 메뉴에 “모든 전달 일시중지 또는 다시 시작”을 추가해요. 브라우저가 메뉴 권한을 요청하지만, 페이지에 대한 액세스 권한은 주지 않아요.',
-  'menu.noteFirefox': '링크 메뉴에 “경로의 창에서 링크 열기”를, 도구 모음 아이콘 메뉴에 “모든 전달 일시중지 또는 다시 시작”을 추가해요.',
+  'menu.note': '링크 메뉴에 “다른 창에서 링크 열기”를, 도구 모음 아이콘 메뉴에 “모든 전달 일시중지 또는 다시 시작”을 추가해요. 브라우저가 메뉴 권한을 요청하지만, 페이지에 대한 액세스 권한은 주지 않아요.',
+  'menu.noteFirefox': '링크 메뉴에 “다른 창에서 링크 열기”를, 도구 모음 아이콘 메뉴에 “모든 전달 일시중지 또는 다시 시작”을 추가해요.',
   'menu.on': '오른쪽 클릭 메뉴가 켜져 있어요.',
   'menu.off': '오른쪽 클릭 메뉴가 꺼져 있어요.',
   'menu.enable': '오른쪽 클릭 메뉴 켜기',
@@ -251,6 +269,7 @@ export default Object.freeze({
   'keys.pause': '모든 전달 일시중지 또는 다시 시작',
   'keys.none': '설정 안 됨',
   'keys.change': '바로가기 키 변경',
+  'keys.quickClick': 'Alt+Shift+클릭하면 링크가 다른 창에서 열려요(Mac에서는 ⌥⇧+클릭)',
   'privacy.heading': '개인정보 보호',
   'privacy.local': '이 컴퓨터에서만 실행돼요. 계정도, 분석도 없고 자체 네트워크 요청도 없어요.',
   'privacy.reads': '링크를 보내는 페이지에서 클릭한 링크의 주소만 읽어요.',

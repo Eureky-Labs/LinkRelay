@@ -46,7 +46,7 @@ export function createFakeChrome({ firefox = false } = {}) {
   let nextTabId = 100;
   const windows = new Map();
   const tabs = new Map();
-  const log = { created: [], updated: [], focused: [], injected: [], injectTargets: [], messages: [] };
+  const log = { created: [], createdWindows: [], updated: [], focused: [], injected: [], injectTargets: [], messages: [] };
   const badges = new Map();
   const titles = new Map();
   const icons = new Map();
@@ -112,8 +112,9 @@ export function createFakeChrome({ firefox = false } = {}) {
       async create(props = {}) {
         const focus = firefox || props.focused !== false;
         if (focus) for (const other of windows.values()) other.focused = false;
-        const w = addWindow({ ...props, focused: focus });
-        addTab(w.id, 'chrome://newtab/');
+        const w = addWindow({ type: props.type || 'normal', focused: focus });
+        addTab(w.id, props.url || 'chrome://newtab/', { active: true });
+        log.createdWindows.push({ id: w.id, url: props.url ?? null, focused: props.focused });
         return publicWindow(w, true);
       },
       async update(id, props) {

@@ -43,6 +43,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': 'On: links go to {window}',
   'state.ok.body': 'Click a link on this page and it opens there.',
+  'state.autoSite.title': 'On for {host}: links go to the other window',
+  'state.autoSite.body': 'This site is on your list of sites where every link opens in the other window.',
   'state.noRoute.title': 'Off for this tab',
   'state.noRoute.body': 'Pick a window below, then press Start sending links.',
   'state.paused.title': 'Paused',
@@ -133,6 +135,9 @@ export default Object.freeze({
   'site.blockedBy': 'Turned off by the entry {entries}.',
   'site.allowedBy': 'Allowed by {entries}.',
   'site.notListed': 'Only allowed sites send links, and this one is not listed.',
+  'site.auto': 'Always send links from this site',
+  'site.unauto': 'Stop always sending links from this site',
+  'site.autoBy': 'Every link on this site opens in the other window (list entry {entries}).',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': 'Settings',
@@ -154,6 +159,7 @@ export default Object.freeze({
   'status.notReady': 'Reload the page to start',
   'status.siteBlocked': 'Turned off on this site',
   'status.siteNotAllowed': 'This site is not on the allowed list',
+  'status.autoSite': 'On for this site, links open in another window',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': 'Pick a window first.',
@@ -178,7 +184,7 @@ export default Object.freeze({
   'error.noResponse': 'The extension did not answer. Close this panel and open it again.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Open link in the route’s window',
+  'menu.openLink': 'Open link in the other window',
   'menu.togglePause': 'Pause or resume all routing',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -186,7 +192,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay: the link may not have opened in the other window. Check there before you click again.',
   'notice.failed': 'LinkRelay: the link could not be sent. Open the toolbar icon to see why.',
   'notice.menuLocalNetwork': 'LinkRelay: links to local-network addresses are not sent from a public page. Open the link normally instead.',
-  'notice.menuFailed': 'LinkRelay: this link was not opened. There is no route on this page, routing is paused, or this site is turned off. Open the toolbar icon to see why.',
+  'notice.menuFailed': 'LinkRelay: this link was not opened. Routing is paused, or LinkRelay is turned off on this site or in this tab. Open the toolbar icon to see why.',
   'notice.unavailable': 'LinkRelay: the extension was reloaded. Reload this page.',
   'notice.dismiss': 'Dismiss',
 
@@ -199,6 +205,7 @@ export default Object.freeze({
   'nav.windows': 'Window names',
   'nav.access': 'Site access',
   'nav.lists': 'Site lists',
+  'nav.always': 'Other window',
   'nav.extras': 'Menu and keys',
   'nav.privacy': 'Privacy',
   'general.heading': 'Language and defaults',
@@ -242,10 +249,21 @@ export default Object.freeze({
   'lists.entry': 'Site',
   'lists.block.add': 'Block site',
   'lists.allow.add': 'Allow site',
+  'always.heading': 'Always open in the other window',
+  'always.note': 'These lists work without starting a route. LinkRelay needs access to the page you click on, so allow all websites above to use them everywhere. Links you click inside the other window itself open normally.',
+  'always.window.label': 'The other window',
+  'always.window.auto': 'Automatic: the only other window, or a new one',
+  'always.links.heading': 'Links to these sites',
+  'always.links.note': 'From any page, a link to one of these sites opens in the other window. Add a path to narrow it down, like google.com/maps.',
+  'always.links.empty': 'No sites yet.',
+  'always.auto.heading': 'Every link on these sites',
+  'always.auto.note': 'On these sites every link opens in the other window, as if you had started sending links from the panel.',
+  'always.auto.empty': 'No sites yet.',
+  'always.add': 'Add',
   'extras.heading': 'Right-click menu and shortcuts',
   'menu.heading': 'Right-click menu',
-  'menu.note': 'Adds “Open link in the route’s window” to the menu of links, and “Pause or resume all routing” to the toolbar icon’s menu. The browser asks for its menu permission, which gives no access to pages.',
-  'menu.noteFirefox': 'Adds “Open link in the route’s window” to the menu of links, and “Pause or resume all routing” to the toolbar icon’s menu.',
+  'menu.note': 'Adds “Open link in the other window” to the menu of links, and “Pause or resume all routing” to the toolbar icon’s menu. The browser asks for its menu permission, which gives no access to pages.',
+  'menu.noteFirefox': 'Adds “Open link in the other window” to the menu of links, and “Pause or resume all routing” to the toolbar icon’s menu.',
   'menu.on': 'The right-click menu is on.',
   'menu.off': 'The right-click menu is off.',
   'menu.enable': 'Turn on right-click menu',
@@ -255,6 +273,7 @@ export default Object.freeze({
   'keys.pause': 'Pause or resume all routing',
   'keys.none': 'Not set',
   'keys.change': 'Change shortcuts',
+  'keys.quickClick': 'Alt+Shift+click a link to open it in the other window (⌥⇧-click on a Mac)',
   'privacy.heading': 'Privacy',
   'privacy.local': 'Runs on this computer only. No account, no analytics and no network requests of its own.',
   'privacy.reads': 'Reads only the address of a link you click on a page that sends links.',

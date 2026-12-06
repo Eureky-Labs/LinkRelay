@@ -138,11 +138,11 @@ test('badge tooltip, menu items and page notices switch language with the settin
   f.attachContent(src.id);
   await ui('setRoute', { scope: 'tab', tabId: src.id, targetWindowId: B.id, mode: 'new-tab' });
   assert.equal(f.titles.get(src.id), 'LinkRelay: On, links open in another window');
-  assert.equal(f.menus.get(MENU_OPEN_LINK).title, 'Open link in the route’s window');
+  assert.equal(f.menus.get(MENU_OPEN_LINK).title, 'Open link in the other window');
 
   await ui('setLanguage', { language: 'zh-TW' });
   assert.equal(f.titles.get(src.id), 'LinkRelay：已開啟，連結會開到另一個視窗');
-  assert.equal(f.menus.get(MENU_OPEN_LINK).title, '在轉送的視窗中開啟連結');
+  assert.equal(f.menus.get(MENU_OPEN_LINK).title, '在另一個視窗中開啟連結');
   assert.equal(f.menus.get(MENU_TOGGLE_PAUSE).title, '暫停或繼續所有轉送');
   const state = f.log.messages.filter((m) => m.tabId === src.id && m.message.type === 'state').at(-1);
   assert.match(state.message.notices.targetClosed, /^LinkRelay：另一個視窗已關閉/);

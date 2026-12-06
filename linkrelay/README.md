@@ -110,13 +110,29 @@ Decide on which pages a click may be routed. The lists match the **page you clic
 - On a blocked or not-allowed page, links behave normally and the badge shows `!` with the reason in its tooltip.
 - The lists are saved in `chrome.storage.local` on this device until you remove them (see [PRIVACY.md](PRIVACY.md)).
 
+## Always open in the other window
+
+Two more lists, on the Settings page under **Always open in the other window**. They work without starting a route:
+
+- **Links to these sites:** from any page, a link to one of these sites opens in the other window; other links open normally. An entry is a host name, optionally with a path: `google.com/maps` covers `www.google.com/maps/place/…` but not Google search results. The host covers its subdomains as in the lists above; a path covers itself and everything below it (`/maps` matches `/maps` and `/maps/…`, not `/mapsearch`) and is case-sensitive. Query and fragment are dropped when saving.
+- **Every link on these sites:** on these sites every link opens in the other window, as if you had started sending links from the panel. Host names only. The popup adds or removes the current site with **Always send links from this site** / **Stop always sending links from this site**; the badge then shows `ON`.
+- **The other window:** **Automatic** (default) uses the only other normal window if there is exactly one, and otherwise opens a new window with the link; that window is then kept for the rest of the session. You can pick a window instead. It is session-only, like routes, and goes back to automatic when that window closes. Links you click inside that window itself open normally.
+- Links open in a new tab, with the **Switch to the new tab** and **Bring that window to the front** defaults from Settings.
+- Precedence: the pause, the blocklist (and allowlist mode), and a tab or window route turned off or left out all win over these lists; a tab or window route that is on sends every link to its own window instead.
+- Access: the lists only work on pages LinkRelay can already run on. With only the toolbar click (temporary access), **Every link on these sites** can't start on its own; allow the site always, or all websites, to use the lists everywhere.
+- Up to 200 entries per list, saved in `chrome.storage.local` on this device (see [PRIVACY.md](PRIVACY.md)).
+
+## Quick click: Alt+Shift+click
+
+Alt+Shift+click on a link (⌥⇧-click on a Mac) opens that one link in the other window: the route's window if a route is on for the tab, otherwise the other window described above. It does what the right-click menu item does, on pages LinkRelay can run on. It's on by default; turn it off under **Right-click menu and shortcuts** in Settings. It replaces the browser's own Alt+Shift+click (in Chrome and Edge, "open in a new window") on those pages. If the link can't be sent (paused, the site turned off, the tab left out), nothing opens and a short notice says why; it never falls back to opening the link in the same tab. On Windows, Alt+Shift may also be set to switch the keyboard layout.
+
 Separately, a link from a public page to a **local-network address** (`localhost`, `*.local`, loopback, private or link-local IP literals) is never routed; it keeps its native navigation. See [SECURITY.md](SECURITY.md).
 
 ## Context menu (optional)
 
 Off by default. On the Settings page, **Right-click menu and shortcuts → Right-click menu → Turn on right-click menu** asks the browser for the optional "context menus" permission. Firefox can't make that permission optional, so the Firefox build holds `menus` from install (Firefox shows no prompt for it, and it gives no access to pages). There the button only switches the menu on, a setting stored as `menuEnabled` in `chrome.storage.local`. Once it's on:
 
-- Right-click a link → **Open link in the route’s window**. The link opens in the destination window of the route that applies to the current tab (tab route, else window route), with the same checks as a routed click: pause, the site lists, site access, the local-network guard, and the destination window still existing. It also works for links in iframes LinkRelay can't reach (see below). If the link cannot be sent, nothing opens and the page shows a short notice explaining why.
+- Right-click a link → **Open link in the other window**. The link opens in the destination window of the route that applies to the current tab (tab route, else window route), or, with no route, in the other window used by the lists above (see [Always open in the other window](#always-open-in-the-other-window)). It goes through the same checks as a routed click: pause, the site lists, a tab left out, site access, the local-network guard, and the destination window still existing. It also works for links in iframes LinkRelay can't reach (see below). If the link cannot be sent, nothing opens and the page shows a short notice explaining why.
 - Right-click the toolbar icon → **Pause or resume all routing**.
 
 **Turn off right-click menu** removes the permission again (in Firefox, switches the menu off). The keyboard shortcuts are described under [Pause and resume](#pause-and-resume).
@@ -138,6 +154,7 @@ Off by default. On the Settings page, **Right-click menu and shortcuts → Right
 1. Global pause overrides everything.
 2. A tab rule overrides a window rule. **Leave this tab out** on a tab that follows a window route creates an explicit, marked exception: that tab stays native. The popup then shows "This tab is left out" with **Include this tab again** (Settings page: **Include tab again**); it deletes the exception so the tab follows the current window rule again. **Send this tab elsewhere** instead gives the tab its own tab route. Plain tab routes use **Turn off** / **Turn on**.
 3. Otherwise the window rule of the tab's window applies.
+4. With no rule at all (and not paused or turned off): **Every link on these sites**, **Links to these sites**, the quick click and the menu use the other window.
 
 A tab or window has at most one rule. There is no chained routing: a destination tab is not a user click. The destination must differ from the source window (same-window routes are rejected).
 
@@ -201,14 +218,14 @@ linkrelay/
 
 ## What gets routed
 
-A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href>`) with an http(s) URL, no `download` attribute, and an effective target of none, `_self` or `_blank`. Everything else keeps native behavior: Ctrl/Cmd/Shift/Alt-click, middle and right click, same-document fragment links, empty hrefs, `mailto:`/`tel:`/`javascript:`/`data:`/`blob:`/`file:` links, links in form controls or editable content, links with `_top`, `_parent` or a named target (including a named target inherited from `<base>`), URLs that contain credentials, events already prevented by the page, and synthetic (script-generated) clicks.
+A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href>`) with an http(s) URL, no `download` attribute, and an effective target of none, `_self` or `_blank`. With no route on the tab, only links that match **Links to these sites** are taken (or every link on a site in **Every link on these sites**). Alt+Shift+click is the one modified click LinkRelay takes (quick click, if on). Everything else keeps native behavior: Ctrl/Cmd/Shift/Alt-click, middle and right click, same-document fragment links, empty hrefs, `mailto:`/`tel:`/`javascript:`/`data:`/`blob:`/`file:` links, links in form controls or editable content, links with `_top`, `_parent` or a named target (including a named target inherited from `<base>`), URLs that contain credentials, events already prevented by the page, and synthetic (script-generated) clicks.
 
 ## Known limitations and deviations
 
 **Feature status**
 
 - Implemented (P1/P2): FR-13 site allowlist/blocklist plus per-site grant/revoke, FR-16 optional context-menu action, session-local window aliases, a Settings page managing multiple rules, keyboard shortcut (popup, plus a pause toggle command), a language setting (English, Traditional and Simplified Chinese, Japanese) and a first-install welcome page.
-- Not implemented: FR-17 domain-based routing and import/export.
+- FR-17 domain-based routing: partly, as **Links to these sites** (destination host and optional path) going to one "other window", plus **Every link on these sites** and the Alt+Shift quick click. Per-domain destinations and import/export are not implemented.
 - FR-16 uses an *optional* `contextMenus` permission, so the menu does not exist until you enable it. A menu that the browser keeps after the permission is revoked (until the worker restarts) does nothing: clicks are ignored without the permission.
 - FR-13 matches host names (with subdomains) of the source page only. There are no wildcard paths, per-port or per-scheme entries, and no destination-based lists (that would be FR-17).
 - Links from a public page to literal local-network hosts are not routed (security guard, see SECURITY.md). Host names that merely resolve to private addresses are not detected.

@@ -3,9 +3,16 @@
  *
  * Lists hold bare hostnames that the user typed or added from the popup. An
  * entry matches that host and all of its subdomains ("example.com" matches
- * "example.com" and "docs.example.com"). Ports, paths and schemes are never
- * stored. Lists are matched against the *source* page where the click
- * happened, never against link destinations.
+ * "example.com" and "docs.example.com"). Ports and schemes are never stored.
+ * `allow`, `block` and `auto` are matched against the *source* page where the
+ * click happened. `links` ("links to these sites") is the one list matched
+ * against link destinations; its entries may add a path the user typed
+ * ("google.com/maps").
+ *
+ * `auto`: every link on these sites opens in the other window, without a
+ * route. `links`: a link to one of these sites opens in the other window,
+ * from any page. Neither applies where a route, the pause, the blocklist,
+ * allowlist mode or a tab turned off decides first.
  *
  * Precedence: blocklist > allowlist mode > everything else. A site that is
  * blocked or not allowed behaves as if no route applied: links stay native.
@@ -21,8 +28,14 @@ const MAX_HOST_LENGTH = 253;
 const HOST_RE = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const IPV6_RE = /^\[[0-9a-f:.]+\]$/;
 
+import './eligibility.js';
+
+const E = globalThis.LinkRelayEligibility;
+
+export const SITE_LISTS = Object.freeze(['allow', 'block', 'auto', 'links']);
+
 export function emptySiteLists() {
-  return { mode: 'all', allow: [], block: [] };
+  return { mode: 'all', allow: [], block: [], auto: [], links: [] };
 }
 
 /**
@@ -50,11 +63,41 @@ export function normalizeSiteEntry(input) {
   return host;
 }
 
-function sanitizeList(raw) {
+/**
+ * Normalize an entry of the `links` list: a hostname as for
+ * normalizeSiteEntry, plus an optional path ("google.com/maps"). Query,
+ * fragment and trailing slashes are dropped. Returns null when invalid.
+ */
+export function normalizeLinkEntry(input) {
+  if (typeof input !== 'string') return null;
+  let value = input.trim();
+  if (!value || value.length > 2048) return null;
+  if (value.startsWith('*.')) value = value.slice(2);
+  const hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(value);
+  if (hasScheme && !/^https?:\/\//i.test(value)) return null;
+  let url;
+  try {
+    url = new URL(hasScheme ? value : `http://${value}`);
+  } catch {
+    return null;
+  }
+  if (url.username || url.password) return null;
+  const host = normalizeSiteEntry(url.hostname);
+  if (!host) return null;
+  const path = url.pathname.replace(/\/+$/, '').replace(/\/{2,}/g, '/');
+  return path ? `${host}${path}` : host;
+}
+
+/** The normalizer for each list. */
+export function normalizeListEntry(list, input) {
+  return list === 'links' ? normalizeLinkEntry(input) : normalizeSiteEntry(input);
+}
+
+function sanitizeList(raw, normalize = normalizeSiteEntry) {
   if (!Array.isArray(raw)) return [];
   const out = [];
   for (const item of raw) {
-    const host = normalizeSiteEntry(item);
+    const host = normalize(item);
     if (host && !out.includes(host)) out.push(host);
     if (out.length >= MAX_SITE_ENTRIES) break;
   }
@@ -67,7 +110,19 @@ export function sanitizeSiteLists(raw) {
   if (SITE_MODES.includes(raw.mode)) lists.mode = raw.mode;
   lists.allow = sanitizeList(raw.allow);
   lists.block = sanitizeList(raw.block);
+  lists.auto = sanitizeList(raw.auto);
+  lists.links = sanitizeList(raw.links, normalizeLinkEntry);
   return lists;
+}
+
+/** True when every link on this page should go to the other window. */
+export function autoListed(lists, pageUrl) {
+  return matchingEntries(lists.auto, pageUrl).length > 0;
+}
+
+/** True when a link to `url` should go to the other window from any page. */
+export function linkListed(lists, url) {
+  return lists.links.some((entry) => E.matchesLinkEntry(entry, url));
 }
 
 export function hostMatches(entry, host) {

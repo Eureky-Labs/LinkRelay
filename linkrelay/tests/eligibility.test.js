@@ -142,3 +142,29 @@ test('API object is frozen and cannot be replaced by later scripts', () => {
   assert.ok(Object.isFrozen(E));
   assert.throws(() => { 'use strict'; globalThis.LinkRelayEligibility = {}; });
 });
+
+test('quick click: Alt+Shift with the primary button only', () => {
+  const quick = { quick: true };
+  assert.equal(E.classifyEvent(click({ altKey: true, shiftKey: true }), quick).eligible, true);
+  assert.equal(E.classifyEvent(click({ altKey: true, shiftKey: true })).eligible, false, 'plain mode keeps modifier clicks native');
+  for (const over of [{}, { altKey: true }, { shiftKey: true }, { altKey: true, shiftKey: true, ctrlKey: true },
+    { altKey: true, shiftKey: true, metaKey: true }, { altKey: true, shiftKey: true, button: 1 },
+    { altKey: true, shiftKey: true, defaultPrevented: true }, { altKey: true, shiftKey: true, isTrusted: false }]) {
+    assert.equal(E.classifyEvent(click(over), quick).eligible, false, JSON.stringify(over));
+  }
+});
+
+test('matchesLinkEntry: host and subdomains, optional path prefix on segment boundaries', () => {
+  const m = E.matchesLinkEntry;
+  assert.equal(m('google.com', 'https://www.google.com/search?q=x'), true);
+  assert.equal(m('google.com/maps', 'https://www.google.com/maps/place/Halfway+Coffee'), true);
+  assert.equal(m('google.com/maps', 'https://www.google.com/maps?q=cafe'), true);
+  assert.equal(m('google.com/maps', 'https://www.google.com/search?q=maps'), false);
+  assert.equal(m('google.com/maps', 'https://www.google.com/mapsearch'), false, 'segment boundary');
+  assert.equal(m('google.com', 'https://notgoogle.com/'), false, 'no lookalikes');
+  assert.equal(m('maps.app.goo.gl', 'https://maps.app.goo.gl/abc'), true);
+  assert.equal(m('example.com/a/b', 'https://example.com/a/b/c'), true);
+  assert.equal(m('example.com/A', 'https://example.com/a'), false, 'paths are case-sensitive');
+  for (const bad of ['javascript:alert(1)', 'not a url', '', null]) assert.equal(m('example.com', bad), false);
+  for (const bad of ['', null, 42]) assert.equal(m(bad, 'https://example.com/'), false);
+});

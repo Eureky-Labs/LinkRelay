@@ -9,7 +9,7 @@
 import './eligibility.js';
 import {
   createStore, selectRule, ruleProblem, ruleKey, sanitizeAlias,
-  readPreferences, writePreferences, SCOPES, MODES
+  readPreferences, writePreferences, readQuickClick, writeQuickClick, SCOPES, MODES
 } from './state.js';
 import {
   reconcileRegistrations, tabAccess, injectInto, originPatternFor, hasBroadAccess, httpOrigins,
@@ -25,8 +25,8 @@ import {
   readIconColor, writeIconColor, readIconStyle, writeIconStyle, toolbarIconPaths, ICON_COLORS, ICON_STYLES
 } from './appearance.js';
 import {
-  createSiteStore, emptySiteLists, siteProblem, matchingEntries, pageHost, normalizeSiteEntry,
-  SITE_MODES, MAX_SITE_ENTRIES
+  createSiteStore, emptySiteLists, siteProblem, matchingEntries, pageHost, normalizeListEntry, autoListed,
+  SITE_LISTS, SITE_MODES, MAX_SITE_ENTRIES
 } from './sites.js';
 
 const PING_TIMEOUT_MS = 1000;
@@ -97,7 +97,9 @@ export function createController(chrome) {
       if (!cache.has(windowId)) cache.set(windowId, safe(chrome.windows.get(windowId)));
       return cache.get(windowId);
     };
+    let quick = null;
     getWindow.sites = () => (lists ||= safe(sites.read(), emptySiteLists()));
+    getWindow.quick = () => (quick ||= safe(readQuickClick(chrome.storage.local), true));
     return getWindow;
   }
 
@@ -107,7 +109,7 @@ export function createController(chrome) {
    */
   async function evaluateTab(tab, state, getWindow) {
     const sel = selectRule(state, tab.id, tab.windowId);
-    if (!sel.rule) return { rule: null, source: sel.source, active: false, code: sel.reason };
+    if (!sel.rule) return evaluateLists(tab, state, getWindow, sel);
     const rule = sel.rule;
     const problem = ruleProblem(rule, tab.windowId);
     if (problem) return { rule, source: rule, active: false, code: problem };
@@ -124,6 +126,33 @@ export function createController(chrome) {
     if (listProblem) return { rule, source: rule, active: false, code: listProblem };
     return { rule, source: rule, active: true, code: 'ok' };
   }
+
+  /**
+   * No route decides for this tab. Where LinkRelay is not paused or turned
+   * off, the always-open lists and quick clicks apply (`lists: true`), and on
+   * an auto-listed site every link goes to the other window (code
+   * 'auto-site', active). Not inside the other window itself.
+   */
+  async function evaluateLists(tab, state, getWindow, sel) {
+    const base = { rule: null, source: sel.source, active: false, code: sel.reason, lists: false };
+    if (sel.reason !== 'no-route' || state.paused || tab.incognito || tabAccess(tab) !== 'granted') return base;
+    const lists = await getWindow.sites();
+    if (siteProblem(lists, tab.url)) return base;
+    if (state.listWindowId !== null && tab.windowId === state.listWindowId) return base;
+    if (autoListed(lists, tab.url)) return { ...base, active: true, code: 'auto-site', lists: true };
+    return { ...base, lists: true };
+  }
+
+  /** The list and quick-click parts of a content-script snapshot. */
+  async function listSnapshot(evaluation, getWindow) {
+    const applies = evaluation.active || evaluation.lists === true;
+    const quick = applies && await getWindow.quick();
+    const links = evaluation.lists === true && !evaluation.active ? (await getWindow.sites()).links : [];
+    return { links: [...links], quick };
+  }
+
+  /** Tabs whose badge reflects LinkRelay: a route, or an auto-listed site. */
+  const showsBadge = (evaluation) => !!evaluation.rule || evaluation.code === 'auto-site';
 
   async function setBadge(tabId, text, code) {
     const t = await translator();
@@ -158,6 +187,7 @@ export function createController(chrome) {
     const evaluation = await evaluateTab(tab, state, getWindow);
     const message = {
       type: 'state', active: evaluation.active, seq: state.seq, code: evaluation.code,
+      ...(await listSnapshot(evaluation, getWindow)),
       notices: noticeStrings((await translator()).locale)
     };
     const reply = await sendToTab(tab.id, message);
@@ -168,7 +198,7 @@ export function createController(chrome) {
     const ready = !!reply && reply.ready === true;
     let text = '';
     let code = evaluation.code;
-    if (evaluation.rule) {
+    if (showsBadge(evaluation)) {
       if (evaluation.active && ready) text = 'ON';
       else {
         text = '!';
@@ -268,6 +298,10 @@ export function createController(chrome) {
       for (const id of Object.keys(state.aliases)) {
         if (!windowIds.has(Number(id))) { delete state.aliases[id]; changed = true; }
       }
+      if (state.listWindowId !== null && !windowIds.has(state.listWindowId)) {
+        state.listWindowId = null;
+        changed = true;
+      }
       return changed ? undefined : { skipWrite: true };
     });
   }
@@ -341,6 +375,7 @@ export function createController(chrome) {
         }
       }
       if (state.labels[windowId] !== undefined) { delete state.labels[windowId]; changed = true; }
+      if (state.listWindowId === windowId) { state.listWindowId = null; changed = true; }
       if (state.aliases[windowId] !== undefined) { delete state.aliases[windowId]; changed = true; }
       return changed ? sources : { skipWrite: true, value: [] };
     });
@@ -514,6 +549,7 @@ export function createController(chrome) {
       listMode: lists.mode,
       blockedBy: matchingEntries(lists.block, tab.url),
       allowedBy: matchingEntries(lists.allow, tab.url),
+      autoBy: matchingEntries(lists.auto, tab.url),
       listCode: siteProblem(lists, tab.url)
     };
   }
@@ -763,6 +799,8 @@ export function createController(chrome) {
       broad: hasBroadAccess(all.origins),
       prefs: await readPreferences(chrome.storage.local),
       sites: await safe(sites.read(), emptySiteLists()),
+      listWindowId: windows.some((w) => w.id === state.listWindowId) ? state.listWindowId : null,
+      quickClick: await readQuickClick(chrome.storage.local),
       contextMenu: await menuEnabled(),
       menuSwitch: MENU_SWITCH,
       language: await languageInfo()
@@ -771,7 +809,8 @@ export function createController(chrome) {
 
   // ------------------------------------------------ site lists (FR-13)
 
-  const LISTS = Object.freeze({ allow: 'allow', block: 'block' });
+  // The popup's per-site buttons work on lists of page hosts, not on `links`.
+  const TAB_LISTS = Object.freeze(['allow', 'block', 'auto']);
 
   async function applySiteChange(fn) {
     const lists = await sites.mutate(fn);
@@ -793,8 +832,8 @@ export function createController(chrome) {
   }
 
   async function addSite(msg) {
-    if (!Object.hasOwn(LISTS, msg.list)) return { ok: false, error: 'invalid-list' };
-    const host = normalizeSiteEntry(msg.entry);
+    if (!SITE_LISTS.includes(msg.list)) return { ok: false, error: 'invalid-list' };
+    const host = normalizeListEntry(msg.list, msg.entry);
     if (!host) return { ok: false, error: 'invalid-site' };
     const current = await sites.read();
     if (!current[msg.list].includes(host) && current[msg.list].length >= MAX_SITE_ENTRIES) {
@@ -804,8 +843,8 @@ export function createController(chrome) {
   }
 
   async function removeSite(msg) {
-    if (!Object.hasOwn(LISTS, msg.list)) return { ok: false, error: 'invalid-list' };
-    const host = normalizeSiteEntry(msg.entry);
+    if (!SITE_LISTS.includes(msg.list)) return { ok: false, error: 'invalid-list' };
+    const host = normalizeListEntry(msg.list, msg.entry);
     if (!host) return { ok: false, error: 'invalid-site' };
     return applySiteChange((lists) => { lists[msg.list] = lists[msg.list].filter((e) => e !== host); });
   }
@@ -816,7 +855,7 @@ export function createController(chrome) {
    * tab object, never from the message.
    */
   async function setSiteForTab(msg) {
-    if (!Object.hasOwn(LISTS, msg.list) || !isId(msg.tabId)) return { ok: false, error: 'invalid-list' };
+    if (!TAB_LISTS.includes(msg.list) || !isId(msg.tabId)) return { ok: false, error: 'invalid-list' };
     const tab = await safe(chrome.tabs.get(msg.tabId));
     if (!tab || tab.incognito) return { ok: false, error: 'invalid-tab' };
     const host = pageHost(tab.url);
@@ -834,6 +873,25 @@ export function createController(chrome) {
       const matched = new Set(matchingEntries(lists[msg.list], tab.url));
       lists[msg.list] = lists[msg.list].filter((e) => !matched.has(e));
     });
+  }
+
+  /** "The other window" for the lists: a window, or null for automatic. */
+  async function setListWindow(msg) {
+    if (msg.windowId !== null) {
+      if (!isId(msg.windowId)) return { ok: false, error: 'invalid-window' };
+      const win = await safe(chrome.windows.get(msg.windowId));
+      if (!win || win.type !== 'normal' || win.incognito) return { ok: false, error: 'invalid-window' };
+    }
+    await store.mutate((state) => { state.listWindowId = msg.windowId; });
+    await syncAll();
+    return { ok: true, listWindowId: msg.windowId };
+  }
+
+  async function setQuickClick(msg) {
+    if (typeof msg.enabled !== 'boolean') return { ok: false, error: 'invalid-message' };
+    await writeQuickClick(chrome.storage.local, msg.enabled);
+    await syncAll();
+    return { ok: true, quickClick: msg.enabled };
   }
 
   async function setPreferences(msg) {
@@ -879,7 +937,7 @@ export function createController(chrome) {
     getPopupState, setRoute, setRuleEnabled, clearRoute, clearAll, setPaused,
     createDestinationWindow, setAlias, getOptionsState, setPreferences,
     setSiteMode, addSite, removeSite, setSiteForTab, getLanguage, setLanguage,
-    getIconColor, setIconColor, setIconStyle, setMenuEnabled
+    getIconColor, setIconColor, setIconStyle, setMenuEnabled, setListWindow, setQuickClick
   };
 
   // ------------------------------------------------------------ messages
@@ -894,15 +952,17 @@ export function createController(chrome) {
       const tab = await safe(chrome.tabs.get(sender.tab.id));
       if (!tab) return { active: false, seq: 0 };
       const state = await store.read();
-      const evaluation = await evaluateTab(tab, state, makeWindowCache());
+      const getWindowFor = makeWindowCache();
+      const evaluation = await evaluateTab(tab, state, getWindowFor);
       // The top frame's script is live; reflect that on the badge. Subframes
       // (ads, embeds) say hello too, but the badge follows the top frame.
       if (sender.frameId === 0) {
-        const text = evaluation.rule ? (evaluation.active ? 'ON' : '!') : '';
+        const text = showsBadge(evaluation) ? (evaluation.active ? 'ON' : '!') : '';
         await setBadge(tab.id, text, evaluation.code);
       }
       return {
         active: evaluation.active, seq: state.seq, code: evaluation.code,
+        ...(await listSnapshot(evaluation, getWindowFor)),
         notices: noticeStrings((await translator()).locale)
       };
     }

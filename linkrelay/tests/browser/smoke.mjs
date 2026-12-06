@@ -416,6 +416,64 @@ try {
   await X(`await chrome.tabs.remove(${framed});`);
   await sleep(300);
 
+  // ---- always-open lists and quick click (no route on this tab)
+  const listTab = await X(`return (await chrome.tabs.create({ windowId: ${ids.A}, url: '${BASE}/source?lists=1', active: true })).id;`);
+  await waitLoaded(listTab);
+  await sleep(500);
+  const listTarget = await findTarget((t) => t.type === 'page' && t.url === `${BASE}/source?lists=1`);
+  const listPage = await attach(listTarget.targetId);
+  async function clickOn(session, selector, modifiers = 0) {
+    const box = await cdp.eval(session, `(() => { const r = document.querySelector('${selector}').getBoundingClientRect(); return { x: r.left + 5, y: r.top + r.height / 2 }; })()`);
+    for (const type of ['mousePressed', 'mouseReleased']) {
+      await cdp.send('Input.dispatchMouseEvent', { type, x: box.x, y: box.y, button: 'left', clickCount: 1, modifiers }, session);
+    }
+    await sleep(900);
+  }
+  const windowCount = () => X(`return (await chrome.windows.getAll({ windowTypes: ['normal'] })).length;`);
+  record('lists: the other window can be set', (await send({ type: 'setListWindow', windowId: ids.B })).ok === true);
+  record('lists: a links entry with a path is accepted', (await send({ type: 'addSite', list: 'links', entry: `${HOST}/dest` })).ok === true);
+  await sleep(300);
+  before = await tabsInB();
+  await clickOn(listPage, '#rel');
+  after = await tabsInB();
+  record('links list: a link to a listed site opens in the other window without a route',
+    after.length === before.length + 1 && after.includes(`${BASE}/dest?n=1`), `${before.length} → ${after.length}`);
+  record('links list: the page stays put', (await cdp.eval(listPage, 'location.href')) === `${BASE}/source?lists=1`);
+  await send({ type: 'removeSite', list: 'links', entry: `${HOST}/dest` });
+  await sleep(300);
+  // Quick click: Alt (1) + Shift (8). Chrome's own Alt+Shift+click would open a new window.
+  const windowsBefore = await windowCount();
+  before = await tabsInB();
+  await clickOn(listPage, '#rel2', 1 | 8);
+  after = await tabsInB();
+  record('quick click: Alt+Shift+click sends one link to the other window',
+    after.length === before.length + 1 && after.includes(`${BASE}/dest?n=2`), `${before.length} → ${after.length}`);
+  record('quick click: no extra browser window, page stays put',
+    (await windowCount()) === windowsBefore && (await cdp.eval(listPage, 'location.href')) === `${BASE}/source?lists=1`);
+  await send({ type: 'setQuickClick', enabled: false });
+  await sleep(300);
+  before = await tabsInB();
+  await clickOn(listPage, '#rel2', 1 | 8);
+  after = await tabsInB();
+  record('quick click turned off: not routed', after.length === before.length);
+  await send({ type: 'setQuickClick', enabled: true });
+  // Auto list: every link on the site goes to the other window.
+  await cdp.send('Page.navigate', { url: `${BASE}/source?lists=1` }, listPage);
+  await waitLoaded(listTab);
+  await sleep(400);
+  await send({ type: 'addSite', list: 'auto', entry: HOST });
+  await sleep(400);
+  const autoBadge = await X(`return await chrome.action.getBadgeText({ tabId: ${listTab} });`);
+  record('auto list: badge shows ON on a listed site', autoBadge === 'ON', `badge=${JSON.stringify(autoBadge)}`);
+  before = await tabsInB();
+  await clickOn(listPage, '#blank');
+  after = await tabsInB();
+  record('auto list: every link on a listed site opens in the other window', after.length === before.length + 1);
+  await send({ type: 'removeSite', list: 'auto', entry: HOST });
+  await send({ type: 'setListWindow', windowId: null });
+  await X(`await chrome.tabs.remove(${listTab});`);
+  await sleep(300);
+
   // ---- window rule + new tab in A
   await send({ type: 'clearRoute', scope: 'tab', tabId: ids.tabA });
   const win = await send({ type: 'setRoute', scope: 'window', tabId: ids.tabA, targetWindowId: ids.B,

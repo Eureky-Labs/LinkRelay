@@ -31,7 +31,10 @@ export function emptyState() {
     nextLabel: 1,
     aliases: {},
     // The last window made with the panel's "New window"; the panel offers it first.
-    newWindowId: null
+    newWindowId: null,
+    // "The other window" for the always-open lists and quick clicks, when no
+    // route decides: picked in Settings, or chosen/created on first use.
+    listWindowId: null
   };
 }
 
@@ -91,6 +94,7 @@ export function sanitizeState(raw) {
   }
   state.nextLabel = Number.isInteger(raw.nextLabel) && raw.nextLabel > 0 ? raw.nextLabel : 1;
   state.newWindowId = isId(raw.newWindowId) ? raw.newWindowId : null;
+  state.listWindowId = isId(raw.listWindowId) ? raw.listWindowId : null;
   if (raw.aliases && typeof raw.aliases === 'object') {
     for (const [k, v] of Object.entries(raw.aliases)) {
       const alias = sanitizeAlias(v);
@@ -181,6 +185,21 @@ export function createStore(area) {
 export async function readPreferences(localArea) {
   const data = await localArea.get(PREFS_KEY);
   return sanitizePreferences(data[PREFS_KEY]);
+}
+
+const QUICK_CLICK_KEY = 'quickClick';
+
+/** Alt+Shift+click opens a link in the other window; on unless turned off. */
+export async function readQuickClick(localArea) {
+  try {
+    return (await localArea.get(QUICK_CLICK_KEY))[QUICK_CLICK_KEY] !== false;
+  } catch {
+    return true;
+  }
+}
+
+export async function writeQuickClick(localArea, enabled) {
+  await localArea.set({ [QUICK_CLICK_KEY]: enabled === true });
 }
 
 export async function writePreferences(localArea, prefs) {

@@ -76,7 +76,9 @@ Tieni i risultati di ricerca, una lista di lettura o la documentazione in una fi
 - **Pausa totale** con un clic, quando per un po’ i link devono aprirsi normalmente.
 - **Elenchi di siti.** Consenti o blocca siti specifici, oppure invia i link solo dai siti che hai inserito nell’elenco.
 - **I clic normali restano normali.** Ctrl+clic, Cmd+clic, clic con la rotellina, clic destro e link di download funzionano come sempre.
-- **Menu contestuale facoltativo:** “Apri il link nella finestra del percorso”.
+- **Apri sempre alcuni link nell’altra finestra.** Inserisci nell’elenco siti come `google.com/maps` e i link che vi puntano si aprono nell’altra finestra da qualsiasi pagina, senza avviare un percorso. Oppure elenca i siti in cui ogni link deve andare lì.
+- **Alt+Shift+clic** (⌥⇧+clic su Mac) apre un singolo link nell’altra finestra.
+- **Menu contestuale facoltativo:** “Apri il link nell’altra finestra”.
 - **12 lingue:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. L’interfaccia segue la lingua del browser, oppure ne scegli una nelle Impostazioni.
 - **Tema chiaro e scuro**, e sei colori per l’icona nella barra degli strumenti.
 

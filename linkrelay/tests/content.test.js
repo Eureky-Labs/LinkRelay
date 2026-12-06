@@ -291,3 +291,55 @@ test('frames without a web address (about:blank, srcdoc) stay untouched', async 
     assert.equal(page.click().prevented, 0, url);
   }
 });
+
+test('links list: only links to listed sites are taken while no route is on', async () => {
+  const page = createPage({ respond: (m) => (m.type === 'hello'
+    ? { active: false, seq: 1, links: ['google.com/maps'], quick: false } : { status: 'dispatched' }) });
+  page.inject();
+  await flush();
+  assert.equal(page.click({ href: 'https://dest.example/a' }).prevented, 0);
+  assert.equal(page.click({ href: 'https://www.google.com/search?q=maps' }).prevented, 0);
+  const ev = page.click({ href: 'https://www.google.com/maps/place/Cafe' });
+  assert.equal(ev.prevented, 1);
+  await flush();
+  assert.deepEqual(routes(page).map((m) => [m.url, m.force]), [['https://www.google.com/maps/place/Cafe', undefined]]);
+  // A plain click is still ineligible with modifiers.
+  assert.equal(page.click({ href: 'https://www.google.com/maps/x' }, { shiftKey: true }).prevented, 0);
+});
+
+test('quick click: Alt+Shift sends one link with force, only when the worker says quick clicks are on', async () => {
+  let quick = true;
+  const page = createPage({ respond: (m) => (m.type === 'hello'
+    ? { active: false, seq: 1, links: [], quick } : { status: 'dispatched' }) });
+  page.inject();
+  await flush();
+  assert.equal(page.click({ href: 'https://dest.example/a' }).prevented, 0, 'plain click stays native');
+  assert.equal(page.click({ href: 'https://dest.example/a' }, { altKey: true, shiftKey: true }).prevented, 1);
+  assert.equal(page.click({ href: 'https://dest.example/a' }, { altKey: true, shiftKey: true, metaKey: true }).prevented, 0);
+  await flush();
+  assert.deepEqual(routes(page).map((m) => [m.url, m.force]), [['https://dest.example/a', true]]);
+  page.push({ type: 'state', active: false, seq: 2, links: [], quick: false });
+  assert.equal(page.click({ href: 'https://dest.example/b' }, { altKey: true, shiftKey: true }).prevented, 0);
+});
+
+test('a refused quick click never navigates the page and explains why', async () => {
+  const page = createPage({ respond: (m) => (m.type === 'hello'
+    ? { active: false, seq: 1, links: [], quick: true }
+    : { status: 'rejected', reason: 'paused', fallback: true }) });
+  page.inject();
+  await flush();
+  page.click({ href: 'https://dest.example/a' }, { altKey: true, shiftKey: true });
+  await flush();
+  assert.deepEqual(page.navigations, []);
+  assert.deepEqual(page.opened, []);
+  assert.equal(page.notices.length, 1);
+});
+
+test('malformed list snapshots are ignored', async () => {
+  const page = createPage({ respond: (m) => (m.type === 'hello'
+    ? { active: false, seq: 1, links: 'google.com', quick: 'yes' } : { status: 'dispatched' }) });
+  page.inject();
+  await flush();
+  assert.equal(page.click({ href: 'https://google.com/' }).prevented, 0);
+  assert.equal(page.click({ href: 'https://google.com/' }, { altKey: true, shiftKey: true }).prevented, 0);
+});

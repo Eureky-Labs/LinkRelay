@@ -39,6 +39,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': 'Activado: los enlaces van a {window}',
   'state.ok.body': 'Haz clic en un enlace de esta página y se abrirá allí.',
+  'state.autoSite.title': 'Activado para {host}: los enlaces van a la otra ventana',
+  'state.autoSite.body': 'Este sitio está en tu lista “Todos los enlaces de estos sitios”. Todos sus enlaces se abren en la otra ventana.',
   'state.noRoute.title': 'Desactivado en esta pestaña',
   'state.noRoute.body': 'Elige una ventana abajo y pulsa Empezar a enviar enlaces.',
   'state.paused.title': 'En pausa',
@@ -129,6 +131,9 @@ export default Object.freeze({
   'site.blockedBy': 'Desactivado por la entrada {entries}.',
   'site.allowedBy': 'Permitido por {entries}.',
   'site.notListed': 'Solo los sitios permitidos envían enlaces, y este no está en la lista.',
+  'site.auto': 'Enviar siempre los enlaces de este sitio',
+  'site.unauto': 'Dejar de enviar siempre los enlaces de este sitio',
+  'site.autoBy': 'Todos los enlaces de este sitio se abren en la otra ventana (entrada de la lista {entries}).',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': 'Ajustes',
@@ -150,6 +155,7 @@ export default Object.freeze({
   'status.notReady': 'Recarga la página para empezar',
   'status.siteBlocked': 'Desactivado en este sitio',
   'status.siteNotAllowed': 'Este sitio no está en la lista de permitidos',
+  'status.autoSite': 'Activado para este sitio, los enlaces se abren en otra ventana',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': 'Elige primero una ventana.',
@@ -174,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'La extensión no respondió. Cierra este panel y vuelve a abrirlo.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Abrir enlace en la ventana de la ruta',
+  'menu.openLink': 'Abrir enlace en la otra ventana',
   'menu.togglePause': 'Pausar o reanudar todos los envíos',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -182,7 +188,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay: puede que el enlace no se haya abierto en la otra ventana. Compruébalo allí antes de volver a hacer clic.',
   'notice.failed': 'LinkRelay: no se pudo enviar el enlace. Abre el icono de la barra de herramientas para ver el motivo.',
   'notice.menuLocalNetwork': 'LinkRelay: los enlaces a direcciones de la red local no se envían desde una página pública. Abre el enlace con normalidad.',
-  'notice.menuFailed': 'LinkRelay: este enlace no se abrió. No hay ninguna ruta en esta página, los envíos están en pausa o este sitio está desactivado. Abre el icono de la barra de herramientas para ver el motivo.',
+  'notice.menuFailed': 'LinkRelay: este enlace no se abrió. Los envíos están en pausa o LinkRelay está desactivado en este sitio o en esta pestaña. Abre el icono de la barra de herramientas para ver el motivo.',
   'notice.unavailable': 'LinkRelay: se recargó la extensión. Recarga esta página.',
   'notice.dismiss': 'Cerrar',
 
@@ -195,6 +201,7 @@ export default Object.freeze({
   'nav.windows': 'Nombres de ventanas',
   'nav.access': 'Acceso a sitios',
   'nav.lists': 'Listas de sitios',
+  'nav.always': 'Otra ventana',
   'nav.extras': 'Menú y teclas',
   'nav.privacy': 'Privacidad',
   'general.heading': 'Idioma y valores predeterminados',
@@ -238,10 +245,21 @@ export default Object.freeze({
   'lists.entry': 'Sitio',
   'lists.block.add': 'Bloquear sitio',
   'lists.allow.add': 'Permitir sitio',
+  'always.heading': 'Abrir siempre en la otra ventana',
+  'always.note': 'Estas listas funcionan sin iniciar una ruta. LinkRelay necesita acceso a la página en la que haces clic, así que permite todos los sitios web arriba para usarlas en todas partes. Los enlaces en los que hagas clic dentro de la propia otra ventana se abren con normalidad.',
+  'always.window.label': 'La otra ventana',
+  'always.window.auto': 'Automática: la única otra ventana, o una nueva',
+  'always.links.heading': 'Enlaces a estos sitios',
+  'always.links.note': 'Desde cualquier página, un enlace a uno de estos sitios se abre en la otra ventana. Agrega la parte final de la dirección para acotarlo, como google.com/maps.',
+  'always.links.empty': 'Aún no hay sitios.',
+  'always.auto.heading': 'Todos los enlaces de estos sitios',
+  'always.auto.note': 'En estos sitios todos los enlaces se abren en la otra ventana, como si hubieras empezado a enviar enlaces desde el panel.',
+  'always.auto.empty': 'Aún no hay sitios.',
+  'always.add': 'Agregar',
   'extras.heading': 'Menú de clic derecho y atajos',
   'menu.heading': 'Menú de clic derecho',
-  'menu.note': 'Agrega “Abrir enlace en la ventana de la ruta” al menú de los enlaces y “Pausar o reanudar todos los envíos” al menú del icono de la barra de herramientas. El navegador pide su permiso de menús, que no da acceso a las páginas.',
-  'menu.noteFirefox': 'Agrega “Abrir enlace en la ventana de la ruta” al menú de los enlaces y “Pausar o reanudar todos los envíos” al menú del icono de la barra de herramientas.',
+  'menu.note': 'Agrega “Abrir enlace en la otra ventana” al menú de los enlaces y “Pausar o reanudar todos los envíos” al menú del icono de la barra de herramientas. El navegador pide su permiso de menús, que no da acceso a las páginas.',
+  'menu.noteFirefox': 'Agrega “Abrir enlace en la otra ventana” al menú de los enlaces y “Pausar o reanudar todos los envíos” al menú del icono de la barra de herramientas.',
   'menu.on': 'El menú de clic derecho está activado.',
   'menu.off': 'El menú de clic derecho está desactivado.',
   'menu.enable': 'Activar menú de clic derecho',
@@ -251,6 +269,7 @@ export default Object.freeze({
   'keys.pause': 'Pausar o reanudar todos los envíos',
   'keys.none': 'Sin asignar',
   'keys.change': 'Cambiar atajos',
+  'keys.quickClick': 'Alt+Shift+clic en un enlace lo abre en la otra ventana (⌥⇧+clic en Mac)',
   'privacy.heading': 'Privacidad',
   'privacy.local': 'Funciona solo en este equipo. Sin cuenta, sin análisis y sin solicitudes de red propias.',
   'privacy.reads': 'Solo lee la dirección de un enlace en el que haces clic en una página que envía enlaces.',

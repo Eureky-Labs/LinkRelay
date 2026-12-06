@@ -39,6 +39,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': 'オン：{window} で開きます',
   'state.ok.body': 'このページでリンクをクリックすると、そこで開きます。',
+  'state.autoSite.title': '{host} ではオン：もう一方のウィンドウで開きます',
+  'state.autoSite.body': 'このサイトは「これらのサイト上のすべてのリンク」の一覧にあります。すべてのリンクがもう一方のウィンドウで開きます。',
   'state.noRoute.title': 'このタブでは転送していません',
   'state.noRoute.body': '下からウィンドウを選び、「リンクの転送を開始」を押してください。',
   'state.paused.title': '一時停止中',
@@ -129,6 +131,9 @@ export default Object.freeze({
   'site.blockedBy': '項目 {entries} によりオフになっています。',
   'site.allowedBy': '{entries} により許可されています。',
   'site.notListed': '許可したサイトのリンクだけを転送します。このサイトは一覧にありません。',
+  'site.auto': 'このサイトのリンクを常に転送する',
+  'site.unauto': 'このサイトのリンクの常時転送をやめる',
+  'site.autoBy': 'このサイトのリンクはすべて、もう一方のウィンドウで開きます（一覧の項目 {entries}）。',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': '設定',
@@ -150,6 +155,7 @@ export default Object.freeze({
   'status.notReady': 'ページを再読み込みして開始してください',
   'status.siteBlocked': 'このサイトではオフです',
   'status.siteNotAllowed': 'このサイトは許可したサイトにありません',
+  'status.autoSite': 'このサイトではオン、リンクは別のウィンドウで開きます',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': '先にウィンドウを選んでください。',
@@ -174,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': '拡張機能が応答しませんでした。このパネルを閉じて、もう一度開いてください。',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': '転送先のウィンドウでリンクを開く',
+  'menu.openLink': 'もう一方のウィンドウでリンクを開く',
   'menu.togglePause': 'すべての転送を一時停止または再開',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -182,7 +188,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay：リンクがもう一方のウィンドウで開かなかった可能性があります。もう一度クリックする前に、そちらを確認してください。',
   'notice.failed': 'LinkRelay：リンクを転送できませんでした。ツールバーのアイコンを開いて理由を確認してください。',
   'notice.menuLocalNetwork': 'LinkRelay：公開ページからは、ローカルネットワークのアドレスへのリンクは転送されません。代わりにリンクを通常どおり開いてください。',
-  'notice.menuFailed': 'LinkRelay：このリンクは開きませんでした。このページに転送ルールがない、転送が一時停止中、またはこのサイトがオフになっています。ツールバーのアイコンを開いて理由を確認してください。',
+  'notice.menuFailed': 'LinkRelay：このリンクは開きませんでした。転送が一時停止中か、このサイトまたはこのタブで LinkRelay がオフになっています。ツールバーのアイコンを開いて理由を確認してください。',
   'notice.unavailable': 'LinkRelay：拡張機能が再読み込みされました。このページを再読み込みしてください。',
   'notice.dismiss': '閉じる',
 
@@ -195,6 +201,7 @@ export default Object.freeze({
   'nav.windows': 'ウィンドウ名',
   'nav.access': 'サイトへのアクセス',
   'nav.lists': 'サイトの一覧',
+  'nav.always': 'もう一方のウィンドウ',
   'nav.extras': 'メニューとキー',
   'nav.privacy': 'プライバシー',
   'general.heading': '言語と初期設定',
@@ -238,10 +245,21 @@ export default Object.freeze({
   'lists.entry': 'サイト',
   'lists.block.add': 'サイトをブロック',
   'lists.allow.add': 'サイトを許可',
+  'always.heading': '常にもう一方のウィンドウで開く',
+  'always.note': 'これらの一覧は、転送を開始しなくても機能します。LinkRelay はクリックしたページにアクセスできる必要があるため、どこでも使うには上ですべてのウェブサイトを許可してください。もう一方のウィンドウ内でクリックしたリンクは通常どおり開きます。',
+  'always.window.label': 'もう一方のウィンドウ',
+  'always.window.auto': '自動：ほかに1つだけあるウィンドウ、または新しいウィンドウ',
+  'always.links.heading': 'これらのサイトへのリンク',
+  'always.links.note': 'どのページからでも、これらのサイトへのリンクはもう一方のウィンドウで開きます。google.com/maps のようにパスを加えると絞り込めます。',
+  'always.links.empty': 'まだサイトがありません。',
+  'always.auto.heading': 'これらのサイト上のすべてのリンク',
+  'always.auto.note': 'これらのサイトでは、パネルでリンクの転送を開始したときと同じように、すべてのリンクがもう一方のウィンドウで開きます。',
+  'always.auto.empty': 'まだサイトがありません。',
+  'always.add': '追加',
   'extras.heading': '右クリックメニューとショートカット',
   'menu.heading': '右クリックメニュー',
-  'menu.note': 'リンクのメニューに「転送先のウィンドウでリンクを開く」を、ツールバーのアイコンのメニューに「すべての転送を一時停止または再開」を追加します。ブラウザからメニューの権限を求められますが、ページへのアクセスは許可されません。',
-  'menu.noteFirefox': 'リンクのメニューに「転送先のウィンドウでリンクを開く」を、ツールバーのアイコンのメニューに「すべての転送を一時停止または再開」を追加します。',
+  'menu.note': 'リンクのメニューに「もう一方のウィンドウでリンクを開く」を、ツールバーのアイコンのメニューに「すべての転送を一時停止または再開」を追加します。ブラウザからメニューの権限を求められますが、ページへのアクセスは許可されません。',
+  'menu.noteFirefox': 'リンクのメニューに「もう一方のウィンドウでリンクを開く」を、ツールバーのアイコンのメニューに「すべての転送を一時停止または再開」を追加します。',
   'menu.on': '右クリックメニューはオンです。',
   'menu.off': '右クリックメニューはオフです。',
   'menu.enable': '右クリックメニューをオンにする',
@@ -251,6 +269,7 @@ export default Object.freeze({
   'keys.pause': 'すべての転送を一時停止または再開',
   'keys.none': '未設定',
   'keys.change': 'ショートカットを変更',
+  'keys.quickClick': 'Alt+Shift+クリックで、リンクをもう一方のウィンドウで開きます（Mac では ⌥⇧+クリック）',
   'privacy.heading': 'プライバシー',
   'privacy.local': 'このパソコン上だけで動作します。アカウントや分析は不要で、拡張機能自身がネットワークリクエストを送ることもありません。',
   'privacy.reads': '転送を行うページでクリックしたリンクのアドレスだけを読み取ります。',

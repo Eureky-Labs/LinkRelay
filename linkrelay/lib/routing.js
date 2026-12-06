@@ -18,9 +18,11 @@
  */
 
 import './eligibility.js';
-import { selectRule, ruleProblem } from './state.js';
+import { selectRule, ruleProblem, readPreferences, readQuickClick, DEFAULT_PREFERENCES } from './state.js';
 import { tabAccess } from './permissions.js';
-import { emptySiteLists, siteProblem, crossesIntoLocalNetwork, isLocalNetworkHost, pageHost } from './sites.js';
+import {
+  emptySiteLists, siteProblem, crossesIntoLocalNetwork, isLocalNetworkHost, pageHost, autoListed, linkListed
+} from './sites.js';
 
 const E = globalThis.LinkRelayEligibility;
 
@@ -176,9 +178,19 @@ export function createRouter({ chrome, store, readSites = async () => emptySiteL
   }
 
   /**
-   * Handle a `{type:'route', requestId, url}` message from a content script.
+   * Handle a `{type:'route', requestId, url, force?}` message from a content
+   * script. `force` marks a quick click (Alt+Shift): it may go to the other
+   * window without a route, and a refusal never falls back to a same-tab
+   * navigation (that is not what the user asked for).
    */
   async function route(message, sender) {
+    const forced = !!message && message.force === true;
+    const result = await routeClick(message, sender, forced);
+    if (forced && result.status === 'rejected') result.fallback = false;
+    return result;
+  }
+
+  async function routeClick(message, sender, forced) {
     const senderProblem = validateRouteSender(sender, chrome.runtime.id);
     if (senderProblem) return rejected(senderProblem, false);
     if (!message || typeof message.requestId !== 'string' || !REQUEST_ID_RE.test(message.requestId)) {
@@ -192,7 +204,8 @@ export function createRouter({ chrome, store, readSites = async () => emptySiteL
     if (sender.frameId !== 0 && linksIntoLocalNetworkFrom(sender.url, checked.url)) {
       return rejected('local-network', true);
     }
-    return dispatchFromTab(sender.tab.id, checked.url);
+    if (forced && !(await readQuickClick(chrome.storage.local))) return rejected('quick-click-off', false);
+    return dispatchFromTab(sender.tab.id, checked.url, { forced });
   }
 
   /** True when `url` is a local-network address and `frameUrl` is not provably local. */
@@ -216,11 +229,78 @@ export function createRouter({ chrome, store, readSites = async () => emptySiteL
     if (frameUrl !== undefined && frameUrl !== null && linksIntoLocalNetworkFrom(frameUrl, checked.url)) {
       return rejected('local-network', false);
     }
-    return dispatchFromTab(tabId, checked.url);
+    // The menu is an explicit request for this one link, like a quick click.
+    return dispatchFromTab(tabId, checked.url, { forced: true });
+  }
+
+  async function rememberListWindow(windowId) {
+    await store.mutate((state) => {
+      if (state.listWindowId === windowId) return { skipWrite: true };
+      state.listWindowId = windowId;
+      return undefined;
+    });
+  }
+
+  /**
+   * "The other window" when no route decides (the lists, quick clicks, the
+   * menu): the window picked in Settings or used before in this session;
+   * else the only other normal window; else a new window, opened with the
+   * link and then kept. Serialized, so quick clicks can't open two windows.
+   */
+  function openInListWindow(tab, url) {
+    return withRuleLock('list-window', async () => {
+      const state = await store.read();
+      const prefs = await readPreferences(chrome.storage.local).catch(() => ({ ...DEFAULT_PREFERENCES }));
+      let target = null;
+      if (state.listWindowId !== null) {
+        const w = await chrome.windows.get(state.listWindowId).catch(() => null);
+        if (w && w.type === 'normal' && !w.incognito) target = w;
+      }
+      // Links clicked inside the other window itself open normally there.
+      if (target && target.id === tab.windowId) return rejected('same-window', true);
+      if (!target) {
+        const all = await chrome.windows.getAll({ windowTypes: ['normal'] }).catch(() => []);
+        const others = all.filter((w) => w.type === 'normal' && !w.incognito && w.id !== tab.windowId);
+        if (others.length === 1) target = others[0];
+      }
+      if (target) {
+        try {
+          await chrome.tabs.create({ windowId: target.id, url, active: prefs.activateTargetTab });
+        } catch (error) {
+          if (isDefinitiveApiError(error)) return rejected('target-unavailable', true);
+          return { status: 'uncertain', reason: 'create-failed' };
+        }
+        await rememberListWindow(target.id);
+        const result = { status: 'dispatched' };
+        if (prefs.focusTargetWindow) {
+          try {
+            await chrome.windows.update(target.id, { focused: true });
+          } catch {
+            result.focusError = true;
+          }
+        }
+        return result;
+      }
+      let win;
+      try {
+        win = await chrome.windows.create({ type: 'normal', url, focused: prefs.focusTargetWindow === true });
+      } catch (error) {
+        if (isDefinitiveApiError(error)) return rejected('target-unavailable', true);
+        return { status: 'uncertain', reason: 'create-failed' };
+      }
+      if (!win || !Number.isInteger(win.id)) return { status: 'uncertain', reason: 'create-failed' };
+      await rememberListWindow(win.id);
+      // Firefox ignores `focused: false`: put the window the user clicked in
+      // back in front, unless they asked to switch to the other window.
+      if (!prefs.focusTargetWindow && win.focused) {
+        await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
+      }
+      return { status: 'dispatched' };
+    });
   }
 
   /** Everything after sender/message validation; `url` is already validated. */
-  async function dispatchFromTab(tabId, url) {
+  async function dispatchFromTab(tabId, url, { forced = false } = {}) {
     const checked = { url };
     let tab;
     try {
@@ -247,7 +327,17 @@ export function createRouter({ chrome, store, readSites = async () => emptySiteL
 
     const state = await store.read();
     const { rule, reason } = selectRule(state, tab.id, tab.windowId);
-    if (!rule) return rejected(reason, true);
+    if (!rule) {
+      // selectRule reports 'no-route' even while paused; the pause covers the
+      // lists too.
+      const why = reason === 'no-route' && state.paused ? 'paused' : reason;
+      // No route here (not paused, not turned off): the always-open lists and
+      // explicit requests (quick click, menu) use the other window.
+      if (why === 'no-route' && (forced || autoListed(lists, tab.url) || linkListed(lists, checked.url))) {
+        return openInListWindow(tab, checked.url);
+      }
+      return rejected(why, true);
+    }
     const problem = ruleProblem(rule, tab.windowId);
     if (problem) return rejected(problem, true);
 

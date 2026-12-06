@@ -85,7 +85,9 @@ A temporary add-on is removed when Firefox quits. Until LinkRelay is on addons.m
 - **Pause all** with one click when links should open normally for a while.
 - **Site lists.** Allow or block specific sites, or send links only from sites you've listed.
 - **Normal clicks stay normal.** Ctrl-click, Cmd-click, middle-click, right-click and download links work as usual.
-- **Optional right-click menu:** "Open link in the route's window".
+- **Always open some links in the other window.** List sites such as `google.com/maps`, and links to them open in the other window from any page, without starting a route. Or list sites where every link should go there.
+- **Alt+Shift+click** (⌥⇧-click on a Mac) opens a single link in the other window.
+- **Optional right-click menu:** "Open link in the other window".
 - **12 languages:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. The interface follows your browser's language, or pick one in Settings.
 - **Light and dark mode**, and six toolbar icon colors.
 

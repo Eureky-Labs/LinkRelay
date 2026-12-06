@@ -39,6 +39,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': 'Attivo: i link vanno in {window}',
   'state.ok.body': 'Fai clic su un link di questa pagina e si apre lì.',
+  'state.autoSite.title': 'Attivo per {host}: i link vanno nell’altra finestra',
+  'state.autoSite.body': 'Questo sito è nel tuo elenco “Ogni link di questi siti”. Ogni link si apre nell’altra finestra.',
   'state.noRoute.title': 'Disattivato per questa scheda',
   'state.noRoute.body': 'Scegli una finestra qui sotto, poi premi “Invia i link”.',
   'state.paused.title': 'In pausa',
@@ -129,6 +131,9 @@ export default Object.freeze({
   'site.blockedBy': 'Disattivato dalla voce {entries}.',
   'site.allowedBy': 'Consentito da {entries}.',
   'site.notListed': 'Solo i siti consentiti inviano link e questo non è nell’elenco.',
+  'site.auto': 'Invia sempre i link di questo sito',
+  'site.unauto': 'Smetti di inviare sempre i link di questo sito',
+  'site.autoBy': 'Ogni link di questo sito si apre nell’altra finestra (voce dell’elenco {entries}).',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': 'Impostazioni',
@@ -150,6 +155,7 @@ export default Object.freeze({
   'status.notReady': 'Ricarica la pagina per iniziare',
   'status.siteBlocked': 'Disattivato su questo sito',
   'status.siteNotAllowed': 'Questo sito non è nell’elenco dei siti consentiti',
+  'status.autoSite': 'Attivo per questo sito, i link si aprono in un’altra finestra',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': 'Scegli prima una finestra.',
@@ -174,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'L’estensione non ha risposto. Chiudi questo pannello e riaprilo.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Apri il link nella finestra del percorso',
+  'menu.openLink': 'Apri il link nell’altra finestra',
   'menu.togglePause': 'Metti in pausa o riprendi tutti i percorsi',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -182,7 +188,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay: il link potrebbe non essersi aperto nell’altra finestra. Controlla lì prima di fare di nuovo clic.',
   'notice.failed': 'LinkRelay: impossibile inviare il link. Apri l’icona nella barra degli strumenti per vedere il motivo.',
   'notice.menuLocalNetwork': 'LinkRelay: i link verso indirizzi della rete locale non vengono inviati da una pagina pubblica. Apri invece il link normalmente.',
-  'notice.menuFailed': 'LinkRelay: questo link non è stato aperto. In questa pagina non c’è nessun percorso, i percorsi sono in pausa oppure questo sito è disattivato. Apri l’icona nella barra degli strumenti per vedere il motivo.',
+  'notice.menuFailed': 'LinkRelay: questo link non è stato aperto. I percorsi sono in pausa oppure LinkRelay è disattivato su questo sito o in questa scheda. Apri l’icona nella barra degli strumenti per vedere il motivo.',
   'notice.unavailable': 'LinkRelay: l’estensione è stata ricaricata. Ricarica questa pagina.',
   'notice.dismiss': 'Chiudi',
 
@@ -195,6 +201,7 @@ export default Object.freeze({
   'nav.windows': 'Nomi delle finestre',
   'nav.access': 'Accesso ai siti',
   'nav.lists': 'Elenchi di siti',
+  'nav.always': 'Altra finestra',
   'nav.extras': 'Menu e scorciatoie',
   'nav.privacy': 'Privacy',
   'general.heading': 'Lingua e impostazioni predefinite',
@@ -238,10 +245,21 @@ export default Object.freeze({
   'lists.entry': 'Sito',
   'lists.block.add': 'Blocca sito',
   'lists.allow.add': 'Consenti sito',
+  'always.heading': 'Apri sempre nell’altra finestra',
+  'always.note': 'Questi elenchi funzionano senza avviare un percorso. LinkRelay ha bisogno di accedere alla pagina su cui fai clic, quindi consenti tutti i siti web qui sopra per usarli ovunque. I link su cui fai clic nell’altra finestra stessa si aprono normalmente.',
+  'always.window.label': 'L’altra finestra',
+  'always.window.auto': 'Automatica: l’unica altra finestra, oppure una nuova',
+  'always.links.heading': 'Link a questi siti',
+  'always.links.note': 'Da qualsiasi pagina, un link a uno di questi siti si apre nell’altra finestra. Aggiungi una parte dell’indirizzo per restringere, come google.com/maps.',
+  'always.links.empty': 'Ancora nessun sito.',
+  'always.auto.heading': 'Ogni link di questi siti',
+  'always.auto.note': 'Su questi siti ogni link si apre nell’altra finestra, come se avessi avviato l’invio dei link dal pannello.',
+  'always.auto.empty': 'Ancora nessun sito.',
+  'always.add': 'Aggiungi',
   'extras.heading': 'Menu contestuale e scorciatoie',
   'menu.heading': 'Menu contestuale',
-  'menu.note': 'Aggiunge “Apri il link nella finestra del percorso” al menu dei link e “Metti in pausa o riprendi tutti i percorsi” al menu dell’icona nella barra degli strumenti. Il browser chiede la relativa autorizzazione per i menu, che non dà accesso alle pagine.',
-  'menu.noteFirefox': 'Aggiunge “Apri il link nella finestra del percorso” al menu dei link e “Metti in pausa o riprendi tutti i percorsi” al menu dell’icona nella barra degli strumenti.',
+  'menu.note': 'Aggiunge “Apri il link nell’altra finestra” al menu dei link e “Metti in pausa o riprendi tutti i percorsi” al menu dell’icona nella barra degli strumenti. Il browser chiede la relativa autorizzazione per i menu, che non dà accesso alle pagine.',
+  'menu.noteFirefox': 'Aggiunge “Apri il link nell’altra finestra” al menu dei link e “Metti in pausa o riprendi tutti i percorsi” al menu dell’icona nella barra degli strumenti.',
   'menu.on': 'Il menu contestuale è attivo.',
   'menu.off': 'Il menu contestuale è disattivato.',
   'menu.enable': 'Attiva il menu contestuale',
@@ -251,6 +269,7 @@ export default Object.freeze({
   'keys.pause': 'Metti in pausa o riprendi tutti i percorsi',
   'keys.none': 'Non impostata',
   'keys.change': 'Cambia scorciatoie',
+  'keys.quickClick': 'Alt+Shift+clic su un link lo apre nell’altra finestra (⌥⇧+clic su Mac)',
   'privacy.heading': 'Privacy',
   'privacy.local': 'Funziona solo su questo computer. Nessun account, nessuna analisi e nessuna richiesta di rete propria.',
   'privacy.reads': 'Legge solo l’indirizzo di un link su cui fai clic in una pagina che invia link.',

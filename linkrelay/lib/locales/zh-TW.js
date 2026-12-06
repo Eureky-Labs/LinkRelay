@@ -39,6 +39,8 @@ export default Object.freeze({
   // ------------------------------------------------------------ popup: state card
   'state.ok.title': '已開啟：連結會開到 {window}',
   'state.ok.body': '在這個頁面點連結，就會在那裡開啟。',
+  'state.autoSite.title': '已對 {host} 開啟：連結會開到另一個視窗',
+  'state.autoSite.body': '這個網站在「這些網站上的所有連結」清單中，所有連結都會開到另一個視窗。',
   'state.noRoute.title': '這個分頁尚未轉送',
   'state.noRoute.body': '在下方選一個視窗，再按「開始轉送連結」。',
   'state.paused.title': '已暫停',
@@ -129,6 +131,9 @@ export default Object.freeze({
   'site.blockedBy': '已被封鎖項目 {entries} 關閉。',
   'site.allowedBy': '由 {entries} 允許。',
   'site.notListed': '只有允許的網站會轉送連結，這個網站不在清單中。',
+  'site.auto': '一律轉送這個網站的連結',
+  'site.unauto': '不再一律轉送這個網站的連結',
+  'site.autoBy': '這個網站上的所有連結都會開到另一個視窗（清單項目 {entries}）。',
 
   // ------------------------------------------------------------ popup: footer
   'footer.settings': '設定',
@@ -150,6 +155,7 @@ export default Object.freeze({
   'status.notReady': '重新載入頁面即可開始',
   'status.siteBlocked': '已在這個網站關閉',
   'status.siteNotAllowed': '這個網站不在允許清單中',
+  'status.autoSite': '已對這個網站開啟，連結會開到另一個視窗',
 
   // ------------------------------------------------------------ errors
   'error.noDestination': '請先選一個視窗。',
@@ -174,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': '擴充功能沒有回應。請關閉這個面板後再開一次。',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': '在轉送的視窗中開啟連結',
+  'menu.openLink': '在另一個視窗中開啟連結',
   'menu.togglePause': '暫停或繼續所有轉送',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -182,7 +188,7 @@ export default Object.freeze({
   'notice.uncertain': 'LinkRelay：連結可能沒有在另一個視窗開啟。請先到那裡確認，再點一次。',
   'notice.failed': 'LinkRelay：無法轉送這個連結。請點工具列圖示查看原因。',
   'notice.menuLocalNetwork': 'LinkRelay：公開網頁上指向區域網路位址的連結不會轉送。請直接開啟這個連結。',
-  'notice.menuFailed': 'LinkRelay：這個連結沒有開啟。這個頁面沒有轉送設定、轉送已暫停，或這個網站已關閉轉送。請點工具列圖示查看原因。',
+  'notice.menuFailed': 'LinkRelay：這個連結沒有開啟。轉送已暫停，或 LinkRelay 在這個網站或這個分頁已關閉。請點工具列圖示查看原因。',
   'notice.unavailable': 'LinkRelay：擴充功能已重新載入，請重新載入這個頁面。',
   'notice.dismiss': '關閉',
 
@@ -195,6 +201,7 @@ export default Object.freeze({
   'nav.windows': '視窗名稱',
   'nav.access': '網站存取權',
   'nav.lists': '網站清單',
+  'nav.always': '另一個視窗',
   'nav.extras': '選單與快速鍵',
   'nav.privacy': '隱私',
   'general.heading': '語言與預設值',
@@ -238,10 +245,21 @@ export default Object.freeze({
   'lists.entry': '網站',
   'lists.block.add': '封鎖網站',
   'lists.allow.add': '允許網站',
+  'always.heading': '一律在另一個視窗開啟',
+  'always.note': '這些清單不必先設定轉送就能使用。LinkRelay 需要能存取你點擊的頁面，因此要在所有網站使用，請先在上方允許所有網站。在另一個視窗內點擊的連結會照常開啟。',
+  'always.window.label': '另一個視窗',
+  'always.window.auto': '自動：唯一的另一個視窗，或新視窗',
+  'always.links.heading': '指向這些網站的連結',
+  'always.links.note': '在任何頁面上，指向這些網站的連結都會在另一個視窗開啟。可加上路徑來縮小範圍，例如 google.com/maps。',
+  'always.links.empty': '還沒有網站。',
+  'always.auto.heading': '這些網站上的所有連結',
+  'always.auto.note': '在這些網站上，所有連結都會在另一個視窗開啟，就像你在面板中開始轉送連結一樣。',
+  'always.auto.empty': '還沒有網站。',
+  'always.add': '新增',
   'extras.heading': '右鍵選單與快速鍵',
   'menu.heading': '右鍵選單',
-  'menu.note': '在連結的右鍵選單加入「在轉送的視窗中開啟連結」，並在工具列圖示的選單加入「暫停或繼續所有轉送」。瀏覽器會要求選單權限，這項權限無法存取網頁內容。',
-  'menu.noteFirefox': '在連結的右鍵選單加入「在轉送的視窗中開啟連結」，並在工具列圖示的選單加入「暫停或繼續所有轉送」。',
+  'menu.note': '在連結的右鍵選單加入「在另一個視窗中開啟連結」，並在工具列圖示的選單加入「暫停或繼續所有轉送」。瀏覽器會要求選單權限，這項權限無法存取網頁內容。',
+  'menu.noteFirefox': '在連結的右鍵選單加入「在另一個視窗中開啟連結」，並在工具列圖示的選單加入「暫停或繼續所有轉送」。',
   'menu.on': '右鍵選單已開啟。',
   'menu.off': '右鍵選單已關閉。',
   'menu.enable': '開啟右鍵選單',
@@ -251,6 +269,7 @@ export default Object.freeze({
   'keys.pause': '暫停或繼續所有轉送',
   'keys.none': '未設定',
   'keys.change': '變更快速鍵',
+  'keys.quickClick': 'Alt+Shift+點擊連結，可在另一個視窗開啟（Mac 上為 ⌥⇧+點擊）',
   'privacy.heading': '隱私',
   'privacy.local': '只在這台電腦上執行。不需要帳號，沒有分析追蹤，也不會自行發出任何網路請求。',
   'privacy.reads': '只會讀取你在轉送頁面上點擊的連結網址。',
