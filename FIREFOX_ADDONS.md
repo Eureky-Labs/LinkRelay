@@ -216,13 +216,11 @@ Mozilla says almost all listing text, including the name, can be localized, with
 
 ## Version notes
 
-The "Version notes" field (release notes, shown on the version's page). Paste for 1.0.1:
+The "Version notes" field (release notes, shown on the version's page). Paste for 1.0.1 (the first version submitted to AMO; 1.0.0 stayed a draft here):
 
 ```
-New icon: the arc mark, in all six colours and both styles (with and without a background). No other changes.
+First release. Route link clicks from one tab, or from a whole window, to another window you choose. New tab or one reused tab, site allow and block lists, window names, optional right-click menu, 12 interface languages. Collects no data.
 ```
-
-1.0.0 (first release): Route link clicks from one tab, or from a whole window, to another window you choose. New tab or one reused tab, site allow and block lists, window names, optional right-click menu, 12 interface languages. Collects no data.
 
 ## Review notes (Notes for Reviewers)
 
@@ -298,6 +296,7 @@ What Mozilla's docs say (Extension Workshop, "Signing and distribution overview"
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
+| 1.0.1 | 2026-12-06 | First version for AMO: the 1.0.0 features with the new arc icon (all six colours, both styles). 1.0.0 was never submitted here. | Draft |
 | 1.0.0 | 2026-11-30 | First release for Firefox 140 and later: same features as the Chrome version; `menus` held from install (the right-click menu stays off until turned on in Settings); no data collected. | Draft |
 
 ## Rejection history
