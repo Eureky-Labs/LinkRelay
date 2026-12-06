@@ -74,11 +74,11 @@ function Tools({ badge, open }: { badge: boolean; open: boolean }) {
 /** The page links are clicked on: a reading list. `words` keeps real titles, else link-blue bars. */
 function ReadingList({ words, children }: { words: boolean; children?: ReactNode }) {
   const copy = useCopy()
-  const ARTICLE = copy('page.tides')
+  const ARTICLE = copy('page.toast')
   const rows: { title?: string; w: number; meta: number }[] = [
-    { title: copy('page.birds'), w: 180, meta: 92 },
+    { title: copy('page.cats'), w: 180, meta: 92 },
     { title: ARTICLE, w: 168, meta: 74 },
-    { title: copy('page.bridges'), w: 150, meta: 86 },
+    { title: copy('page.plants'), w: 150, meta: 86 },
     { w: 172, meta: 64 },
     { w: 136, meta: 80 },
     { w: 158, meta: 70 },
@@ -111,7 +111,7 @@ function Overview() {
   const t = useT()
   const STR = useStr()
   const copy = useCopy()
-  const ARTICLE = copy('page.tides')
+  const ARTICLE = copy('page.toast')
   return (
     <Stage width={1280} height={800} className="lr lrs lrs-ov" cursor={{ at: { at: 'lrs-clicked', x: 0.62, y: 0.7 }, kind: 'hand', style: 'large' }}>
       {(_s, rect) => (
@@ -160,7 +160,7 @@ function Overview() {
           <Window
             className="lrs-w2"
             tabs={[tab(copy('page.plan')), tab(copy('page.calendar')), tab(ARTICLE)]}
-            url={`northwind.blog/tide-tables`}
+            url={`northwind.blog/butter-side-down`}
             urlShape="pill"
             nav
             toolbar={<Tools badge={false} open={false} />}

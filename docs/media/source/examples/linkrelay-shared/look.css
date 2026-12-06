@@ -452,9 +452,10 @@
 .lr .lr-card h3 { font-size: 15px; }
 .lr .lr-card__head { display: grid; gap: 6px; }
 .lr .lr-card__head p { color: var(--lr-muted); max-width: 68ch; }
-.lr .lr-card__head--icon { display: flex; align-items: center; gap: 12px; }
-.lr .lr-card__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--lr-accent-soft); color: var(--lr-accent-text); }
-.lr .lr-card__icon svg { width: 22px; height: 22px; }
+.lr .lr-card__head--icon { display: flex; align-items: center; gap: 10px; }
+/* The shield alone, on no tile */
+.lr .lr-card__icon { display: grid; place-items: center; flex: none; color: var(--lr-accent-text); }
+.lr .lr-card__icon svg { width: 24px; height: 24px; }
 .lr .lr-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .lr .lr-lists > div { display: grid; gap: 10px; align-content: start; }
 .lr .lr-add-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }

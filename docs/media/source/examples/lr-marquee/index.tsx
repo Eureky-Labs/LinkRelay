@@ -18,7 +18,7 @@ const tab = (title: string) => (
 export default function LinkRelayMarquee() {
   const t = useT()
   const copy = useCopy()
-  const article = copy('page.tides')
+  const article = copy('page.toast')
   return (
     <div id="lrm-marquee">
       <Stage width={1400} height={560} className="lr lrm" cursor={{ at: { at: 'lrm-clicked', x: 0.6, y: 0.7 }, kind: 'hand', style: 'large' }}>
@@ -33,7 +33,7 @@ export default function LinkRelayMarquee() {
             <Window className="lrm-w1" tabs={[tab(copy('page.reading')), tab(copy('page.notes'))]} url="northwind.blog/reading" urlShape="pill" nav toolbar={<span className="lrm-tools"><ToolbarIcon badge /></span>}>
               <div className="lrm-page">
                 <Text className="lrm-page__title">{copy('page.reading')}</Text>
-                {[copy('page.birds'), article, copy('page.bridges')].map((title) => (
+                {[copy('page.cats'), article, copy('page.plants')].map((title) => (
                   <div key={title} className="lrm-link" data-hot={title === article || undefined}>
                     <span className="lrm-link__title" data-target={title === article ? 'lrm-clicked' : undefined}>{title}</span>
                     <Bar w={84} h={6} r={3} tone={2} />
@@ -53,7 +53,7 @@ export default function LinkRelayMarquee() {
             />}
 
             <div className="lrm-label lrm-label--2" data-target="lrm-to"><span className="lrm-glyph" data-to>2</span>{STR.window(2)}</div>
-            <Window className="lrm-w2" tabs={[tab(copy('page.plan')), tab(article)]} url="northwind.blog/tide-tables" urlShape="pill" nav>
+            <Window className="lrm-w2" tabs={[tab(copy('page.plan')), tab(article)]} url="northwind.blog/butter-side-down" urlShape="pill" nav>
               <article className="lrm-article">
                 <Bar w={80} h={7} r={3.5} tone={3} />
                 <Text className="lrm-article__title" wrap>{article}</Text>
