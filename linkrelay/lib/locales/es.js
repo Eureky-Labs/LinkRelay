@@ -180,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'La extensión no respondió. Cierra este panel y vuelve a abrirlo.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Abrir enlace en la otra ventana',
+  'menu.openLink': 'Abrir enlace en la ventana de la ruta',
   'menu.togglePause': 'Pausar o reanudar todos los envíos',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -258,8 +258,8 @@ export default Object.freeze({
   'always.add': 'Agregar',
   'extras.heading': 'Menú de clic derecho y atajos',
   'menu.heading': 'Menú de clic derecho',
-  'menu.note': 'Agrega “Abrir enlace en la otra ventana” al menú de los enlaces y “Pausar o reanudar todos los envíos” al menú del icono de la barra de herramientas. El navegador pide su permiso de menús, que no da acceso a las páginas.',
-  'menu.noteFirefox': 'Agrega “Abrir enlace en la otra ventana” al menú de los enlaces y “Pausar o reanudar todos los envíos” al menú del icono de la barra de herramientas.',
+  'menu.note': 'Agrega “Abrir enlace en la ventana de la ruta” al menú de los enlaces y “Pausar o reanudar todos los envíos” al menú del icono de la barra de herramientas. El navegador pide su permiso de menús, que no da acceso a las páginas.',
+  'menu.noteFirefox': 'Agrega “Abrir enlace en la ventana de la ruta” al menú de los enlaces y “Pausar o reanudar todos los envíos” al menú del icono de la barra de herramientas.',
   'menu.on': 'El menú de clic derecho está activado.',
   'menu.off': 'El menú de clic derecho está desactivado.',
   'menu.enable': 'Activar menú de clic derecho',

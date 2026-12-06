@@ -78,7 +78,7 @@ Deixe resultados de busca, uma lista de leitura ou a documentação em uma janel
 - **Cliques normais continuam normais.** Ctrl+clique, Cmd+clique, clique com o botão do meio, clique com o botão direito e links de download funcionam como sempre.
 - **Abra sempre alguns links na outra janela.** Liste sites como `google.com/maps`, e os links para eles abrem na outra janela a partir de qualquer página, sem iniciar uma rota. Ou liste os sites em que todo link deve ir para lá.
 - **Alt+Shift+clique** (⌥⇧+clique no Mac) abre um único link na outra janela.
-- **Menu de clique direito opcional:** “Abrir link na outra janela”.
+- **Menu de clique direito opcional:** “Abrir link na janela da rota”.
 - **12 idiomas:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. A interface segue o idioma do seu navegador, ou você pode escolher um em Configurações.
 - **Modo claro e escuro** e seis cores para o ícone da barra de ferramentas.
 

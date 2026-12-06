@@ -180,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'Ekstensi tidak menjawab. Tutup panel ini lalu buka lagi.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Buka tautan di jendela lain',
+  'menu.openLink': 'Buka tautan di jendela rute',
   'menu.togglePause': 'Jeda atau lanjutkan semua pengiriman',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -258,8 +258,8 @@ export default Object.freeze({
   'always.add': 'Tambah',
   'extras.heading': 'Menu klik kanan dan pintasan',
   'menu.heading': 'Menu klik kanan',
-  'menu.note': 'Menambahkan “Buka tautan di jendela lain” ke menu tautan, dan “Jeda atau lanjutkan semua pengiriman” ke menu ikon toolbar. Browser akan meminta izin menu, yang tidak memberi akses ke halaman.',
-  'menu.noteFirefox': 'Menambahkan “Buka tautan di jendela lain” ke menu tautan, dan “Jeda atau lanjutkan semua pengiriman” ke menu ikon toolbar.',
+  'menu.note': 'Menambahkan “Buka tautan di jendela rute” ke menu tautan, dan “Jeda atau lanjutkan semua pengiriman” ke menu ikon toolbar. Browser akan meminta izin menu, yang tidak memberi akses ke halaman.',
+  'menu.noteFirefox': 'Menambahkan “Buka tautan di jendela rute” ke menu tautan, dan “Jeda atau lanjutkan semua pengiriman” ke menu ikon toolbar.',
   'menu.on': 'Menu klik kanan aktif.',
   'menu.off': 'Menu klik kanan nonaktif.',
   'menu.enable': 'Aktifkan menu klik kanan',

@@ -180,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'L’extension n’a pas répondu. Fermez ce panneau et rouvrez-le.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Ouvrir le lien dans l’autre fenêtre',
+  'menu.openLink': 'Ouvrir le lien dans la fenêtre de la redirection',
   'menu.togglePause': 'Suspendre ou reprendre toutes les redirections',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -258,8 +258,8 @@ export default Object.freeze({
   'always.add': 'Ajouter',
   'extras.heading': 'Menu contextuel et raccourcis',
   'menu.heading': 'Menu contextuel',
-  'menu.note': 'Ajoute « Ouvrir le lien dans l’autre fenêtre » au menu des liens et « Suspendre ou reprendre toutes les redirections » au menu de l’icône de la barre d’outils. Le navigateur demande l’autorisation correspondante pour les menus, qui ne donne aucun accès aux pages.',
-  'menu.noteFirefox': 'Ajoute « Ouvrir le lien dans l’autre fenêtre » au menu des liens et « Suspendre ou reprendre toutes les redirections » au menu de l’icône de la barre d’outils.',
+  'menu.note': 'Ajoute « Ouvrir le lien dans la fenêtre de la redirection » au menu des liens et « Suspendre ou reprendre toutes les redirections » au menu de l’icône de la barre d’outils. Le navigateur demande l’autorisation correspondante pour les menus, qui ne donne aucun accès aux pages.',
+  'menu.noteFirefox': 'Ajoute « Ouvrir le lien dans la fenêtre de la redirection » au menu des liens et « Suspendre ou reprendre toutes les redirections » au menu de l’icône de la barre d’outils.',
   'menu.on': 'Le menu contextuel est activé.',
   'menu.off': 'Le menu contextuel est désactivé.',
   'menu.enable': 'Activer le menu contextuel',

@@ -180,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'Die Erweiterung hat nicht geantwortet. Schließe dieses Panel und öffne es erneut.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Link im anderen Fenster öffnen',
+  'menu.openLink': 'Link im Weiterleitungsfenster öffnen',
   'menu.togglePause': 'Alle Weiterleitungen pausieren oder fortsetzen',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -258,8 +258,8 @@ export default Object.freeze({
   'always.add': 'Hinzufügen',
   'extras.heading': 'Kontextmenü und Tastenkombinationen',
   'menu.heading': 'Kontextmenü',
-  'menu.note': 'Fügt „Link im anderen Fenster öffnen“ zum Menü von Links hinzu und „Alle Weiterleitungen pausieren oder fortsetzen“ zum Menü des Symbols in der Symbolleiste. Der Browser fragt nach seiner Menüberechtigung, die keinen Zugriff auf Seiten gibt.',
-  'menu.noteFirefox': 'Fügt „Link im anderen Fenster öffnen“ zum Menü von Links hinzu und „Alle Weiterleitungen pausieren oder fortsetzen“ zum Menü des Symbols in der Symbolleiste.',
+  'menu.note': 'Fügt „Link im Weiterleitungsfenster öffnen“ zum Menü von Links hinzu und „Alle Weiterleitungen pausieren oder fortsetzen“ zum Menü des Symbols in der Symbolleiste. Der Browser fragt nach seiner Menüberechtigung, die keinen Zugriff auf Seiten gibt.',
+  'menu.noteFirefox': 'Fügt „Link im Weiterleitungsfenster öffnen“ zum Menü von Links hinzu und „Alle Weiterleitungen pausieren oder fortsetzen“ zum Menü des Symbols in der Symbolleiste.',
   'menu.on': 'Das Kontextmenü ist an.',
   'menu.off': 'Das Kontextmenü ist aus.',
   'menu.enable': 'Kontextmenü einschalten',

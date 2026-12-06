@@ -180,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'A extensão não respondeu. Feche este painel e abra-o de novo.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Abrir link na outra janela',
+  'menu.openLink': 'Abrir link na janela da rota',
   'menu.togglePause': 'Pausar ou retomar todos os envios',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -258,8 +258,8 @@ export default Object.freeze({
   'always.add': 'Adicionar',
   'extras.heading': 'Menu do botão direito e atalhos',
   'menu.heading': 'Menu do botão direito',
-  'menu.note': 'Adiciona “Abrir link na outra janela” ao menu dos links e “Pausar ou retomar todos os envios” ao menu do ícone da barra de ferramentas. O navegador pede a permissão de menus, que não dá acesso às páginas.',
-  'menu.noteFirefox': 'Adiciona “Abrir link na outra janela” ao menu dos links e “Pausar ou retomar todos os envios” ao menu do ícone da barra de ferramentas.',
+  'menu.note': 'Adiciona “Abrir link na janela da rota” ao menu dos links e “Pausar ou retomar todos os envios” ao menu do ícone da barra de ferramentas. O navegador pede a permissão de menus, que não dá acesso às páginas.',
+  'menu.noteFirefox': 'Adiciona “Abrir link na janela da rota” ao menu dos links e “Pausar ou retomar todos os envios” ao menu do ícone da barra de ferramentas.',
   'menu.on': 'O menu do botão direito está ativado.',
   'menu.off': 'O menu do botão direito está desativado.',
   'menu.enable': 'Ativar menu do botão direito',

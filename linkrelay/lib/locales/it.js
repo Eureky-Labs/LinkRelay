@@ -180,7 +180,7 @@ export default Object.freeze({
   'error.noResponse': 'L’estensione non ha risposto. Chiudi questo pannello e riaprilo.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Apri il link nell’altra finestra',
+  'menu.openLink': 'Apri il link nella finestra del percorso',
   'menu.togglePause': 'Metti in pausa o riprendi tutti i percorsi',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -258,8 +258,8 @@ export default Object.freeze({
   'always.add': 'Aggiungi',
   'extras.heading': 'Menu contestuale e scorciatoie',
   'menu.heading': 'Menu contestuale',
-  'menu.note': 'Aggiunge “Apri il link nell’altra finestra” al menu dei link e “Metti in pausa o riprendi tutti i percorsi” al menu dell’icona nella barra degli strumenti. Il browser chiede la relativa autorizzazione per i menu, che non dà accesso alle pagine.',
-  'menu.noteFirefox': 'Aggiunge “Apri il link nell’altra finestra” al menu dei link e “Metti in pausa o riprendi tutti i percorsi” al menu dell’icona nella barra degli strumenti.',
+  'menu.note': 'Aggiunge “Apri il link nella finestra del percorso” al menu dei link e “Metti in pausa o riprendi tutti i percorsi” al menu dell’icona nella barra degli strumenti. Il browser chiede la relativa autorizzazione per i menu, che non dà accesso alle pagine.',
+  'menu.noteFirefox': 'Aggiunge “Apri il link nella finestra del percorso” al menu dei link e “Metti in pausa o riprendi tutti i percorsi” al menu dell’icona nella barra degli strumenti.',
   'menu.on': 'Il menu contestuale è attivo.',
   'menu.off': 'Il menu contestuale è disattivato.',
   'menu.enable': 'Attiva il menu contestuale',

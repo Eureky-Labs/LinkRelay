@@ -1,6 +1,6 @@
 # Chrome Web Store listing: LinkRelay
 
-> Last updated: 2026-12-03
+> Last updated: 2026-12-06
 
 Everything the Chrome Web Store developer dashboard asks for, ready to paste. The store strips Markdown from descriptions, so copy the text inside the code blocks as plain text.
 
@@ -98,13 +98,13 @@ They translate the English description above, and they quote each language's own
 | Asset | Size | Status | File |
 |---|---|---|---|
 | Store icon | 128×128 | ✅ Ready | `linkrelay/icons/icon-128.png` |
-| Screenshot 1 | 1280×800 | ✅ Ready | `store-assets/store-1-overview.png` |
-| Screenshot 2 | 1280×800 | ✅ Ready | `store-assets/store-2-setup.png` |
+| Screenshots 1–5 | 1280×800 | ✅ Ready | `store-assets/store-1-overview.png`, `store-2-setup.png`, `store-3-whole-window.png`, `store-4-site-lists.png`, `store-5-menu-privacy.png` (Global screenshots, in this order) |
+| Localized screenshots | 1280×800 | ✅ Ready | `store-assets/localized/<lang>/store-1…5-*.png` for the 11 non-English languages: pick the language at the top of the Store listing tab and upload its five under Localized screenshots. English leaves that slot empty and shows the global five. |
 | Small promo tile | 440×280 | ✅ Ready | `store-assets/promo-tile-440x280.png` |
-| Marquee promo tile | 1400×560 | ⬜ Optional, not made | |
+| Marquee promo tile | 1400×560 | ✅ Ready | `store-assets/marquee-1400x560.png` |
 | Promo video | YouTube URL | ⬜ Optional | `docs/media/lr-demo.mp4` can be uploaded to YouTube |
 
-The screenshots are 24-bit PNG without alpha, as the store requires. Screenshot 1 shows the route-on popup and a link that has opened in the second window. Screenshot 2 shows the popup's setup form. Both match the current UI and use the English interface.
+The screenshots are 24-bit PNG without alpha, as the store requires. 1: the route-on popup and a link that has opened in the second window. 2: the popup's setup form. 3: the form on Whole window, with a named window and the Opening choices. 4: the settings page's allowed and blocked sites. 5: the right-click menu item beside the Privacy card. All match the current UI; each language shows the extension's own interface strings, while the headlines and page text are machine translations no native speaker has reviewed yet (like the descriptions). They are rendered from `docs/media/source/examples/lr-store/` (see the README there).
 
 ## Privacy tab
 
@@ -192,7 +192,7 @@ The same zip can be submitted at https://partner.microsoft.com/dashboard/microso
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 1.0.1 | 2026-12-06 | New icon: the arc mark, in all six colours and both styles. New store screenshots and promo tile. Links inside iframes (embedded pages) are routed too, where LinkRelay has access to the iframe's site. New: "Always open in the other window" lists (links to listed sites, every link on listed sites), Alt+Shift+click for one link, and the right-click item now works without a route ("Open link in the other window"). | Not submitted yet |
+| 1.0.1 | 2026-12-06 | New icon: the arc mark, in all six colours and both styles. Five store screenshots (three new) in all 12 languages, a new promo tile and a marquee tile. Links inside iframes (embedded pages) are routed too, where LinkRelay has access to the iframe's site. New: "Always open in the other window" lists (links to listed sites, every link on listed sites), Alt+Shift+click for one link, and the right-click item now works without a route (it then uses the other window). | Not submitted yet |
 | 1.0.0 | 2026-11-29 | First release: route link clicks from a tab or a whole window to another window; new or reused tab; site lists; window names; right-click menu; 12 interface languages. | Submitted 2026-12-03; live on the Chrome Web Store 2026-12-04: https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj |
 
 ## Rejection history

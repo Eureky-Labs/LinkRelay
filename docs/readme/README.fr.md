@@ -78,7 +78,7 @@ Gardez des résultats de recherche, une liste de lecture ou une documentation da
 - **Les clics normaux restent normaux.** Ctrl+clic, Cmd+clic, clic central, clic droit et liens de téléchargement fonctionnent comme d’habitude.
 - **Ouvrez toujours certains liens dans l’autre fenêtre.** Listez des sites comme `google.com/maps`, et les liens vers ces sites s’ouvrent dans l’autre fenêtre depuis n’importe quelle page, sans démarrer de redirection. Ou listez les sites dont tous les liens doivent y aller.
 - **Alt+Shift+clic** (⌥⇧+clic sur Mac) ouvre un seul lien dans l’autre fenêtre.
-- **Menu contextuel facultatif :** « Ouvrir le lien dans l’autre fenêtre ».
+- **Menu contextuel facultatif :** « Ouvrir le lien dans la fenêtre de la redirection ».
 - **12 langues :** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. L’interface suit la langue de votre navigateur, ou vous en choisissez une dans les Paramètres.
 - **Mode clair et mode sombre**, et six couleurs pour l’icône de la barre d’outils.
 

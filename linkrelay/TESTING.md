@@ -13,7 +13,7 @@ node --test "tests/**/*.test.js"   # same thing
 npm run check                      # runs tools/check.mjs: JSON + syntax + classic-script checks
 ```
 
-Status: 151 tests across twelve files, all passing on Node 24.22.3 (2026-12-06). The browser API is replaced by a fake `chrome` object in `tests/helpers/fake-chrome.js`.
+Status: 157 tests across thirteen files, all passing on Node 24.22.3 (2026-12-06, after merging the store-media work). The browser API is replaced by a fake `chrome` object in `tests/helpers/fake-chrome.js`.
 
 - **`tests/eligibility.test.js` (15)**: event checks (trusted, primary button, no modifiers, not prevented), link checks (`href`, fragments, `download`, `target` values including inherited `<base target>`, schemes, credentials in URLs, form controls and editable content), URL validation, `findLink` over the composed path, the quick-click classification (exactly Alt+Shift, primary button), `matchesLinkEntry` (host and subdomains, optional path on segment boundaries, no lookalikes), and the frozen API object.
 - **`tests/routing.test.js` (22)**: rule selection (precedence of pause, tab rule, disabled tab exception and window rule; static rule problems; state sanitization) and dispatch with the fake chrome API: sender validation (valid frame, incognito, http(s) only), request-ID de-duplication, new tab versus dedicated tab, serialization of concurrent clicks, closed or invalid destination, focus failure not treated as a failed dispatch, `rejected` versus `uncertain` results, IDs in the message being ignored in favor of `sender.tab`, revoked access.

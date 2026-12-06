@@ -15,3 +15,16 @@ Review (fresh-eye agent, opus) and my response:
 - Overview: the orphan "there." in the status card. Declined. It's the real popup string at its real 360px width. The "1 Window 1" chip is the popup's own window glyph; Window 2's chip is tinted like the selected destination.
 - Setup: "scale up, let the chrome run off top/left so the popup takes 55%." Declined. The whole popup, with Start and the footer, has to stay in frame, and the close-up gold keeps the lights. At 588px tall the popup caps the zoom at about 1.05x, so 1.0x with one 64px gutter was chosen. Taken: one gutter, a balanced subhead (no orphan), link-blue page bars, a large cursor.
 Not checked: dark theme (not requested); the real store page rendering; a second reviewer pass after the fixes.
+
+## Shots 3–5 (added 2026-12-06) and languages
+
+All five stills take `?lang=<locale>` (one of the 12 in `linkrelay/lib/i18n.js`). UI text comes from the extension's own `createTranslator`; headlines and page text come from `linkrelay-shared/copy.json` (machine-translated, like the store descriptions). Each stage sits in a `LangScope` that sets `lang=`, so Chinese and Japanese pick the right glyphs. The overview's summary line now reads as the real popup does: "New tab for each link · switches to it".
+
+- **3, whole window** (`#lrs-scope`): the Setup frame with four tabs in the strip and the popup's form on Whole window, the destination named "Research", and the Opening choices. The popup's "only on sites you have allowed" note is left out: it only shows while not all sites are allowed, and with it the popup ran off the frame. The window is scaled to 0.9 so the whole popup, with Start and its footer, fits.
+- **4, site lists** (`#lrs-lists`): the settings page in a browser window, scrolled to "Allowed and blocked sites" with "Only allowed sites" chosen. The page parts are in `linkrelay-shared/Settings.tsx`, ported from `options.html` and `ui.css`.
+- **5, right-click menu** (`#lrs-menu`): Chrome's menu on a link, its own items as bars (their words are Chrome's, not ours, and change with the browser's language), LinkRelay's item real and hovered; the settings page's Privacy card beside it.
+
+Film (final stills), and why these stand:
+- 3: `framing: div.ss-window ... narrower than tall` and `runs off the bottom but sits off center`. Same call as Setup: copy fills the left column and the popup hangs from the icon at the window's right end. `tight stack` on the status card is the real popup's spacing.
+- 4: `framing: div.ss-window ends 64px short of the right edge`. The window spans gutter to gutter under the headline, like the overview's pair.
+- 5: `uneven gutters` / `ends 64px short` for the Privacy card, and the window off center. Two surfaces side by side on the overview's columns (window 64–744, card 776–1216), tops aligned at 196.

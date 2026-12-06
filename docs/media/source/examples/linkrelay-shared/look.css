@@ -13,6 +13,25 @@
   font-display: block;
 }
 
+/* The extension's other two subsets, with its unicode-ranges: accented Latin
+   beyond Latin-1, and Cyrillic for the Russian screenshots. Latin text keeps
+   the face above, so the films don't change. */
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/inter-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/inter-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 .lr .ss-stage {
   /* LinkRelay raw tokens (light) */
   --lr-bg: #f2f2f4;
@@ -334,3 +353,135 @@
 .lr .lr-link { display: inline-flex; align-items: center; gap: 6px; color: var(--lr-accent-text); font-weight: 500; white-space: nowrap; }
 .lr .lr-link svg { width: 15px; height: 15px; }
 .lr .lr-kbd { color: var(--lr-muted); font-size: 12px; }
+
+/* ------------------------------------------- popup form: whole-window parts */
+/* From linkrelay/ui.css: .check, details.more */
+
+.lr .lr-modes { display: grid; }
+.lr .lr-modes > .lr-label { margin-bottom: 2px; }
+.lr .lr-check { display: flex; align-items: flex-start; gap: 12px; padding: 7px 0; }
+.lr .lr-check__box {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--lr-line-strong);
+  border-radius: 50%;
+  background: var(--lr-surface);
+}
+.lr .lr-check[data-on] .lr-check__box { border-color: var(--lr-accent); background: var(--lr-accent); }
+.lr .lr-check[data-on] .lr-check__box::after {
+  content: "";
+  position: absolute;
+  left: 5.5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.lr .lr-more { display: flex; align-items: center; gap: 8px; min-height: 30px; padding-top: 10px; border-top: 1px solid var(--lr-line); font-weight: 600; }
+.lr .lr-more__label { flex: none; white-space: nowrap; }
+.lr .lr-more__summary { min-width: 0; overflow: hidden; color: var(--lr-muted); font-weight: 400; font-size: 12.5px; white-space: nowrap; text-overflow: ellipsis; }
+.lr .lr-more::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-right: 2px solid var(--lr-muted);
+  border-bottom: 2px solid var(--lr-muted);
+  transform: translateY(-2px) rotate(45deg);
+}
+
+/* ------------------------------------------------------------ settings page */
+/* From linkrelay/ui.css: .pagebar, .settings__layout, .settings__nav, .card, .lists, .list, .facts.
+   lr-opt-page / lr-opt-list: lr-demo already has its own .lr-page and .lr-list */
+
+.lr .lr-opt-page {
+  min-height: 100%;
+  color: var(--lr-ink);
+  font: 400 14px/1.5 var(--ss-font);
+  background-color: var(--lr-bg);
+  background-image:
+    linear-gradient(var(--lr-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lr-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+}
+.lr .lr-opt-page p, .lr .lr-opt-page h2, .lr .lr-opt-page h3, .lr .lr-opt-page ul { margin: 0; }
+.lr .lr-opt-page h2, .lr .lr-opt-page h3 { font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.lr .lr-pagebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--lr-line);
+  background: color-mix(in oklab, var(--lr-bg) 82%, transparent);
+}
+.lr .lr-pagebar .lr-brand { font-size: 16px; }
+.lr .lr-pagebar .lr-brand img { width: 28px; height: 28px; border-radius: 7px; }
+.lr .lr-settings { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 32px; padding: 28px; }
+.lr .lr-nav {
+  align-self: start;
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--lr-line);
+  border-radius: var(--lr-r-card);
+  background: var(--lr-surface);
+  box-shadow: var(--lr-shadow-sm);
+}
+.lr .lr-nav > span { display: block; padding: 8px 12px; border-radius: var(--lr-r-control); color: var(--lr-muted); font-weight: 500; }
+.lr .lr-nav > span[data-current] { background: var(--lr-accent-soft); color: var(--lr-accent-text); font-weight: 600; }
+.lr .lr-card {
+  display: grid;
+  gap: 18px;
+  padding: 26px;
+  border: 1px solid var(--lr-line);
+  border-radius: 22px;
+  background: var(--lr-surface);
+  box-shadow: var(--lr-shadow-sm);
+}
+.lr .lr-card h2, .lr .lr-card h3, .lr .lr-card p, .lr .lr-card ul { margin: 0; }
+.lr .lr-card h2 { font-size: 20px; }
+.lr .lr-card h3 { font-size: 15px; }
+.lr .lr-card__head { display: grid; gap: 6px; }
+.lr .lr-card__head p { color: var(--lr-muted); max-width: 68ch; }
+.lr .lr-card__head--icon { display: flex; align-items: center; gap: 10px; }
+/* The shield alone, on no tile */
+.lr .lr-card__icon { display: grid; place-items: center; flex: none; color: var(--lr-accent-text); }
+.lr .lr-card__icon svg { width: 24px; height: 24px; }
+.lr .lr-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.lr .lr-lists > div { display: grid; gap: 10px; align-content: start; }
+.lr .lr-add-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.lr .lr-input {
+  min-height: 40px;
+  border: 1px solid var(--lr-line-strong);
+  border-radius: var(--lr-r-control);
+  background: var(--lr-surface);
+  box-shadow: var(--lr-shadow-xs);
+}
+.lr .lr-opt-list { display: grid; gap: 8px; padding: 0; list-style: none; }
+.lr .lr-opt-list > li { display: flex; align-items: center; gap: 10px 14px; padding: 10px 14px; border-radius: 14px; background: var(--lr-surface-2); }
+.lr .lr-opt-list code { flex: 1 1 auto; min-width: 0; font: 500 13px/1.4 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+.lr .lr-opt-list .lr-btn { min-height: 28px; }
+.lr .lr-facts { display: grid; gap: 12px; padding: 0; list-style: none; }
+.lr .lr-facts li { position: relative; padding-left: 32px; text-wrap: balance; word-break: auto-phrase; }
+.lr .lr-facts li:is(:lang(zh), :lang(ko)) { word-break: keep-all; }
+.lr .lr-facts li::before { content: ""; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--lr-on-fill); }
+.lr .lr-facts li::after {
+  content: "";
+  position: absolute;
+  left: 7.5px;
+  top: 5.5px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}

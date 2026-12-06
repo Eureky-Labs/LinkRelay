@@ -184,7 +184,7 @@ export default Object.freeze({
   'error.noResponse': 'The extension did not answer. Close this panel and open it again.',
 
   // ------------------------------------------------------------ browser menus
-  'menu.openLink': 'Open link in the other window',
+  'menu.openLink': 'Open link in the route’s window',
   'menu.togglePause': 'Pause or resume all routing',
 
   // ------------------------------------------------------------ in-page notices (content script)
@@ -262,8 +262,8 @@ export default Object.freeze({
   'always.add': 'Add',
   'extras.heading': 'Right-click menu and shortcuts',
   'menu.heading': 'Right-click menu',
-  'menu.note': 'Adds “Open link in the other window” to the menu of links, and “Pause or resume all routing” to the toolbar icon’s menu. The browser asks for its menu permission, which gives no access to pages.',
-  'menu.noteFirefox': 'Adds “Open link in the other window” to the menu of links, and “Pause or resume all routing” to the toolbar icon’s menu.',
+  'menu.note': 'Adds “Open link in the route’s window” to the menu of links, and “Pause or resume all routing” to the toolbar icon’s menu. The browser asks for its menu permission, which gives no access to pages.',
+  'menu.noteFirefox': 'Adds “Open link in the route’s window” to the menu of links, and “Pause or resume all routing” to the toolbar icon’s menu.',
   'menu.on': 'The right-click menu is on.',
   'menu.off': 'The right-click menu is off.',
   'menu.enable': 'Turn on right-click menu',

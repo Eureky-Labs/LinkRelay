@@ -78,7 +78,7 @@ Deja los resultados de búsqueda, una lista de lectura o la documentación en un
 - **Los clics normales siguen siendo normales.** Ctrl+clic, Cmd+clic, clic con la rueda, clic derecho y los enlaces de descarga funcionan como siempre.
 - **Abre siempre algunos enlaces en la otra ventana.** Incluye en una lista sitios como `google.com/maps` y los enlaces a ellos se abrirán en la otra ventana desde cualquier página, sin iniciar una ruta. O incluye sitios en los que todos los enlaces deban ir allí.
 - **Alt+Shift+clic** (⌥⇧+clic en Mac) abre un solo enlace en la otra ventana.
-- **Menú de clic derecho opcional:** “Abrir enlace en la otra ventana”.
+- **Menú de clic derecho opcional:** “Abrir enlace en la ventana de la ruta”.
 - **12 idiomas:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. La interfaz sigue el idioma de tu navegador, o puedes elegir uno en Ajustes.
 - **Modo claro y oscuro**, y seis colores para el icono de la barra de herramientas.
 
