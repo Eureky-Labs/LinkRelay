@@ -171,6 +171,7 @@ https://github.com/Eureky-Labs/LinkRelay/blob/main/linkrelay/PRIVACY.md
 |---|---|
 | Publisher | Eureky Labs |
 | Contact email | contact@eurekylabs.com |
+| Official URL | https://eurekylabs.com/linkrelay (verified in Google Search Console; set 2026-12-07, in review) |
 | Homepage URL | https://eurekylabs.com/linkrelay |
 | Support URL | https://github.com/Eureky-Labs/LinkRelay/issues |
 
