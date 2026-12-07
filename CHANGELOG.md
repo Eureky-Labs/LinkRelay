@@ -4,7 +4,7 @@ Notable changes to LinkRelay, newest first. Each version has a [GitHub release](
 
 ## [1.0.1] – 2026-12-06
 
-Chrome Web Store: submitted for review on 2026-12-06. Firefox Add-ons: not submitted yet.
+On the Chrome Web Store since 2026-12-07. Firefox Add-ons and Microsoft Edge Add-ons: submitted on 2026-12-07, in review.
 
 ### Added
 

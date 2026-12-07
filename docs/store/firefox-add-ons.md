@@ -1,6 +1,6 @@
 # Firefox Add-ons (AMO) listing: LinkRelay
 
-> Last updated: 2026-12-07
+> Last updated: 2026-12-07 (1.0.1 submitted)
 
 What LinkRelay tells addons.mozilla.org (AMO) for the Firefox version: the listing text, the reviewer notes and the privacy answers, kept here so anyone can check them against the code. It is the Firefox counterpart of [chrome-web-store.md](chrome-web-store.md). AMO descriptions accept a limited set of Markdown (not HTML), so the description below is written in Markdown.
 
@@ -113,7 +113,7 @@ One Firefox behavior is explained to reviewers rather than in the listing: Firef
 
 ### Tags
 
-Entered under Basic Information, as keywords. Suggested: `links`, `windows`, `tabs`, `multi-monitor`, `productivity`, `open links`.
+AMO now offers only a fixed list of tags (ad blocker, privacy, youtube and so on). None fits LinkRelay, so the listing has no tags.
 
 ### Privacy policy
 
@@ -154,25 +154,22 @@ AMO has no remote-code question. For the record: no remote code. All JavaScript 
 | Asset | Size | Status | File |
 |---|---|---|---|
 | Icon | 128×128 in the package | Ready | `linkrelay/icons/icon-128.png` (from the manifest `icons`) |
-| Screenshot 1 | 1280×800 | Ready | `store-assets/store-1-overview.png` |
-| Screenshot 2 | 1280×800 | Ready | `store-assets/store-2-setup.png` |
+| Screenshots 1–5 | 1280×800 | Uploaded 2026-12-07 | `store-assets/store-1-overview.png` … `store-5-menu-privacy.png`, in that order |
 | Promo tile 440×280 | | Not used by AMO | AMO has no field for it. |
 
-Both are 1280×800 PNG, the size Mozilla recommends. Screenshot 1 shows the route-on popup and a link opened in the second window; screenshot 2 shows the popup's setup form. AMO takes one set of screenshots for all languages; only the captions are localized.
+All five are 1280×800 PNG, the size Mozilla recommends, with the English interface. AMO takes one set of screenshots for all languages; only the captions are localized.
 
-Captions:
+Captions (English):
 
-```
-Screenshot 1: Links clicked in this window open in the other window. The toolbar icon shows ON.
-```
-
-```
-Screenshot 2: Pick the window links should open in, then press Start sending links.
-```
+1. `Links clicked in this window open in the other window. The toolbar icon shows ON.`
+2. `Pick the window links should open in, then press Start sending links.`
+3. `Send links from every tab in a window, name your windows and choose how links open.`
+4. `Choose which sites send links: allowed and blocked site lists in Settings.`
+5. `Send a single link from the right-click menu (optional). LinkRelay collects no data.`
 
 ## Localized listings
 
-English is the default listing. The 11 other languages get a translated name, summary and description (images are shared), from these files:
+English is the default listing. AMO has no Indonesian locale, so 10 other languages get a translated name, summary and description (images are shared). AMO reads the names and summaries from the package's `_locales`; the descriptions come from these files:
 
 | Language | Summary | Description (plain text, which is valid Markdown) |
 |---|---|---|
@@ -200,38 +197,38 @@ First release. Route link clicks from one tab, or from a whole window, to anothe
 
 ## Review notes (Notes for Reviewers)
 
-Sent to Mozilla's reviewers as **Notes for Reviewers**.
+Sent to Mozilla's reviewers as **Notes for Reviewers** (AMO limit: 3,000 characters, line breaks counted as two).
 
 ```
 LinkRelay 1.0.1 by Eureky Labs. Source: https://github.com/Eureky-Labs/LinkRelay (GPL-3.0-only).
 
 SOURCE CODE
-No source submission is needed: there is no bundler, minifier, transpiler, template engine or generated JavaScript. The .js files in the package are the files in the repository, as written. The only derived file is manifest.json: it is generated from linkrelay/manifest.json by linkrelay/tools/firefox-manifest.mjs (event-page background, gecko ID, strict_min_version, data_collection_permissions, and menus as a required permission instead of the optional contextMenus that Chrome uses). The package is built by "cd linkrelay && npm run package" from the repository root; it only zips files. Mozilla's web-ext lint reports no errors on this package; its one warning concerns Firefox for Android, which this add-on doesn't support (no windows API).
+No bundler, minifier, transpiler or generated JavaScript: the .js files in the package are the repository files as written. Only manifest.json is derived, by linkrelay/tools/firefox-manifest.mjs (event-page background, gecko ID, strict_min_version, data_collection_permissions, menus as a required permission). Build: "cd linkrelay && npm run package" (it only zips files). web-ext lint: no errors; one warning about Firefox for Android, which isn't supported (no windows API).
 
 HOW TO TEST
-1. Open two Firefox windows (A and B).
-2. In window A, open any http(s) website (linkrelay/tests/fixtures/links.html served over http works as a test page; see linkrelay/TESTING.md).
-3. Click the LinkRelay toolbar icon (or press Alt+Shift+L). In the panel, pick window B, then press "Start sending links".
-4. Click a link in window A. It opens in window B, and window A stays where it is. Ctrl-click, middle-click and right-click still behave normally.
-No account or login is needed.
+1. Open two Firefox windows, A and B.
+2. In A, open any http(s) website.
+3. Click the LinkRelay toolbar icon (or press Alt+Shift+L), pick window B, press "Start sending links".
+4. Click a link in A: it opens in B, and A stays where it is. Ctrl-click, middle-click and right-click behave normally.
+No account is needed.
 
 DATA AND NETWORK
-The extension collects and transmits nothing and makes no network requests (extension-page CSP: connect-src 'none'). Routes live in storage.session (cleared when the browser closes; Firefox never exposes it to content scripts). storage.local holds only preferences, the language choice, the toolbar icon color and style, the right-click menu and quick-click switches, and the site lists the user fills in (host names, plus an optional path in the "Links to these sites" list). Link URLs are used once in memory to open the link and are never stored. manifest: data_collection_permissions required: ["none"].
+Collects and transmits nothing; makes no network requests (extension-page CSP: connect-src 'none'). Routes live in storage.session (cleared when the browser closes). storage.local holds only settings and the site lists the user enters. Clicked URLs are used once in memory and never stored. data_collection_permissions: required ["none"].
 
 PERMISSIONS
-- activeTab: clicking the toolbar icon (or the shortcut) gives temporary access to that tab, so LinkRelay can send the links the user clicks there to the window they picked. Nothing is accessed before that click.
-- scripting: injects LinkRelay's click listener into the tab the user set up, and into tabs on sites the user chose to allow. The script reads only the address of a link the user clicks on a routed tab; it does not read or change page content.
-- storage: routes in session memory; settings and site lists on this device. Nothing is synced.
-- menus: required in the Firefox build because Firefox cannot make menus/contextMenus optional (its schema allows only menus.overrideContext as optional). It shows no install prompt and gives no access to pages. The right-click items ("Open link in the route's window", and "Pause or resume all routing" on the toolbar icon's menu) are still off until the user turns them on in Settings (stored setting menuEnabled, default off).
-- optional_host_permissions http://*/*, https://*/*: not in the install prompt. Requested only on a user click: "Allow all websites" on the welcome page shown after install (which first explains why it's needed and what the extension doesn't do with it, and offers "Not now"), "Always allow" for one site in the panel, or "Allow all websites" in Settings, so that every tab in a window, including tabs opened later, can send links without opening the panel on each tab. The user can remove it at any time in the panel, in Settings, or in about:addons.
-- No tabs permission: LinkRelay never reads tab URLs or titles. Incognito is not_allowed.
+- activeTab: the toolbar click (or shortcut) gives temporary access to that tab, so its link clicks can be sent.
+- scripting: injects the click listener into the tab the user set up and into sites the user allowed. It reads only the address of a clicked link.
+- storage: routes (session) and settings (local). Nothing is synced.
+- menus: required because Firefox can't make menus optional. No install warning, no page access. The menu items stay off until the user turns them on in Settings (menuEnabled, default off).
+- optional_host_permissions http(s)://*/*: never in the install prompt. Requested only on a user click (the welcome page, which explains why and offers "Not now"; "Always allow" in the panel; Settings). Removable at any time.
+- No tabs permission. Incognito: not_allowed.
 
-FIREFOX-SPECIFIC BEHAVIOR
-- "New window" in the panel: Firefox ignores windows.create({focused: false}), so the new window comes to the front and the panel closes. LinkRelay brings the user's window back to the front and preselects the new window the next time the panel opens.
-- Keyboard shortcuts are managed in Firefox's own shortcut manager (about:addons, gear menu, Manage Extension Shortcuts). The Settings button opens it with commands.openShortcutSettings (Firefox 137+).
-- strict_min_version is 140.0 because that is the first release that reads data_collection_permissions.
+FIREFOX-SPECIFIC
+- Firefox ignores windows.create({focused: false}), so "New window" brings the new window forward; LinkRelay refocuses the user's window and preselects the new one.
+- Shortcuts are managed in about:addons (the Settings button calls commands.openShortcutSettings, Firefox 137+).
+- strict_min_version 140.0: the first release that reads data_collection_permissions.
 
-Docs in the repository: linkrelay/PRIVACY.md, linkrelay/SECURITY.md, linkrelay/TESTING.md. Contact: contact@eurekylabs.com.
+Docs: linkrelay/PRIVACY.md, linkrelay/SECURITY.md, linkrelay/TESTING.md. Contact: contact@eurekylabs.com.
 ```
 
 ## Contact
@@ -247,8 +244,8 @@ Docs in the repository: linkrelay/PRIVACY.md, linkrelay/SECURITY.md, linkrelay/T
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 1.0.1 | 2026-12-06 | First version for AMO: the 1.0.0 features with the new arc icon (all six colours, both styles), links inside iframes routed where LinkRelay has access to the iframe's site, the "Always open in the other window" lists and Alt+Shift+click. 1.0.0 was never submitted here. | Draft |
-| 1.0.0 | 2026-11-30 | First release for Firefox 140 and later: same features as the Chrome version; `menus` held from install (the right-click menu stays off until turned on in Settings); no data collected. | Draft |
+| 1.0.1 | 2026-12-06 | First version for AMO: the 1.0.0 features with the new arc icon (all six colours, both styles), links inside iframes routed where LinkRelay has access to the iframe's site, the "Always open in the other window" lists and Alt+Shift+click. 1.0.0 was never submitted here. | Submitted 2026-12-07 (Awaiting Review): https://addons.mozilla.org/firefox/addon/linkrelay/ |
+| 1.0.0 | 2026-11-30 | First release for Firefox 140 and later: same features as the Chrome version; `menus` held from install (the right-click menu stays off until turned on in Settings); no data collected. | Never submitted (superseded by 1.0.1) |
 
 ## Rejection history
 
