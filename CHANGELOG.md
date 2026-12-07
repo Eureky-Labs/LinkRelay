@@ -2,6 +2,12 @@
 
 Notable changes to LinkRelay, newest first. Each version has a [GitHub release](https://github.com/Eureky-Labs/LinkRelay/releases) with both packages and their SHA-256 checksums.
 
+## Unreleased
+
+### Fixed
+
+- The 16-pixel toolbar icon, which Chrome shows on screens without high-DPI scaling (such as 1920×1080), is now the 32-pixel drawing scaled down. The hand-drawn 16-pixel version broke the arrow into fragments, so the icon was hard to recognize. All six colours and both styles.
+
 ## [1.0.1] – 2026-12-06
 
 On the Chrome Web Store since 2026-12-07. Firefox Add-ons and Microsoft Edge Add-ons: submitted on 2026-12-07, in review.

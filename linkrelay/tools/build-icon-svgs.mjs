@@ -17,8 +17,10 @@
  *         (light back, dark front) so they hold on light and dark toolbars; the
  *         arrow is the accent inside a transparent ring. Ink uses neutral greys
  *         and a dark arrow without a ring (a ring would vanish on dark toolbars).
- * Sizes : 128 grid (tile.svg, clear.svg, shown at 96), a pixel-aligned 32 drawing,
- *         and a hand-placed 16px pixel grid.
+ * Sizes : 128 grid (tile.svg, clear.svg, shown at 96) and a pixel-aligned 32
+ *         drawing. The -16 files are the 32 drawing scaled down: it reads as the
+ *         same icon on 1x screens, where a hand-placed 16px grid broke the arrow
+ *         into fragments.
  *
  * Usage: node tools/build-icon-svgs.mjs
  */
@@ -106,7 +108,7 @@ export function clearTones(c) {
 }
 
 /* -------------------------------------------------------------- geometry */
-const RX = { 128: 28, 32: 7, 16: 3.5 };
+const RX = { 128: 28, 32: 7 };
 const WIN = {
   128: { back: { x: 49, y: 21, w: 60, h: 48, rx: 11 }, front: { x: 19, y: 57, w: 66, h: 50, rx: 11 }, gap: 8, halo: 5 },
   32: { back: { x: 12, y: 5, w: 15, h: 12, rx: 2.75 }, front: { x: 5, y: 14, w: 16, h: 13, rx: 2.75 }, gap: 2, halo: 1.25 },
@@ -156,47 +158,6 @@ function clearVector(size, c) {
   return open(s) + `<defs>${defs}</defs>` + rect(W.back, t.back, ' mask="url(#mb)"') + rect(W.front, t.front, ' mask="url(#mf)"') + arrow(ARROW[size], t.accent) + '</svg>\n';
 }
 
-/* ------------------------------------------------------------------- 16 */
-const BACK16 = { x: 6, y: 2, w: 8, h: 6 }, FRONT16 = { x: 2, y: 7, w: 8, h: 7 };
-const DOTS16 = [[3, 8], [5, 8], [7, 8]];
-// the arc as runs of 3, 3, 2 pixels stepping right; a solid 4-row head; a 1-px slot beside the tail (clear)
-const ARC16 = [[8, 12], [8, 11], [8, 10], [9, 9], [9, 8], [9, 7], [10, 6], [10, 5]];
-const headSolid = (tx, ty, rows) => { const o = []; for (let r = 0; r < rows; r++) for (let x = tx - (rows - 1 - r); x <= tx; x++) o.push([x, ty + r]); return o; };
-const ACC16 = [...ARC16, ...headSolid(12, 3, 4)];
-const SLOT16 = [[7, 12], [7, 11], [7, 10], [9, 12], [9, 11], [9, 10]];
-const inRect = (r, x, y) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
-const full = (w, x, y) => inRect(w, x, y) && !((x === w.x || x === w.x + w.w - 1) && (y === w.y || y === w.y + w.h - 1));
-function grid16(style, ring) {
-  const G = Array.from({ length: 16 }, () => Array(16).fill(null));
-  const near = (x, y) => { for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (full(FRONT16, x + dx, y + dy)) return true; return false; };
-  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-    if (full(BACK16, x, y) && !near(x, y)) G[y][x] = 'back';
-    if (full(FRONT16, x, y)) G[y][x] = 'front';
-  }
-  for (const [x, y] of DOTS16) G[y][x] = null;
-  for (const [x, y] of ACC16) G[y][x] = 'accent';
-  if (style === 'clear' && ring) for (const [x, y] of SLOT16) if (G[y][x] !== 'accent') G[y][x] = null;
-  return G;
-}
-function runs(test) {
-  let d = '';
-  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-    if (!test(x, y)) continue;
-    let e = x; while (e < 16 && test(e, y)) e++;
-    d += `M${x} ${y}h${e - x}v1h${x - e}z`; x = e - 1;
-  }
-  return d;
-}
-function tile16(c) {
-  const G = grid16('tile'), p = (k, fill) => `<path d="${runs((x, y) => G[y][x] === k)}" fill="${fill}"/>`;
-  return open(16) + `<defs>${lin('t', c.top, c.bot, 16, true)}</defs><rect width="16" height="16" rx="3.5" fill="url(#t)"/>` + p('back', c.tint) + p('front', '#ffffff') + p('accent', c.accent) + '</svg>\n';
-}
-function clear16(c) {
-  const t = clearTones(c), G = grid16('clear', t.ring);
-  const p = (k, fill) => `<path d="${runs((x, y) => G[y][x] === k)}" fill="${fill}"/>`;
-  return open(16) + p('back', t.back) + p('front', t.front) + p('accent', t.accent) + '</svg>\n';
-}
-
 /* ---------------------------------------------------------------- output */
 /** Every icon SVG, keyed '<color>/<file>.svg'. */
 export function buildIconSet() {
@@ -204,10 +165,10 @@ export function buildIconSet() {
   for (const c of COLOURWAYS) {
     set.set(`${c.id}/tile.svg`, tileVector(128, c).replace(/width="128" height="128"/, 'width="96" height="96"'));
     set.set(`${c.id}/tile-32.svg`, tileVector(32, c));
-    set.set(`${c.id}/tile-16.svg`, tile16(c));
+    set.set(`${c.id}/tile-16.svg`, tileVector(32, c).replace(/width="32" height="32"/, 'width="16" height="16"'));
     set.set(`${c.id}/clear.svg`, clearVector(128, c).replace(/width="128" height="128"/, 'width="96" height="96"'));
     set.set(`${c.id}/clear-32.svg`, clearVector(32, c));
-    set.set(`${c.id}/clear-16.svg`, clear16(c));
+    set.set(`${c.id}/clear-16.svg`, clearVector(32, c).replace(/width="32" height="32"/, 'width="16" height="16"'));
   }
   return set;
 }
