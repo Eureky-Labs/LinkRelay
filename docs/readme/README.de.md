@@ -49,6 +49,8 @@ Behalte Suchergebnisse, eine Leseliste oder eine Dokumentation in einem Fenster 
 
 **Chrome Web Store:** [LinkRelay zu Chrome hinzufügen](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). Die Erweiterung läuft auch in Microsoft Edge: Öffne dieselbe Seite in Edge und wähle zuerst **Allow extensions from other stores**.
 
+Ist in Chrome der erweiterte Schutz (Enhanced protection) aktiv, erscheint beim Installieren eventuell „This extension is not trusted by Enhanced Safe Browsing“. Diesen Hinweis zeigt Chrome bei Erweiterungen neuer Entwickler, bis sie einige Monate lang die Richtlinien des Stores eingehalten haben ([Chrome-Hilfe](https://support.google.com/chrome/answer/2664769?hl=de)). Wähle **Continue to install**, um LinkRelay hinzuzufügen.
+
 **Aus dem Quellcode** (Chrome oder Edge ab Version 116):
 
 1. Lade dieses Repository herunter (Code → Download ZIP) und entpacke es, oder klone es mit `git clone`.

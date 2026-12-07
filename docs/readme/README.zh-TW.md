@@ -49,6 +49,8 @@
 
 **Chrome 線上應用程式商店：** [將 LinkRelay 新增至 Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj)。在 Microsoft Edge 中也能使用：在 Edge 中開啟同一頁面，先選擇**允許來自其他商店的擴充功能**。
 
+如果 Chrome 開啟了強化保護（Enhanced protection），安裝時可能會顯示「This extension is not trusted by Enhanced Safe Browsing」。新開發者的擴充功能在遵守商店政策滿幾個月之前，Chrome 都會這樣提示（[Chrome 說明](https://support.google.com/chrome/answer/2664769?hl=zh-Hant)）。選擇**Continue to install**即可新增 LinkRelay。
+
 **從原始碼安裝**（Chrome 或 Edge 116 以上）：
 
 1. 下載這個儲存庫（Code → Download ZIP）並解壓縮，或用 `git clone` 複製下來。

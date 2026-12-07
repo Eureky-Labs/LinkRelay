@@ -49,6 +49,8 @@ Simpan hasil pencarian, daftar bacaan, atau dokumentasi di satu jendela dan baca
 
 **Chrome Web Store:** [Tambahkan LinkRelay ke Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). Ekstensi ini juga berfungsi di Microsoft Edge: buka halaman yang sama di Edge, lalu pilih **Allow extensions from other stores** terlebih dahulu.
 
+Jika perlindungan yang ditingkatkan (Enhanced protection) di Chrome aktif, saat memasang mungkin muncul “This extension is not trusted by Enhanced Safe Browsing”. Chrome menampilkan pesan ini untuk ekstensi dari developer baru sampai mereka mematuhi kebijakan toko selama beberapa bulan ([Bantuan Chrome](https://support.google.com/chrome/answer/2664769?hl=id)). Pilih **Continue to install** untuk menambahkan LinkRelay.
+
 **Dari kode sumber** (Chrome atau Edge 116+):
 
 1. Unduh repositori ini (Code → Download ZIP) lalu ekstrak, atau gunakan `git clone`.

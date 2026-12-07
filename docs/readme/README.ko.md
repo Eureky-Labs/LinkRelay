@@ -49,6 +49,8 @@
 
 **Chrome 웹 스토어:** [Chrome에 LinkRelay 추가](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). Microsoft Edge에서도 사용할 수 있어요. Edge에서 같은 페이지를 열고 먼저 **Allow extensions from other stores**을(를) 선택하세요.
 
+Chrome의 향상된 보호(Enhanced protection)가 켜져 있으면 설치할 때 “This extension is not trusted by Enhanced Safe Browsing”라는 경고가 뜰 수 있어요. 새 개발자의 확장 프로그램은 스토어 정책을 몇 달 동안 지켜야 이 경고가 사라져요([Chrome 고객센터](https://support.google.com/chrome/answer/2664769?hl=ko)). **Continue to install**을 선택하면 LinkRelay가 추가돼요.
+
 **소스에서 설치**(Chrome 또는 Edge 116 이상):
 
 1. 이 저장소를 내려받아(Code → Download ZIP) 압축을 풀거나, `git clone`으로 가져오세요.

@@ -49,6 +49,8 @@
 
 **Chrome ウェブストア:** [LinkRelay を Chrome に追加](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj)。Microsoft Edge でも使えます。Edge で同じページを開き、先に **Allow extensions from other stores** を選んでください。
 
+Chrome の保護強化機能（Enhanced protection）がオンの場合、インストール時に「This extension is not trusted by Enhanced Safe Browsing」と表示されることがあります。新しいデベロッパーの拡張機能には、ストアのポリシーを数か月守るまでこの表示が出ます（[Chrome ヘルプ](https://support.google.com/chrome/answer/2664769?hl=ja)）。**Continue to install** を選ぶと LinkRelay を追加できます。
+
 **ソースから**（Chrome または Edge 116 以降）:
 
 1. このリポジトリをダウンロード（Code → Download ZIP）して展開するか、`git clone` で取得します。

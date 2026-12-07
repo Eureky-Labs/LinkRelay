@@ -48,6 +48,8 @@ Keep search results, a reading list or documentation in one window and read ever
 
 **Chrome Web Store:** [Add LinkRelay to Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). It works in Microsoft Edge too: open the same page in Edge and choose **Allow extensions from other stores** first.
 
+If Chrome's Enhanced protection is on, installing may show "This extension is not trusted by Enhanced Safe Browsing". Chrome shows this for extensions from new developers until they have followed the store's policies for a few months ([Chrome Help](https://support.google.com/chrome/answer/2664769)). Choose **Continue to install** to add LinkRelay.
+
 **Firefox Add-ons:** coming soon.
 
 **From source, Chrome or Edge 116+:**
