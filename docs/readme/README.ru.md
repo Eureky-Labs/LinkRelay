@@ -16,6 +16,8 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="Лицензия: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome и Edge версии 116 и новее">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -47,9 +49,13 @@
 
 ## Установка
 
-**Интернет-магазин Chrome:** [Добавить LinkRelay в Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). Расширение работает и в Microsoft Edge: откройте ту же страницу в Edge и сначала выберите **Allow extensions from other stores**.
+**Интернет-магазин Chrome:** [Добавить LinkRelay в Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj).
 
 Если в Chrome включена улучшенная защита (Enhanced protection), при установке может появиться «This extension is not trusted by Enhanced Safe Browsing». Chrome показывает это предупреждение для расширений новых разработчиков, пока те несколько месяцев не будут соблюдать правила магазина ([Справка Chrome](https://support.google.com/chrome/answer/2664769?hl=ru)). Нажмите **Continue to install**, чтобы добавить LinkRelay.
+
+**Надстройки Microsoft Edge:** [Установить LinkRelay в Edge](https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli).
+
+**Дополнения Firefox:** [Добавить LinkRelay в Firefox](https://addons.mozilla.org/firefox/addon/linkrelay/).
 
 **Из исходников** (Chrome или Edge 116+):
 

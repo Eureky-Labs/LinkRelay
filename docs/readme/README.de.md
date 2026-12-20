@@ -16,6 +16,8 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="Lizenz: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome und Edge ab Version 116">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -47,9 +49,13 @@ Behalte Suchergebnisse, eine Leseliste oder eine Dokumentation in einem Fenster 
 
 ## Installation
 
-**Chrome Web Store:** [LinkRelay zu Chrome hinzufügen](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). Die Erweiterung läuft auch in Microsoft Edge: Öffne dieselbe Seite in Edge und wähle zuerst **Allow extensions from other stores**.
+**Chrome Web Store:** [LinkRelay zu Chrome hinzufügen](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj).
 
 Ist in Chrome der erweiterte Schutz (Enhanced protection) aktiv, erscheint beim Installieren eventuell „This extension is not trusted by Enhanced Safe Browsing“. Diesen Hinweis zeigt Chrome bei Erweiterungen neuer Entwickler, bis sie einige Monate lang die Richtlinien des Stores eingehalten haben ([Chrome-Hilfe](https://support.google.com/chrome/answer/2664769?hl=de)). Wähle **Continue to install**, um LinkRelay hinzuzufügen.
+
+**Microsoft Edge-Add-ons:** [LinkRelay zu Edge hinzufügen](https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli).
+
+**Firefox-Add-ons:** [LinkRelay zu Firefox hinzufügen](https://addons.mozilla.org/firefox/addon/linkrelay/).
 
 **Aus dem Quellcode** (Chrome oder Edge ab Version 116):
 

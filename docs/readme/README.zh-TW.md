@@ -16,6 +16,8 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="授權條款：GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="支援 Chrome 與 Edge 116 以上版本">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -47,9 +49,13 @@
 
 ## 安裝
 
-**Chrome 線上應用程式商店：** [將 LinkRelay 新增至 Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj)。在 Microsoft Edge 中也能使用：在 Edge 中開啟同一頁面，先選擇**允許來自其他商店的擴充功能**。
+**Chrome 線上應用程式商店：** [將 LinkRelay 新增至 Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj)。
 
 如果 Chrome 開啟了強化保護（Enhanced protection），安裝時可能會顯示「This extension is not trusted by Enhanced Safe Browsing」。新開發者的擴充功能在遵守商店政策滿幾個月之前，Chrome 都會這樣提示（[Chrome 說明](https://support.google.com/chrome/answer/2664769?hl=zh-Hant)）。選擇**Continue to install**即可新增 LinkRelay。
+
+**Microsoft Edge 附加元件：** [取得 Edge 版 LinkRelay](https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli)。
+
+**Firefox 附加元件：** [將 LinkRelay 新增至 Firefox](https://addons.mozilla.org/firefox/addon/linkrelay/)。
 
 **從原始碼安裝**（Chrome 或 Edge 116 以上）：
 

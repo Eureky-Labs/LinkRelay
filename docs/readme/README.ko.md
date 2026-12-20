@@ -16,6 +16,8 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="라이선스: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome 및 Edge 116 이상">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -47,9 +49,13 @@
 
 ## 설치
 
-**Chrome 웹 스토어:** [Chrome에 LinkRelay 추가](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). Microsoft Edge에서도 사용할 수 있어요. Edge에서 같은 페이지를 열고 먼저 **Allow extensions from other stores**을(를) 선택하세요.
+**Chrome 웹 스토어:** [Chrome에 LinkRelay 추가](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj).
 
 Chrome의 향상된 보호(Enhanced protection)가 켜져 있으면 설치할 때 “This extension is not trusted by Enhanced Safe Browsing”라는 경고가 뜰 수 있어요. 새 개발자의 확장 프로그램은 스토어 정책을 몇 달 동안 지켜야 이 경고가 사라져요([Chrome 고객센터](https://support.google.com/chrome/answer/2664769?hl=ko)). **Continue to install**을 선택하면 LinkRelay가 추가돼요.
+
+**Microsoft Edge 추가 기능:** [Edge에 LinkRelay 추가](https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli).
+
+**Firefox 부가 기능:** [Firefox에 LinkRelay 추가](https://addons.mozilla.org/firefox/addon/linkrelay/).
 
 **소스에서 설치**(Chrome 또는 Edge 116 이상):
 

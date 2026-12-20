@@ -16,6 +16,8 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome and Edge 116 or later">
   <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140 or later">
@@ -46,11 +48,13 @@ Keep search results, a reading list or documentation in one window and read ever
 
 ## Install
 
-**Chrome Web Store:** [Add LinkRelay to Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj). It works in Microsoft Edge too: open the same page in Edge and choose **Allow extensions from other stores** first.
+**Chrome Web Store:** [Add LinkRelay to Chrome](https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj).
 
 If Chrome's Enhanced protection is on, installing may show "This extension is not trusted by Enhanced Safe Browsing". Chrome shows this for extensions from new developers until they have followed the store's policies for a few months ([Chrome Help](https://support.google.com/chrome/answer/2664769)). Choose **Continue to install** to add LinkRelay.
 
-**Firefox Add-ons:** coming soon.
+**Microsoft Edge Add-ons:** [Get LinkRelay for Edge](https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli).
+
+**Firefox Add-ons:** [Add LinkRelay to Firefox](https://addons.mozilla.org/firefox/addon/linkrelay/).
 
 **From source, Chrome or Edge 116+:**
 
@@ -65,7 +69,7 @@ If Chrome's Enhanced protection is on, installing may show "This extension is no
 2. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on…**, then pick that zip.
 3. Pin LinkRelay from the extensions (puzzle-piece) menu in the toolbar.
 
-A temporary add-on is removed when Firefox quits. Until LinkRelay is on addons.mozilla.org, that's the only way to load it in release Firefox.
+A temporary add-on is removed when Firefox quits.
 
 ## How to use it
 

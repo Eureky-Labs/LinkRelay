@@ -2,7 +2,7 @@
 
 Notable changes to LinkRelay, newest first. Each version has a [GitHub release](https://github.com/Eureky-Labs/LinkRelay/releases) with both packages and their SHA-256 checksums.
 
-## Unreleased
+## [1.0.2] – 2026-12-21
 
 ### Fixed
 
@@ -10,7 +10,7 @@ Notable changes to LinkRelay, newest first. Each version has a [GitHub release](
 
 ## [1.0.1] – 2026-12-06
 
-On the Chrome Web Store since 2026-12-07. Firefox Add-ons and Microsoft Edge Add-ons: submitted on 2026-12-07, in review.
+On the Chrome Web Store since 2026-12-07. Also on Firefox Add-ons and Microsoft Edge Add-ons (submitted on 2026-12-07; both live by 2026-12-21).
 
 ### Added
 
@@ -43,5 +43,6 @@ First release. On the Chrome Web Store since 2026-12-04.
 - 12 interface languages, light and dark mode, six toolbar icon colours.
 - No account, no analytics, no network requests of its own.
 
+[1.0.2]: https://github.com/Eureky-Labs/LinkRelay/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Eureky-Labs/LinkRelay/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Eureky-Labs/LinkRelay/releases/tag/v1.0.0

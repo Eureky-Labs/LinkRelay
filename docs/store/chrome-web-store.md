@@ -1,6 +1,6 @@
 # Chrome Web Store listing: LinkRelay
 
-> Last updated: 2026-12-07 (1.0.1 live)
+> Last updated: 2026-12-21 (1.0.1 live, 1.0.2 packaged)
 
 What LinkRelay tells the Chrome Web Store: the listing text, the permission justifications and the privacy answers, kept here so anyone can check them against the code. The store strips Markdown from descriptions, so the text inside the code blocks is plain text.
 
@@ -18,9 +18,9 @@ This writes `dist/linkrelay-<version>.zip` at the repository root, with runtime 
 | Field | Value |
 |---|---|
 | Name (manifest) | LinkRelay – Open Links in Another Window (`__MSG_extName__`, localized; the toolbar tooltip is just LinkRelay) |
-| Version | 1.0.1 (bump `manifest.json` for every upload; the store rejects a version that isn't higher) |
+| Version | 1.0.2 (bump `manifest.json` for every upload; the store rejects a version that isn't higher) |
 | Manifest | V3, `minimum_chrome_version` 116 |
-| Package | `dist/linkrelay-1.0.1.zip` from `npm run package` |
+| Package | `dist/linkrelay-1.0.2.zip` from `npm run package` |
 
 ## Store listing tab
 
@@ -183,12 +183,13 @@ https://github.com/Eureky-Labs/LinkRelay/blob/main/linkrelay/PRIVACY.md
 
 ## Microsoft Edge Add-ons
 
-1.0.1 submitted to Partner Center on 2026-12-07 (in review), with the same zip; see [edge-add-ons.md](edge-add-ons.md). Until it's listed, Edge can install LinkRelay from the Chrome Web Store after **Allow extensions from other stores**.
+Listed on Microsoft Edge Add-ons with the same zip since 1.0.1 (submitted 2026-12-07): https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli. See [edge-add-ons.md](edge-add-ons.md).
 
 ## Version history
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
+| 1.0.2 | 2026-12-21 | 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). | Packaged 2026-12-21, not submitted yet |
 | 1.0.1 | 2026-12-06 | New icon: the arc mark, in all six colours and both styles. Five store screenshots (three new) in all 12 languages, a new promo tile and a marquee tile. Links inside iframes (embedded pages) are routed too, where LinkRelay has access to the iframe's site. New: "Always open in the other window" lists (links to listed sites, every link on listed sites), Alt+Shift+click for one link, and the right-click item now works without a route (it then uses the other window). | Submitted 2026-12-06; live on the Chrome Web Store 2026-12-07 |
 | 1.0.0 | 2026-11-29 | First release: route link clicks from a tab or a whole window to another window; new or reused tab; site lists; window names; right-click menu; 12 interface languages. | Submitted 2026-12-03; live on the Chrome Web Store 2026-12-04: https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj |
 
