@@ -1,6 +1,6 @@
 # Firefox Add-ons (AMO) listing: LinkRelay
 
-> Last updated: 2026-12-21 (1.0.1 public, 1.0.3 packaged)
+> Last updated: 2026-12-21 (1.0.3 public)
 
 What LinkRelay tells addons.mozilla.org (AMO) for the Firefox version: the listing text, the reviewer notes and the privacy answers, kept here so anyone can check them against the code. It is the Firefox counterpart of [chrome-web-store.md](chrome-web-store.md). AMO descriptions accept a limited set of Markdown (not HTML), so the description below is written in Markdown.
 
@@ -250,7 +250,7 @@ Docs: linkrelay/PRIVACY.md, linkrelay/SECURITY.md, linkrelay/TESTING.md. Contact
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 1.0.3 | 2026-12-21 | License: MIT (was GPL-3.0-only). Includes the 1.0.2 icon fix: 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). | Packaged 2026-12-21 |
+| 1.0.3 | 2026-12-21 | License: MIT (was GPL-3.0-only). Includes the 1.0.2 icon fix: 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). | Submitted 2026-12-21; public the same day (auto-approved). Listing descriptions in all 11 locales switched to the MIT sentence the same day. The version's License field still says GPL-3.0-only: AMO copies the previous version's license and only the API can change it |
 | 1.0.2 | 2026-12-21 | 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). | GitHub release only; never submitted (superseded by 1.0.3) |
 | 1.0.1 | 2026-12-06 | First version for AMO: the 1.0.0 features with the new arc icon (all six colours, both styles), links inside iframes routed where LinkRelay has access to the iframe's site, the "Always open in the other window" lists and Alt+Shift+click. 1.0.0 was never submitted here. | Submitted 2026-12-07; public on AMO (checked 2026-12-21): https://addons.mozilla.org/firefox/addon/linkrelay/ |
 | 1.0.0 | 2026-11-30 | First release for Firefox 140 and later: same features as the Chrome version; `menus` held from install (the right-click menu stays off until turned on in Settings); no data collected. | Never submitted (superseded by 1.0.1) |
