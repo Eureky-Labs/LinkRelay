@@ -1,6 +1,6 @@
 # Firefox Add-ons (AMO) listing: LinkRelay
 
-> Last updated: 2026-12-21 (1.0.1 public, 1.0.2 packaged)
+> Last updated: 2026-12-21 (1.0.1 public, 1.0.3 packaged)
 
 What LinkRelay tells addons.mozilla.org (AMO) for the Firefox version: the listing text, the reviewer notes and the privacy answers, kept here so anyone can check them against the code. It is the Firefox counterpart of [chrome-web-store.md](chrome-web-store.md). AMO descriptions accept a limited set of Markdown (not HTML), so the description below is written in Markdown.
 
@@ -19,13 +19,13 @@ npx web-ext lint --source-dir <the unzipped Firefox package>
 | Field | Value |
 |---|---|
 | Name (manifest) | LinkRelay – Open Links in Another Window (`__MSG_extName__`, localized; the toolbar tooltip is just LinkRelay) |
-| Version | 1.0.2 (bump `linkrelay/manifest.json` for every upload; AMO rejects a version number that already exists for the add-on) |
+| Version | 1.0.3 (bump `linkrelay/manifest.json` for every upload; AMO rejects a version number that already exists for the add-on) |
 | Manifest | V3, event page (`background.scripts: ["background.js"]`, `type: "module"`) |
 | Add-on ID | `linkrelay@eurekylabs.com` (`browser_specific_settings.gecko.id`). Permanent on AMO. Never change it. |
 | Minimum Firefox | 140.0 (desktop). First release that reads `data_collection_permissions`; also covers `optional_host_permissions` (128) and `commands.openShortcutSettings` (137). 140 is an ESR release. |
 | Data collection | `data_collection_permissions: { required: ["none"] }` |
 | Incognito | `not_allowed` |
-| Package | `dist/linkrelay-firefox-1.0.2.zip` from `npm run package` (limit on AMO: 200 MB; this is under 1 MB) |
+| Package | `dist/linkrelay-firefox-1.0.3.zip` from `npm run package` (limit on AMO: 200 MB; this is under 1 MB) |
 
 The Firefox zip has the same runtime files as the Chrome zip. Only `manifest.json` differs, and it is generated from `linkrelay/manifest.json` by `linkrelay/tools/firefox-manifest.mjs` (the differences are listed at the top of that file).
 
@@ -189,10 +189,10 @@ English is the default listing. AMO has no Indonesian locale, so 10 other langua
 
 ## Version notes
 
-The "Version notes" field (release notes, shown on the version's page). For 1.0.2:
+The "Version notes" field (release notes, shown on the version's page). For 1.0.3 (1.0.2 was never submitted here, so these notes include its fix):
 
 ```
-The 16-pixel toolbar icon is now the 32-pixel drawing scaled down, so the arrow no longer breaks into fragments on screens without high-DPI scaling. All six colours, with or without a background. No other changes.
+The 16-pixel toolbar icon is now the 32-pixel drawing scaled down, so the arrow no longer breaks into fragments on screens without high-DPI scaling. All six colours, with or without a background. LinkRelay is now under the MIT License. No other changes.
 ```
 
 For 1.0.1 (the first version for AMO; 1.0.0 was never submitted there):
@@ -206,7 +206,7 @@ First release. Route link clicks from one tab, or from a whole window, to anothe
 Sent to Mozilla's reviewers as **Notes for Reviewers** (AMO limit: 3,000 characters, line breaks counted as two).
 
 ```
-LinkRelay 1.0.2 by Eureky Labs. Source: https://github.com/Eureky-Labs/LinkRelay (MIT License).
+LinkRelay 1.0.3 by Eureky Labs. Source: https://github.com/Eureky-Labs/LinkRelay (MIT License).
 
 SOURCE CODE
 No bundler, minifier, transpiler or generated JavaScript: the .js files in the package are the repository files as written. Only manifest.json is derived, by linkrelay/tools/firefox-manifest.mjs (event-page background, gecko ID, strict_min_version, data_collection_permissions, menus as a required permission). Build: "cd linkrelay && npm run package" (it only zips files). web-ext lint: no errors; one warning about Firefox for Android, which isn't supported (no windows API).
@@ -250,7 +250,8 @@ Docs: linkrelay/PRIVACY.md, linkrelay/SECURITY.md, linkrelay/TESTING.md. Contact
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 1.0.2 | 2026-12-21 | 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). | Packaged 2026-12-21, not submitted yet |
+| 1.0.3 | 2026-12-21 | License: MIT (was GPL-3.0-only). Includes the 1.0.2 icon fix: 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). | Packaged 2026-12-21 |
+| 1.0.2 | 2026-12-21 | 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). | GitHub release only; never submitted (superseded by 1.0.3) |
 | 1.0.1 | 2026-12-06 | First version for AMO: the 1.0.0 features with the new arc icon (all six colours, both styles), links inside iframes routed where LinkRelay has access to the iframe's site, the "Always open in the other window" lists and Alt+Shift+click. 1.0.0 was never submitted here. | Submitted 2026-12-07; public on AMO (checked 2026-12-21): https://addons.mozilla.org/firefox/addon/linkrelay/ |
 | 1.0.0 | 2026-11-30 | First release for Firefox 140 and later: same features as the Chrome version; `menus` held from install (the right-click menu stays off until turned on in Settings); no data collected. | Never submitted (superseded by 1.0.1) |
 

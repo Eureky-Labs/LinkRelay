@@ -1,6 +1,6 @@
 # Microsoft Edge Add-ons listing: LinkRelay
 
-> Last updated: 2026-12-21 (1.0.1 live, 1.0.2 packaged)
+> Last updated: 2026-12-21 (1.0.1 live, 1.0.3 packaged)
 
 What LinkRelay tells the Microsoft Edge Add-ons store (Partner Center): the listing, the privacy answers and the certification notes, kept here so anyone can check them against the code. It is the Edge counterpart of [chrome-web-store.md](chrome-web-store.md); most text is shared with it.
 
@@ -10,7 +10,7 @@ The Chrome package, unchanged: `dist/linkrelay-<version>.zip` from `npm run pack
 
 | Field | Value |
 |---|---|
-| Version | 1.0.2 (every upload needs a higher version) |
+| Version | 1.0.3 (every upload needs a higher version) |
 | Store ID | `0RDCKBM817RC` |
 | CRX ID | `hpdndacppbgpnhfgedpnjpehmbmjjhli` |
 | Listing URL | https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli |
@@ -57,7 +57,7 @@ Search terms (English only; up to 7 terms, 21 words in total): `open links in an
 Testers need no credentials. Notes for certification (limit: 2,000 characters):
 
 ```
-LinkRelay 1.0.2 by Eureky Labs. Open source (MIT License): https://github.com/Eureky-Labs/LinkRelay. No account or login is needed. Also published on the Chrome Web Store and Firefox Add-ons.
+LinkRelay 1.0.3 by Eureky Labs. Open source (MIT License): https://github.com/Eureky-Labs/LinkRelay. No account or login is needed. Also published on the Chrome Web Store and Firefox Add-ons.
 
 HOW TO TEST
 1. Open two Edge windows, A and B.
@@ -81,7 +81,8 @@ Contact: contact@eurekylabs.com
 
 | Version | Date | Status |
 |---|---|---|
-| 1.0.2 | 2026-12-21 | Packaged 2026-12-21, not submitted yet. 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). |
+| 1.0.3 | 2026-12-21 | Packaged 2026-12-21. License: MIT (was GPL-3.0-only). Includes the 1.0.2 icon fix: 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). |
+| 1.0.2 | 2026-12-21 | GitHub release only; never submitted (superseded by 1.0.3). 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). |
 | 1.0.1 | 2026-12-07 | Submitted 2026-12-07; live (checked 2026-12-21): https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli |
 
 ## Rejection history
