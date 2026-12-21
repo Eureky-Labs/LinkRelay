@@ -153,7 +153,7 @@ AMO has no remote-code question. For the record: no remote code. All JavaScript 
 
 | Asset | Size | Status | File |
 |---|---|---|---|
-| Icon | Uploaded on the listing (Edit Product Page); AMO does not use the manifest `icons` for the listing | Missing on the 1.0.1 listing (AMO showed its default icon); upload `linkrelay/icons/icon-128.png` | `linkrelay/icons/icon-128.png` (128×128 PNG, the blue tile) |
+| Icon | Uploaded on the listing (Edit Product Page); AMO does not use the manifest `icons` for the listing | Uploaded 2026-12-21 (the 1.0.1 listing had shown AMO's default icon until then) | `linkrelay/icons/icon-128.png` (128×128 PNG, the blue tile) |
 | Screenshots 1–5 | 1280×800 | Uploaded 2026-12-07 | `store-assets/store-1-overview.png` … `store-5-menu-privacy.png`, in that order |
 | Promo tile 440×280 | | Not used by AMO | AMO has no field for it. |
 
