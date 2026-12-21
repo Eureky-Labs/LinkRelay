@@ -1,6 +1,6 @@
 # Chrome Web Store listing: LinkRelay
 
-> Last updated: 2026-12-21 (1.0.1 live, 1.0.3 packaged)
+> Last updated: 2026-12-21 (1.0.1 live, 1.0.3 in review)
 
 What LinkRelay tells the Chrome Web Store: the listing text, the permission justifications and the privacy answers, kept here so anyone can check them against the code. The store strips Markdown from descriptions, so the text inside the code blocks is plain text.
 
@@ -189,7 +189,7 @@ Listed on Microsoft Edge Add-ons with the same zip since 1.0.1 (submitted 2026-1
 
 | Version | Date | Changes | Status |
 |---|---|---|---|
-| 1.0.3 | 2026-12-21 | License: MIT (was GPL-3.0-only). Includes the 1.0.2 icon fix: 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). | Packaged 2026-12-21 |
+| 1.0.3 | 2026-12-21 | License: MIT (was GPL-3.0-only). Includes the 1.0.2 icon fix: 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). | Submitted 2026-12-21 (publishes automatically on approval). The same draft switched the description's license sentence to MIT in all 12 languages |
 | 1.0.2 | 2026-12-21 | 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). | GitHub release only; never submitted (superseded by 1.0.3) |
 | 1.0.1 | 2026-12-06 | New icon: the arc mark, in all six colours and both styles. Five store screenshots (three new) in all 12 languages, a new promo tile and a marquee tile. Links inside iframes (embedded pages) are routed too, where LinkRelay has access to the iframe's site. New: "Always open in the other window" lists (links to listed sites, every link on listed sites), Alt+Shift+click for one link, and the right-click item now works without a route (it then uses the other window). | Submitted 2026-12-06; live on the Chrome Web Store 2026-12-07 |
 | 1.0.0 | 2026-11-29 | First release: route link clicks from a tab or a whole window to another window; new or reused tab; site lists; window names; right-click menu; 12 interface languages. | Submitted 2026-12-03; live on the Chrome Web Store 2026-12-04: https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj |
