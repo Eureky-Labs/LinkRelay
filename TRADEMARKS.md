@@ -2,7 +2,7 @@
 
 "Eureky Labs" and the Eureky Labs logo are trademarks of Eureky Labs.
 
-LinkRelay's code and the rest of this repository are licensed under the GNU General Public License, version 3 only ([LICENSE](LICENSE)). As section 7(e) of that license allows, the license grants no rights under trademark law to use the Eureky Labs name or logo.
+LinkRelay's code and the rest of this repository are licensed under the MIT License ([LICENSE](LICENSE)). That license covers copyright only. It grants no rights under trademark law to use the Eureky Labs name or logo.
 
 This covers:
 
@@ -15,6 +15,6 @@ If you distribute a modified version of LinkRelay:
 - remove the Eureky Labs logo and the "by Eureky Labs" credit;
 - don't present your version as an Eureky Labs product, or suggest that Eureky Labs made or endorses it.
 
-Keep the copyright notices, as the GPL requires. Saying that your version is based on LinkRelay by Eureky Labs is fine.
+Keep the copyright notice and the license text, as the MIT License requires. Saying that your version is based on LinkRelay by Eureky Labs is fine.
 
 To ask about other uses, write to contact@eurekylabs.com.

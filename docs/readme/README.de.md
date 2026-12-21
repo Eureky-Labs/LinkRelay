@@ -18,7 +18,7 @@
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="Lizenz: GPL-3.0-only"></a>
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Lizenz: MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome und Edge ab Version 116">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 Oberflächensprachen">
@@ -142,9 +142,9 @@ Fehlerberichte, Übersetzungen und Pull Requests sind willkommen. Bitte lies zue
 
 Copyright (C) 2026 Eureky Labs
 
-LinkRelay ist freie Software: Du kannst sie unter den Bedingungen der GNU General Public License, Version 3, wie von der Free Software Foundation veröffentlicht (GPL-3.0-only), weitergeben und/oder verändern. Sie wird in der Hoffnung verbreitet, dass sie nützlich ist, aber OHNE JEDE GEWÄHRLEISTUNG, sogar ohne die implizite Gewährleistung der MARKTGÄNGIGKEIT oder der EIGNUNG FÜR EINEN BESTIMMTEN ZWECK. Siehe [LICENSE](../../LICENSE). Maßgeblich ist der englische Lizenztext in LICENSE.
+LinkRelay ist Open Source unter der MIT-Lizenz: Du darfst es nutzen, kopieren, verändern und weitergeben, auch kommerziell, solange jeder Kopie der Copyright-Vermerk und der Lizenztext beiliegen. Es wird OHNE JEDE GEWÄHRLEISTUNG bereitgestellt. Siehe [LICENSE](../../LICENSE). Maßgeblich ist der englische Lizenztext in LICENSE.
 
-Der Name und das Logo von Eureky Labs sind Marken von Eureky Labs und fallen nicht unter die GPL; siehe [TRADEMARKS.md](../../TRADEMARKS.md).
+Der Name und das Logo von Eureky Labs sind Marken von Eureky Labs und fallen nicht unter die MIT-Lizenz; siehe [TRADEMARKS.md](../../TRADEMARKS.md).
 
 Material von Dritten:
 

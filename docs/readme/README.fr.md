@@ -18,7 +18,7 @@
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="Licence : GPL-3.0-only"></a>
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licence : MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome et Edge 116 ou version ultérieure">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 langues d’interface">
@@ -142,9 +142,9 @@ Les rapports de bugs, les traductions et les pull requests sont les bienvenus. L
 
 Copyright (C) 2026 Eureky Labs
 
-LinkRelay est un logiciel libre : vous pouvez le redistribuer et/ou le modifier selon les termes de la Licence Publique Générale GNU, version 3, publiée par la Free Software Foundation (GPL-3.0-only). Il est distribué dans l’espoir qu’il sera utile, mais SANS AUCUNE GARANTIE, pas même la garantie implicite de QUALITÉ MARCHANDE ou d’ADÉQUATION À UN USAGE PARTICULIER. Voir [LICENSE](../../LICENSE). Le texte anglais de la licence dans LICENSE est le texte officiel.
+LinkRelay est open source, sous licence MIT : vous pouvez l’utiliser, le copier, le modifier et le distribuer, y compris à des fins commerciales, à condition que chaque copie contienne l’avis de copyright et le texte de la licence. Il est fourni SANS AUCUNE GARANTIE. Voir [LICENSE](../../LICENSE). Le texte anglais de la licence dans LICENSE est le texte officiel.
 
-Le nom et le logo Eureky Labs sont des marques d’Eureky Labs et ne sont pas couverts par la GPL ; voir [TRADEMARKS.md](../../TRADEMARKS.md).
+Le nom et le logo Eureky Labs sont des marques d’Eureky Labs et ne sont pas couverts par la licence MIT ; voir [TRADEMARKS.md](../../TRADEMARKS.md).
 
 Éléments tiers :
 

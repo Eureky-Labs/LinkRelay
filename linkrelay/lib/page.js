@@ -61,8 +61,8 @@ export function translateDocument(t, root = document) {
  * it's only ever a link the user can click; nothing loads it.
  *
  * The Eureky Labs name and logo (icons/maker/) are trademarks of Eureky Labs.
- * The GPL grants no right to use them (GPLv3 section 7(e)); see TRADEMARKS.md
- * in the source repository. Remove them from versions you modify.
+ * The MIT License covers copyright only and grants no right to use them; see
+ * TRADEMARKS.md in the source repository. Remove them from versions you modify.
  */
 export const MAKER = Object.freeze({ name: 'Eureky Labs', url: 'https://eurekylabs.com/' });
 

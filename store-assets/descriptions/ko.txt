@@ -29,7 +29,7 @@ LinkRelay는 전적으로 브라우저 안에서 실행돼요. 계정이 없고,
 경로는 브라우저를 닫을 때까지 유지돼요.
 
 【오픈 소스】
-LinkRelay는 무료 오픈 소스이며, GNU General Public License v3에 따라 배포돼요. 소스 코드, 이슈, 번역은 여기에서 볼 수 있어요.
+LinkRelay는 무료 오픈 소스이며, MIT License에 따라 배포돼요. 소스 코드, 이슈, 번역은 여기에서 볼 수 있어요.
 https://github.com/Eureky-Labs/LinkRelay
 
 Eureky Labs 제작: https://eurekylabs.com

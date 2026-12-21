@@ -29,7 +29,7 @@ LinkRelay berjalan sepenuhnya di browser Anda. Tidak ada akun, analitik, maupun 
 Rute bertahan sampai Anda menutup browser.
 
 SUMBER TERBUKA
-LinkRelay gratis dan sumber terbuka, di bawah GNU General Public License v3. Kode sumber, masalah, dan terjemahan:
+LinkRelay gratis dan sumber terbuka, di bawah Lisensi MIT. Kode sumber, masalah, dan terjemahan:
 https://github.com/Eureky-Labs/LinkRelay
 
 Dibuat oleh Eureky Labs: https://eurekylabs.com

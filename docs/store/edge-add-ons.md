@@ -57,7 +57,7 @@ Search terms (English only; up to 7 terms, 21 words in total): `open links in an
 Testers need no credentials. Notes for certification (limit: 2,000 characters):
 
 ```
-LinkRelay 1.0.2 by Eureky Labs. Open source (GPL-3.0-only): https://github.com/Eureky-Labs/LinkRelay. No account or login is needed. Also published on the Chrome Web Store and Firefox Add-ons.
+LinkRelay 1.0.2 by Eureky Labs. Open source (MIT License): https://github.com/Eureky-Labs/LinkRelay. No account or login is needed. Also published on the Chrome Web Store and Firefox Add-ons.
 
 HOW TO TEST
 1. Open two Edge windows, A and B.

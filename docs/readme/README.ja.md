@@ -18,7 +18,7 @@
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="ライセンス: GPL-3.0-only"></a>
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="ライセンス: MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome と Edge 116 以降に対応">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 のインターフェース言語">
@@ -142,9 +142,9 @@ docs/store/           ストア掲載内容、権限の説明、プライバシ�
 
 Copyright (C) 2026 Eureky Labs
 
-LinkRelay はフリーソフトウェアです。フリーソフトウェア財団が公開する GNU General Public License バージョン 3（GPL-3.0-only）の条件のもとで、再配布および改変ができます。このソフトウェアが役に立つことを願って配布していますが、商品性や特定目的への適合性についての黙示の保証を含め、いかなる保証もありません。詳しくは [LICENSE](../../LICENSE) をご覧ください。この段落はライセンスの日本語での説明であり、正式な文言は LICENSE ファイルの英語版です。
+LinkRelay は MIT License のもとで公開しているオープンソースソフトウェアです。すべての複製に著作権表示とライセンス文を含めれば、商用・非商用を問わず、使用、複製、改変、再配布ができます。いかなる保証もなく「現状のまま」提供されます。詳しくは [LICENSE](../../LICENSE) をご覧ください。この段落はライセンスの日本語での説明であり、正式な文言は LICENSE ファイルの英語版です。
 
-Eureky Labs の名称とロゴは Eureky Labs の商標であり、GPL の対象外です。詳しくは [TRADEMARKS.md](../../TRADEMARKS.md) をご覧ください。
+Eureky Labs の名称とロゴは Eureky Labs の商標であり、MIT License の対象外です。詳しくは [TRADEMARKS.md](../../TRADEMARKS.md) をご覧ください。
 
 サードパーティの素材:
 

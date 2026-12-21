@@ -29,7 +29,7 @@ LinkRelay läuft vollständig in deinem Browser. Es gibt kein Konto, keine Analy
 Weiterleitungen bleiben bestehen, bis du den Browser schließt.
 
 OPEN SOURCE
-LinkRelay ist kostenlos und Open Source, unter der GNU General Public License v3. Quellcode, Probleme und Übersetzungen:
+LinkRelay ist kostenlos und Open Source, unter der MIT-Lizenz. Quellcode, Probleme und Übersetzungen:
 https://github.com/Eureky-Labs/LinkRelay
 
 Von Eureky Labs: https://eurekylabs.com

@@ -213,7 +213,7 @@ linkrelay/
 ├── icons/                "Arc" mark (designed in OpenDesign): colors/<color>/ tile*.svg and clear*.svg in six colorways (written by tools/build-icon-svgs.mjs), rendered PNGs; icon-*.png = blue tile for the manifest
 ├── tests/                Node tests, browser/smoke.mjs and smoke-firefox.mjs (real-browser smoke tests), fixtures/ (HTML pages for manual testing)
 ├── tools/                render-icons.mjs (SVG -> PNG via a Chromium binary, CHROME_PATH); static checks; package.mjs (both store zips); firefox-manifest.mjs
-├── README.md  SECURITY.md  PRIVACY.md  TESTING.md  LICENSE   (LICENSE: GNU GPL v3.0)
+├── README.md  SECURITY.md  PRIVACY.md  TESTING.md  LICENSE   (LICENSE: MIT)
 ```
 
 ## What gets routed
@@ -289,4 +289,4 @@ A trusted, unmodified, primary-button click on a real `<a href>` (or `<area href
 
 ## License
 
-GPL-3.0-only, see [LICENSE](LICENSE). The bundled Inter font is under the SIL Open Font License 1.1 (`fonts/OFL.txt`); the UI icons in `lib/icons.js` are from Lucide (ISC License).
+MIT, see [LICENSE](LICENSE). The bundled Inter font is under the SIL Open Font License 1.1 (`fonts/OFL.txt`); the UI icons in `lib/icons.js` are from Lucide (ISC License).

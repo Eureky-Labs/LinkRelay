@@ -18,7 +18,7 @@
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome and Edge 116 or later">
   <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140 or later">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
@@ -152,9 +152,9 @@ Bug reports, translations and pull requests are welcome. Please read [CONTRIBUTI
 
 Copyright (C) 2026 Eureky Labs
 
-LinkRelay is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation (GPL-3.0-only). It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE).
+LinkRelay is open source under the MIT License: you can use, copy, modify and distribute it, commercially or not, as long as every copy keeps the copyright notice and the license text. It comes WITHOUT WARRANTY OF ANY KIND. See [LICENSE](LICENSE).
 
-The Eureky Labs name and logo are trademarks of Eureky Labs and aren't covered by the GPL; see [TRADEMARKS.md](TRADEMARKS.md).
+The Eureky Labs name and logo are trademarks of Eureky Labs and aren't covered by the MIT License; see [TRADEMARKS.md](TRADEMARKS.md).
 
 Third-party material:
 

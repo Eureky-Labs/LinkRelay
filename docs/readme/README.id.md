@@ -18,7 +18,7 @@
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="Lisensi: GPL-3.0-only"></a>
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Lisensi: MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome dan Edge versi 116 atau lebih baru">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 bahasa antarmuka">
@@ -142,9 +142,9 @@ Laporan bug, terjemahan, dan pull request sangat diterima. Mohon baca [CONTRIBUT
 
 Copyright (C) 2026 Eureky Labs
 
-LinkRelay adalah perangkat lunak bebas: Anda dapat mendistribusikan ulang dan/atau memodifikasinya di bawah ketentuan GNU General Public License versi 3, sebagaimana diterbitkan oleh Free Software Foundation (GPL-3.0-only). Perangkat lunak ini didistribusikan dengan harapan dapat berguna, tetapi TANPA JAMINAN APA PUN, bahkan tanpa jaminan tersirat tentang KELAYAKAN UNTUK DIPERDAGANGKAN atau KESESUAIAN UNTUK TUJUAN TERTENTU. Lihat [LICENSE](../../LICENSE). Teks lisensi dalam bahasa Inggris di LICENSE adalah yang resmi.
+LinkRelay adalah sumber terbuka di bawah Lisensi MIT: Anda boleh menggunakan, menyalin, memodifikasi, dan mendistribusikannya, termasuk untuk tujuan komersial, asalkan setiap salinan menyertakan pemberitahuan hak cipta dan teks lisensinya. Perangkat lunak ini disediakan TANPA JAMINAN APA PUN. Lihat [LICENSE](../../LICENSE). Teks lisensi dalam bahasa Inggris di LICENSE adalah yang resmi.
 
-Nama dan logo Eureky Labs adalah merek dagang Eureky Labs dan tidak termasuk dalam lisensi GPL; lihat [TRADEMARKS.md](../../TRADEMARKS.md).
+Nama dan logo Eureky Labs adalah merek dagang Eureky Labs dan tidak termasuk dalam Lisensi MIT; lihat [TRADEMARKS.md](../../TRADEMARKS.md).
 
 Materi pihak ketiga:
 

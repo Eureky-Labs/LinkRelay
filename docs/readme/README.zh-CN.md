@@ -18,7 +18,7 @@
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="许可证：GPL-3.0-only"></a>
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="许可证：MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="支持 Chrome 和 Edge 116 及以上版本">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 种界面语言">
@@ -142,9 +142,9 @@ docs/store/           商店页面内容、权限说明、隐私问卷答案
 
 Copyright (C) 2026 Eureky Labs
 
-LinkRelay 是自由软件：你可以依据自由软件基金会发布的 GNU General Public License 第 3 版（GPL-3.0-only）的条款，重新分发或修改本软件。我们希望它对你有用，但不提供任何担保，包括对适销性或特定用途适用性的默示担保。详见 [LICENSE](../../LICENSE)。本段是许可证的中文说明，具有法律效力的是 LICENSE 文件中的英文原文。
+LinkRelay 以 MIT License 开源：只要每份副本都保留版权声明和许可证全文，你就可以使用、复制、修改和分发本软件，包括用于商业用途。本软件按“原样”提供，不附带任何担保。详见 [LICENSE](../../LICENSE)。本段是许可证的中文说明，具有法律效力的是 LICENSE 文件中的英文原文。
 
-Eureky Labs 的名称与 logo 是 Eureky Labs 的商标，不在 GPL 授权范围内，详见 [TRADEMARKS.md](../../TRADEMARKS.md)。
+Eureky Labs 的名称与 logo 是 Eureky Labs 的商标，不在 MIT License 授权范围内，详见 [TRADEMARKS.md](../../TRADEMARKS.md)。
 
 第三方素材：
 

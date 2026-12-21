@@ -29,7 +29,7 @@ LinkRelay fonctionne entièrement dans votre navigateur. Il n’y a ni compte, n
 Les redirections durent jusqu’à la fermeture du navigateur.
 
 OPEN SOURCE
-LinkRelay est gratuit et open source, distribué sous licence GNU General Public License v3. Code source, signalements de problèmes et traductions :
+LinkRelay est gratuit et open source, distribué sous licence MIT. Code source, signalements de problèmes et traductions :
 https://github.com/Eureky-Labs/LinkRelay
 
 Créé par Eureky Labs : https://eurekylabs.com

@@ -46,7 +46,7 @@ No source submission is needed. Mozilla asks for source only when the code was p
 | Support email | `contact@eurekylabs.com` |
 | Support website | `https://github.com/Eureky-Labs/LinkRelay/issues` |
 | Homepage | `https://eurekylabs.com/linkrelay` |
-| License | GNU General Public License v3 (GPL-3.0-only). The Eureky Labs name and logo are excluded from the license (see `TRADEMARKS.md`). |
+| License | MIT License. AMO asks for the license with each version: pick **MIT License**. Versions submitted before 2026-12-21 were GPL-3.0-only. The Eureky Labs name and logo are excluded from the license (see `TRADEMARKS.md`). |
 | Privacy policy | See below. |
 | Notes for Reviewers | See the Review notes section. |
 
@@ -99,7 +99,7 @@ Routes last until you close the browser.
 
 **Open source**
 
-LinkRelay is free and open source, under the GNU General Public License v3. Source code, issues and translations:
+LinkRelay is free and open source, under the MIT License. Source code, issues and translations:
 https://github.com/Eureky-Labs/LinkRelay
 
 Made by Eureky Labs: https://eurekylabs.com
@@ -206,7 +206,7 @@ First release. Route link clicks from one tab, or from a whole window, to anothe
 Sent to Mozilla's reviewers as **Notes for Reviewers** (AMO limit: 3,000 characters, line breaks counted as two).
 
 ```
-LinkRelay 1.0.2 by Eureky Labs. Source: https://github.com/Eureky-Labs/LinkRelay (GPL-3.0-only).
+LinkRelay 1.0.2 by Eureky Labs. Source: https://github.com/Eureky-Labs/LinkRelay (MIT License).
 
 SOURCE CODE
 No bundler, minifier, transpiler or generated JavaScript: the .js files in the package are the repository files as written. Only manifest.json is derived, by linkrelay/tools/firefox-manifest.mjs (event-page background, gecko ID, strict_min_version, data_collection_permissions, menus as a required permission). Build: "cd linkrelay && npm run package" (it only zips files). web-ext lint: no errors; one warning about Firefox for Android, which isn't supported (no windows API).

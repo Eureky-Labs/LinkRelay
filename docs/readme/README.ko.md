@@ -18,7 +18,7 @@
   <a href="https://chromewebstore.google.com/detail/kflaicgnamhmgffflgcaepgmfcibkadj"><img src="https://img.shields.io/chrome-web-store/v/kflaicgnamhmgffflgcaepgmfcibkadj?label=Chrome%20Web%20Store&color=2f6fed" alt="Chrome Web Store"></a>
   <a href="https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli"><img src="https://img.shields.io/badge/dynamic/json?label=Edge%20Add-ons&prefix=v&query=%24.version&color=2f6fed&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Fhpdndacppbgpnhfgedpnjpehmbmjjhli" alt="Microsoft Edge Add-ons"></a>
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="라이선스: GPL-3.0-only"></a>
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="라이선스: MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome 및 Edge 116 이상">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12개 인터페이스 언어">
@@ -142,9 +142,9 @@ docs/store/           스토어 등록 정보, 권한 사유, 개인정보 관�
 
 Copyright (C) 2026 Eureky Labs
 
-LinkRelay는 자유 소프트웨어예요. 자유 소프트웨어 재단이 공표한 GNU General Public License 버전 3(GPL-3.0-only)의 조건에 따라 재배포하거나 수정할 수 있어요. 유용하게 쓰이길 바라며 배포하지만, 상품성이나 특정 목적에 대한 적합성에 대한 묵시적 보증을 포함해 어떠한 보증도 하지 않아요. 자세한 내용은 [LICENSE](../../LICENSE)를 참고하세요. 이 단락은 라이선스를 한국어로 풀어 쓴 설명이고, 공식 효력이 있는 것은 LICENSE 파일의 영어 원문이에요.
+LinkRelay는 MIT License로 공개된 오픈 소스예요. 모든 사본에 저작권 표시와 라이선스 문구를 포함하기만 하면 상업적 용도를 포함해 자유롭게 사용, 복제, 수정, 배포할 수 있어요. 어떠한 보증도 없이 "있는 그대로" 제공돼요. 자세한 내용은 [LICENSE](../../LICENSE)를 참고하세요. 이 단락은 라이선스를 한국어로 풀어 쓴 설명이고, 공식 효력이 있는 것은 LICENSE 파일의 영어 원문이에요.
 
-Eureky Labs 이름과 로고는 Eureky Labs의 상표이며 GPL 적용 대상이 아니에요. 자세한 내용은 [TRADEMARKS.md](../../TRADEMARKS.md)를 참고하세요.
+Eureky Labs 이름과 로고는 Eureky Labs의 상표이며 MIT License 적용 대상이 아니에요. 자세한 내용은 [TRADEMARKS.md](../../TRADEMARKS.md)를 참고하세요.
 
 서드파티 자료:
 

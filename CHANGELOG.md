@@ -2,6 +2,12 @@
 
 Notable changes to LinkRelay, newest first. Each version has a [GitHub release](https://github.com/Eureky-Labs/LinkRelay/releases) with both packages and their SHA-256 checksums.
 
+## Unreleased
+
+### Changed
+
+- LinkRelay is now under the MIT License. Versions 1.0.0 to 1.0.2 were released under GPL-3.0-only. The Eureky Labs name and logo are still not covered by the license (see [TRADEMARKS.md](TRADEMARKS.md)).
+
 ## [1.0.2] – 2026-12-21
 
 ### Fixed

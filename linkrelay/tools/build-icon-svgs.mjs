@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: MIT
 /*
  * Writes the icon SVG masters (development only, no dependencies):
  *   icons/colors/<color>/{tile,tile-32,tile-16,clear,clear-32,clear-16}.svg
