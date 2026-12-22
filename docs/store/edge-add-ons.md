@@ -1,6 +1,6 @@
 # Microsoft Edge Add-ons listing: LinkRelay
 
-> Last updated: 2026-12-21 (1.0.1 live, 1.0.3 in review)
+> Last updated: 2026-12-21 (1.0.3 live)
 
 What LinkRelay tells the Microsoft Edge Add-ons store (Partner Center): the listing, the privacy answers and the certification notes, kept here so anyone can check them against the code. It is the Edge counterpart of [chrome-web-store.md](chrome-web-store.md); most text is shared with it.
 
@@ -81,9 +81,9 @@ Contact: contact@eurekylabs.com
 
 | Version | Date | Status |
 |---|---|---|
-| 1.0.3 | 2026-12-21 | Submitted 2026-12-21; the description's license sentence switched to MIT in all 12 languages. License: MIT (was GPL-3.0-only). Includes the 1.0.2 icon fix: 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). |
+| 1.0.3 | 2026-12-21 | Submitted 2026-12-21; live the same day (store API reports 1.0.3, updated 2026-12-21 21:40). The description's license sentence switched to MIT in all 12 languages. License: MIT (was GPL-3.0-only). Includes the 1.0.2 icon fix: 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). |
 | 1.0.2 | 2026-12-21 | GitHub release only; never submitted (superseded by 1.0.3). 16px toolbar icon: the 32px drawing scaled down, in all six colours and both styles, so the arrow no longer breaks into fragments on screens without high-DPI scaling (such as 1920×1080). |
-| 1.0.1 | 2026-12-07 | Submitted 2026-12-07; live (checked 2026-12-21): https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli |
+| 1.0.1 | 2026-12-07 | Submitted 2026-12-07; live until 1.0.3 replaced it on 2026-12-21: https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli |
 
 ## Rejection history
 
