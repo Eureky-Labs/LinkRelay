@@ -1,6 +1,6 @@
 # Chrome Web Store listing: LinkRelay
 
-> Last updated: 2026-12-21 (1.0.1 live, 1.0.3 in review)
+> Last updated: 2026-12-22 (1.0.3 live; the simplified description below is not in the store yet)
 
 What LinkRelay tells the Chrome Web Store: the listing text, the permission justifications and the privacy answers, kept here so anyone can check them against the code. The store strips Markdown from descriptions, so the text inside the code blocks is plain text.
 
