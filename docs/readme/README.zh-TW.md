@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  在一個瀏覽器視窗裡點連結，連結會開在你指定的視窗。<br>
+  在一個瀏覽器視窗裡點連結，連結會開在你指定的視窗，在另一台螢幕上也可以。<br>
   你點擊的那個頁面則維持原樣。
 </p>
 
@@ -20,6 +20,7 @@
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="授權條款：MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="支援 Chrome 與 Edge 116 以上版本">
+  <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140+">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 種介面語言">
 </p>
@@ -45,7 +46,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay 實際操作：在「Window 1」中，LinkRelay 面板設為把連結傳送到「Window 2」；在「Window 1」點擊「How tide tables are made」，該連結會在「Window 2」開成新分頁，而「Window 1」維持原樣。">
 </p>
 
-把搜尋結果、閱讀清單或技術文件留在一個視窗，所有連結都在另一個視窗閱讀：可以是第二個螢幕、筆記旁邊，或是你正在工作的視窗。LinkRelay 是適用於 Chrome 與 Microsoft Edge 的擴充功能。它完全在你的瀏覽器內執行：不需要帳號、沒有分析追蹤，也不會自行發出任何網路請求。
+把搜尋結果、閱讀清單或技術文件留在一個視窗，所有連結都在另一個視窗閱讀：可以是第二個螢幕、筆記旁邊，或是你正在工作的視窗。LinkRelay 是適用於 Chrome、Microsoft Edge 與 Firefox 的擴充功能。它完全在你的瀏覽器內執行：不需要帳號、沒有分析追蹤，也不會自行發出任何網路請求。
 
 ## 安裝
 
@@ -57,12 +58,15 @@
 
 **Firefox 附加元件：** [將 LinkRelay 新增至 Firefox](https://addons.mozilla.org/firefox/addon/linkrelay/)。
 
-**從原始碼安裝**（Chrome 或 Edge 116 以上）：
+<details>
+<summary>從原始碼安裝（Chrome 或 Edge 116 以上）</summary>
 
 1. 下載這個儲存庫（Code → Download ZIP）並解壓縮，或用 `git clone` 複製下來。
 2. 開啟 `chrome://extensions`（Edge 則是 `edge://extensions`），並開啟**開發人員模式**。
 3. 按一下**載入未封裝項目**，選擇 `linkrelay` 資料夾（裡面有 `manifest.json` 的那個）。
 4. 在工具列的拼圖圖示選單中，把 LinkRelay 釘選起來。
+
+</details>
 
 ## 使用方式
 
@@ -80,15 +84,12 @@
 - **單一分頁或整個視窗。** 可以只轉送這個分頁的連結，也可以轉送視窗內所有分頁的連結，包含之後在你已允許的網站上開啟的分頁。
 - **新分頁或重複使用同一個分頁。** 每個連結都開一個新分頁，或是固定用另一個視窗中的同一個分頁開啟。其他分頁完全不會被動到。
 - **留在原地。** 可以選擇是否切換到新分頁，以及是否把那個視窗帶到最前面。
-- **可命名的視窗**，讓「視窗 2」變成「研究」。
-- 一鍵**全部暫停**，需要讓連結暫時照常開啟時很方便。
-- **網站清單。** 允許或封鎖特定網站，或只轉送你列入清單的網站的連結。
-- **一般的點擊維持原樣。** Ctrl 點擊、Cmd 點擊、滑鼠中鍵、右鍵和下載連結都照常運作。
 - **一律在另一個視窗開啟部分連結。** 把 `google.com/maps` 之類的網站加入清單，指向它們的連結在任何頁面上都會在另一個視窗開啟，不必先設定轉送。也可以列出所有連結都要轉到那裡的網站。
 - **Alt+Shift+點擊**（Mac 上為 ⌥⇧+點擊）可在另一個視窗開啟單一連結。
-- **選用的右鍵選單：**「在轉送的視窗中開啟連結」。
-- **12 種語言：** English、Bahasa Indonesia、Deutsch、Español、Français、Italiano、Português (Brasil)、Русский、日本語、한국어、简体中文、繁體中文。介面會跟隨瀏覽器的語言，也可以在「設定」中自行選擇。
-- **淺色與深色模式**，以及六種工具列圖示顏色。
+- **網站清單。** 允許或封鎖特定網站，或只轉送你列入清單的網站的連結。
+- 一鍵**全部暫停**，需要讓連結暫時照常開啟時很方便。
+
+其他功能和已知限制，請參閱[詳細使用說明](../../linkrelay/README.md)（英文）。
 
 ## 隱私與權限
 

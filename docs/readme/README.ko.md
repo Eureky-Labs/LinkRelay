@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  브라우저 창 하나에서 링크를 클릭하면, 고른 창에서 열려요.<br>
+  브라우저 창 하나에서 링크를 클릭하면, 고른 창에서 열려요. 다른 모니터에 있는 창도 돼요.<br>
   클릭한 페이지는 그대로 남아 있어요.
 </p>
 
@@ -20,6 +20,7 @@
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="라이선스: MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome 및 Edge 116 이상">
+  <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140+">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12개 인터페이스 언어">
 </p>
@@ -45,7 +46,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay 동작 모습: “Window 1”에서 LinkRelay 패널이 링크를 “Window 2”로 보내도록 설정되어 있고, “Window 1”에서 “How tide tables are made”를 클릭하면 “Window 2”에 새 탭으로 열리며 “Window 1”은 그대로 남아 있어요.">
 </p>
 
-검색 결과, 읽을 거리 목록, 문서는 한 창에 두고 링크는 모두 다른 창에서 읽어 보세요. 두 번째 모니터나 메모 옆, 또는 지금 작업 중인 창 어디든 괜찮아요. LinkRelay는 Chrome과 Microsoft Edge용 확장 프로그램이에요. 모든 것이 브라우저 안에서만 동작하고, 계정도 분석도 없으며, 자체적으로 네트워크 요청을 보내지도 않아요.
+검색 결과, 읽을 거리 목록, 문서는 한 창에 두고 링크는 모두 다른 창에서 읽어 보세요. 두 번째 모니터나 메모 옆, 또는 지금 작업 중인 창 어디든 괜찮아요. LinkRelay는 Chrome, Microsoft Edge, Firefox용 확장 프로그램이에요. 모든 것이 브라우저 안에서만 동작하고, 계정도 분석도 없으며, 자체적으로 네트워크 요청을 보내지도 않아요.
 
 ## 설치
 
@@ -57,12 +58,15 @@ Chrome의 향상된 보호(Enhanced protection)가 켜져 있으면 설치할 �
 
 **Firefox 부가 기능:** [Firefox에 LinkRelay 추가](https://addons.mozilla.org/firefox/addon/linkrelay/).
 
-**소스에서 설치**(Chrome 또는 Edge 116 이상):
+<details>
+<summary>소스에서 설치(Chrome 또는 Edge 116 이상)</summary>
 
 1. 이 저장소를 내려받아(Code → Download ZIP) 압축을 풀거나, `git clone`으로 가져오세요.
 2. `chrome://extensions`(Edge는 `edge://extensions`)를 열고 **개발자 모드**를 켜세요.
 3. **압축해제된 확장 프로그램을 로드합니다**를 클릭하고 `linkrelay` 폴더(`manifest.json`이 들어 있는 폴더)를 선택하세요.
 4. 도구 모음의 퍼즐 아이콘 메뉴에서 LinkRelay를 고정하세요.
+
+</details>
 
 ## 사용 방법
 
@@ -80,15 +84,12 @@ Chrome의 향상된 보호(Enhanced protection)가 켜져 있으면 설치할 �
 - **탭 하나 또는 창 전체.** 이 탭의 링크만 보내거나, 창에 있는 모든 탭의 링크를 보낼 수 있어요. 허용한 사이트라면 나중에 연 탭도 포함돼요.
 - **새 탭 또는 탭 하나 재사용.** 링크마다 새 탭으로 열거나, 다른 창의 탭 하나를 계속 사용할 수 있어요. 다른 탭은 건드리지 않아요.
 - **지금 있던 곳에 그대로.** 새 탭으로 이동할지, 그 창을 맨 앞으로 가져올지 선택할 수 있어요.
-- **창 이름 지정.** “창 2”를 “리서치”로 바꿀 수 있어요.
-- 한 번의 클릭으로 **모두 일시중지**. 잠시 링크를 평소처럼 열고 싶을 때 써요.
-- **사이트 목록.** 특정 사이트를 허용하거나 차단할 수 있고, 목록에 넣은 사이트에서만 링크를 보내게 할 수도 있어요.
-- **평소 클릭은 그대로.** Ctrl 클릭, Cmd 클릭, 가운데 클릭, 오른쪽 클릭, 다운로드 링크는 평소처럼 동작해요.
 - **일부 링크는 항상 다른 창에서 열기.** `google.com/maps` 같은 사이트를 목록에 넣으면, 경로를 시작하지 않아도 어느 페이지에서든 그 사이트로 가는 링크가 다른 창에서 열려요. 또는 모든 링크를 그쪽으로 보낼 사이트를 목록에 넣을 수도 있어요.
 - **Alt+Shift+클릭**(Mac에서는 ⌥⇧+클릭)하면 링크 하나를 다른 창에서 열어요.
-- **오른쪽 클릭 메뉴(선택):** “경로의 창에서 링크 열기”.
-- **12개 언어:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. 인터페이스는 브라우저 언어를 따르며, 설정에서 직접 고를 수도 있어요.
-- **라이트 모드와 다크 모드**, 그리고 여섯 가지 도구 모음 아이콘 색상.
+- **사이트 목록.** 특정 사이트를 허용하거나 차단할 수 있고, 목록에 넣은 사이트에서만 링크를 보내게 할 수도 있어요.
+- 한 번의 클릭으로 **모두 일시중지**. 잠시 링크를 평소처럼 열고 싶을 때 써요.
+
+다른 기능과 알려진 제한 사항은 [자세한 가이드](../../linkrelay/README.md)(영어)에 있어요.
 
 ## 개인정보 보호와 권한
 

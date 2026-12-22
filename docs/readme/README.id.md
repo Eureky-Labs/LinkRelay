@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Klik tautan di satu jendela browser. Tautan itu terbuka di jendela yang Anda pilih.<br>
+  Klik tautan di satu jendela browser. Tautan itu terbuka di jendela yang Anda pilih, bahkan di monitor lain.<br>
   Halaman yang Anda klik tetap di tempatnya.
 </p>
 
@@ -20,6 +20,7 @@
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Lisensi: MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome dan Edge versi 116 atau lebih baru">
+  <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140+">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 bahasa antarmuka">
 </p>
@@ -45,7 +46,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay beraksi: di “Window 1”, panel LinkRelay diatur untuk mengirim tautan ke “Window 2”; saat “How tide tables are made” diklik di “Window 1”, halamannya terbuka sebagai tab baru di “Window 2” sementara “Window 1” tidak berubah.">
 </p>
 
-Simpan hasil pencarian, daftar bacaan, atau dokumentasi di satu jendela dan baca setiap tautannya di jendela lain: di monitor kedua, di samping catatan Anda, atau di jendela tempat Anda sedang bekerja. LinkRelay adalah ekstensi untuk Chrome dan Microsoft Edge. Ekstensi ini berjalan sepenuhnya di browser Anda: tanpa akun, tanpa analitik, dan tanpa permintaan jaringan sendiri.
+Simpan hasil pencarian, daftar bacaan, atau dokumentasi di satu jendela dan baca setiap tautannya di jendela lain: di monitor kedua, di samping catatan Anda, atau di jendela tempat Anda sedang bekerja. LinkRelay adalah ekstensi untuk Chrome, Microsoft Edge dan Firefox. Ekstensi ini berjalan sepenuhnya di browser Anda: tanpa akun, tanpa analitik, dan tanpa permintaan jaringan sendiri.
 
 ## Instalasi
 
@@ -57,12 +58,15 @@ Jika perlindungan yang ditingkatkan (Enhanced protection) di Chrome aktif, saat 
 
 **Add-on Firefox:** [Tambahkan LinkRelay ke Firefox](https://addons.mozilla.org/firefox/addon/linkrelay/).
 
-**Dari kode sumber** (Chrome atau Edge 116+):
+<details>
+<summary>Dari kode sumber (Chrome atau Edge 116+)</summary>
 
 1. Unduh repositori ini (Code → Download ZIP) lalu ekstrak, atau gunakan `git clone`.
 2. Buka `chrome://extensions` (atau `edge://extensions`) dan aktifkan **Mode developer**.
 3. Klik **Muat yang belum dibuka** lalu pilih folder `linkrelay` (folder yang berisi `manifest.json`).
 4. Sematkan LinkRelay dari menu ikon kepingan puzzle di toolbar.
+
+</details>
 
 ## Cara memakai
 
@@ -80,15 +84,12 @@ Jika perlindungan yang ditingkatkan (Enhanced protection) di Chrome aktif, saat 
 - **Satu tab atau seluruh jendela.** Kirim tautan hanya dari tab ini, atau dari semua tab di jendela, termasuk tab yang Anda buka nanti di situs yang sudah Anda izinkan.
 - **Tab baru atau satu tab yang dipakai ulang.** Buka setiap tautan di tab baru, atau terus pakai satu tab di jendela lain. Tab lain tidak pernah disentuh.
 - **Tetap di tempat Anda.** Pilih apakah akan berpindah ke tab baru dan apakah jendela itu dibawa ke depan.
-- **Nama jendela**, sehingga “Jendela 2” bisa diganti menjadi “Riset”.
-- **Jeda semua** dengan satu klik saat tautan perlu terbuka seperti biasa untuk sementara.
-- **Daftar situs.** Izinkan atau blokir situs tertentu, atau kirim tautan hanya dari situs yang ada di daftar Anda.
-- **Klik biasa tetap biasa.** Ctrl-klik, Cmd-klik, klik tengah, klik kanan, dan tautan unduhan berfungsi seperti biasa.
 - **Selalu buka tautan tertentu di jendela lain.** Daftarkan situs seperti `google.com/maps`, dan tautan ke situs itu terbuka di jendela lain dari halaman mana pun, tanpa memulai rute. Atau daftarkan situs yang semua tautannya harus dibuka di sana.
 - **Alt+Shift+klik** (⌥⇧-klik di Mac) membuka satu tautan di jendela lain.
-- **Menu klik kanan opsional:** “Buka tautan di jendela rute”.
-- **12 bahasa:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. Antarmuka mengikuti bahasa browser Anda, atau pilih sendiri di Setelan.
-- **Mode terang dan gelap**, serta enam warna ikon toolbar.
+- **Daftar situs.** Izinkan atau blokir situs tertentu, atau kirim tautan hanya dari situs yang ada di daftar Anda.
+- **Jeda semua** dengan satu klik saat tautan perlu terbuka seperti biasa untuk sementara.
+
+Selengkapnya, termasuk batasan yang diketahui, ada di [panduan lengkap](../../linkrelay/README.md) (bahasa Inggris).
 
 ## Privasi dan izin
 

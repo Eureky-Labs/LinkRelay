@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  ブラウザのあるウィンドウでリンクをクリックすると、選んだウィンドウで開きます。<br>
+  ブラウザのあるウィンドウでリンクをクリックすると、選んだウィンドウで開きます。別のモニターでもかまいません。<br>
   クリックしたページは、そのまま残ります。
 </p>
 
@@ -20,6 +20,7 @@
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="ライセンス: MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome と Edge 116 以降に対応">
+  <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140+">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 のインターフェース言語">
 </p>
@@ -45,7 +46,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay の動作例: 「Window 1」で LinkRelay のパネルをリンクの転送先「Window 2」に設定し、「Window 1」で「How tide tables are made」をクリックすると、「Window 2」に新しいタブとして開き、「Window 1」はそのまま残ります。">
 </p>
 
-検索結果、読み物リスト、ドキュメントを片方のウィンドウに置いておき、リンクはすべてもう片方のウィンドウで読めます。2台目のモニター、メモの横、いま作業しているウィンドウなど、場所は自由です。LinkRelay は Chrome と Microsoft Edge 用の拡張機能です。すべてブラウザ内で動作し、アカウントも解析も不要で、拡張機能自身がネットワークリクエストを送ることもありません。
+検索結果、読み物リスト、ドキュメントを片方のウィンドウに置いておき、リンクはすべてもう片方のウィンドウで読めます。2台目のモニター、メモの横、いま作業しているウィンドウなど、場所は自由です。LinkRelay は Chrome、Microsoft Edge、Firefox 用の拡張機能です。すべてブラウザ内で動作し、アカウントも解析も不要で、拡張機能自身がネットワークリクエストを送ることもありません。
 
 ## インストール
 
@@ -57,12 +58,15 @@ Chrome の保護強化機能（Enhanced protection）がオンの場合、イン
 
 **Firefox アドオン:** [LinkRelay を Firefox に追加](https://addons.mozilla.org/firefox/addon/linkrelay/)。
 
-**ソースから**（Chrome または Edge 116 以降）:
+<details>
+<summary>ソースから（Chrome または Edge 116 以降）</summary>
 
 1. このリポジトリをダウンロード（Code → Download ZIP）して展開するか、`git clone` で取得します。
 2. `chrome://extensions`（Edge では `edge://extensions`）を開き、**デベロッパー モード**をオンにします。
 3. **パッケージ化されていない拡張機能を読み込む**をクリックし、`linkrelay` フォルダ（`manifest.json` が入っているフォルダ）を選びます。
 4. ツールバーのパズルのピースのメニューから、LinkRelay をピン留めします。
+
+</details>
 
 ## 使い方
 
@@ -80,15 +84,12 @@ Chrome の保護強化機能（Enhanced protection）がオンの場合、イン
 - **1つのタブ、またはウィンドウ全体。** このタブだけ、またはウィンドウ内のすべてのタブからリンクを転送できます。許可したサイトであれば、あとから開いたタブも対象です。
 - **新しいタブ、または1つのタブを使い回し。** リンクごとに新しいタブで開くか、もう片方のウィンドウの1つのタブを使い回します。ほかのタブには触れません。
 - **いまの場所のまま。** 新しいタブに切り替えるかどうか、そのウィンドウを前面に表示するかどうかを選べます。
-- **ウィンドウに名前を付けられます。** 「ウィンドウ 2」を「調査」にできます。
-- **すべて一時停止**をワンクリックで。しばらくリンクを通常どおり開きたいときに使えます。
-- **サイトの一覧。** 特定のサイトを許可またはブロックしたり、一覧に載せたサイトからだけリンクを転送したりできます。
-- **通常のクリックはそのまま。** Ctrl クリック、Cmd クリック、中クリック、右クリック、ダウンロードリンクはいつもどおり動きます。
 - **一部のリンクを常にもう一方のウィンドウで開けます。** `google.com/maps` のようなサイトを一覧に入れると、転送を開始しなくても、どのページからでもそのサイトへのリンクがもう一方のウィンドウで開きます。すべてのリンクをそちらで開きたいサイトを登録することもできます。
 - **Alt+Shift+クリック**（Mac では ⌥⇧+クリック）で、1 つのリンクだけをもう一方のウィンドウで開けます。
-- **右クリックメニュー（任意）:** 「転送先のウィンドウでリンクを開く」。
-- **12 言語:** English、Bahasa Indonesia、Deutsch、Español、Français、Italiano、Português (Brasil)、Русский、日本語、한국어、简体中文、繁體中文。表示言語はブラウザの言語に合わせて切り替わり、「設定」で選ぶこともできます。
-- **ライトモードとダークモード**、6色のツールバーアイコン。
+- **サイトの一覧。** 特定のサイトを許可またはブロックしたり、一覧に載せたサイトからだけリンクを転送したりできます。
+- **すべて一時停止**をワンクリックで。しばらくリンクを通常どおり開きたいときに使えます。
+
+そのほかの機能や既知の制限は、[詳しいガイド](../../linkrelay/README.md)（英語）をご覧ください。
 
 ## プライバシーと権限
 

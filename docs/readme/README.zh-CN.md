@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  在一个浏览器窗口里点击链接，链接会在你指定的窗口中打开。<br>
+  在一个浏览器窗口里点击链接，链接会在你指定的窗口中打开，在另一台显示器上也可以。<br>
   你点击的那个页面则保持原样。
 </p>
 
@@ -20,6 +20,7 @@
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="许可证：MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="支持 Chrome 和 Edge 116 及以上版本">
+  <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140+">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 种界面语言">
 </p>
@@ -45,7 +46,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay 实际效果：在“Window 1”中，LinkRelay 面板设置为把链接发送到“Window 2”；在“Window 1”中点击“How tide tables are made”，该链接会在“Window 2”中以新标签页打开，而“Window 1”保持原样。">
 </p>
 
-把搜索结果、阅读列表或文档放在一个窗口里，所有链接都在另一个窗口中阅读：可以是第二块显示器、笔记旁边，或者你正在工作的窗口。LinkRelay 是适用于 Chrome 和 Microsoft Edge 的扩展程序。它完全在你的浏览器内运行：无需账号，没有统计分析，也不会自行发出任何网络请求。
+把搜索结果、阅读列表或文档放在一个窗口里，所有链接都在另一个窗口中阅读：可以是第二块显示器、笔记旁边，或者你正在工作的窗口。LinkRelay 是适用于 Chrome、Microsoft Edge 和 Firefox 的扩展程序。它完全在你的浏览器内运行：无需账号，没有统计分析，也不会自行发出任何网络请求。
 
 ## 安装
 
@@ -57,12 +58,15 @@
 
 **Firefox 附加组件：** [将 LinkRelay 添加到 Firefox](https://addons.mozilla.org/firefox/addon/linkrelay/)。
 
-**从源码安装**（Chrome 或 Edge 116 及以上）：
+<details>
+<summary>从源码安装（Chrome 或 Edge 116 及以上）</summary>
 
 1. 下载本仓库（Code → Download ZIP）并解压，或者用 `git clone` 克隆下来。
 2. 打开 `chrome://extensions`（Edge 中是 `edge://extensions`），并打开**开发者模式**。
 3. 点击**加载已解压的扩展程序**，选择 `linkrelay` 文件夹（包含 `manifest.json` 的那个）。
 4. 在工具栏的拼图图标菜单中，把 LinkRelay 固定下来。
+
+</details>
 
 ## 使用方法
 
@@ -80,15 +84,12 @@
 - **单个标签页或整个窗口。** 可以只转发此标签页的链接，也可以转发窗口内所有标签页的链接，包括之后在你已允许的网站上打开的标签页。
 - **新标签页或重复使用同一个标签页。** 每个链接都打开一个新标签页，或者始终用另一个窗口中的同一个标签页打开。其他标签页完全不会被动到。
 - **留在原地。** 可以选择是否切换到新标签页，以及是否把那个窗口置于最前。
-- **可命名的窗口**，让“窗口 2”变成“调研”。
-- 一键**全部暂停**，需要让链接暂时正常打开时很方便。
-- **网站列表。** 允许或屏蔽特定网站，或者只转发你列入列表的网站的链接。
-- **普通点击保持不变。** Ctrl 点击、Cmd 点击、鼠标中键、右键和下载链接都照常工作。
 - **始终在另一个窗口中打开部分链接。** 把 `google.com/maps` 之类的网站加入列表，指向它们的链接就会在任何页面上都在另一个窗口中打开，无需先设置转发规则。也可以列出所有链接都要转到那里的网站。
 - **Alt+Shift+点击**（Mac 上为 ⌥⇧+点击）可在另一个窗口中打开单个链接。
-- **可选的右键菜单：**“在转发的窗口中打开链接”。
-- **12 种语言：** English、Bahasa Indonesia、Deutsch、Español、Français、Italiano、Português (Brasil)、Русский、日本語、한국어、简体中文、繁體中文。界面会跟随浏览器的语言，也可以在“设置”中自行选择。
-- **浅色和深色模式**，以及六种工具栏图标颜色。
+- **网站列表。** 允许或屏蔽特定网站，或者只转发你列入列表的网站的链接。
+- 一键**全部暂停**，需要让链接暂时正常打开时很方便。
+
+其他功能和已知限制，请参阅[详细使用说明](../../linkrelay/README.md)（英文）。
 
 ## 隐私与权限
 

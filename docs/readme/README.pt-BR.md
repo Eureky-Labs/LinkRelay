@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Clique em um link em uma janela do navegador. Ele abre na janela que você escolher.<br>
+  Clique em um link em uma janela do navegador. Ele abre na janela que você escolher, até em outro monitor.<br>
   A página em que você clicou continua onde está.
 </p>
 
@@ -20,6 +20,7 @@
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licença: MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome e Edge 116 ou mais recente">
+  <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140+">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 idiomas de interface">
 </p>
@@ -45,7 +46,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay em ação: na “Window 1”, o painel do LinkRelay está configurado para enviar links para a “Window 2”; ao clicar em “How tide tables are made” na “Window 1”, o link abre como uma nova guia na “Window 2”, e a “Window 1” continua como estava.">
 </p>
 
-Deixe resultados de busca, uma lista de leitura ou a documentação em uma janela e leia cada link em outra: em um segundo monitor, ao lado das suas anotações ou na janela em que você já está trabalhando. O LinkRelay é uma extensão para Chrome e Microsoft Edge. Ele roda inteiramente no seu navegador: sem conta, sem análise de uso e sem nenhuma requisição de rede própria.
+Deixe resultados de busca, uma lista de leitura ou a documentação em uma janela e leia cada link em outra: em um segundo monitor, ao lado das suas anotações ou na janela em que você já está trabalhando. O LinkRelay é uma extensão para Chrome, Microsoft Edge e Firefox. Ele roda inteiramente no seu navegador: sem conta, sem análise de uso e sem nenhuma requisição de rede própria.
 
 ## Instalação
 
@@ -57,12 +58,15 @@ Se a proteção reforçada (Enhanced protection) do Chrome estiver ativada, a in
 
 **Complementos do Firefox:** [Adicionar o LinkRelay ao Firefox](https://addons.mozilla.org/firefox/addon/linkrelay/).
 
-**A partir do código-fonte** (Chrome ou Edge 116+):
+<details>
+<summary>A partir do código-fonte (Chrome ou Edge 116+)</summary>
 
 1. Baixe este repositório (Code → Download ZIP) e extraia o arquivo, ou use `git clone`.
 2. Abra `chrome://extensions` (ou `edge://extensions`) e ative o **Modo do desenvolvedor**.
 3. Clique em **Carregar sem compactação** e selecione a pasta `linkrelay` (a que contém o `manifest.json`).
 4. Fixe o LinkRelay na barra de ferramentas pelo menu com o ícone de peça de quebra-cabeça.
+
+</details>
 
 ## Como usar
 
@@ -80,15 +84,12 @@ Se a proteção reforçada (Enhanced protection) do Chrome estiver ativada, a in
 - **Uma guia ou a janela inteira.** Envie links só desta guia ou de todas as guias da janela, inclusive as que você abrir depois em sites que você permitiu.
 - **Nova guia ou uma guia reutilizada.** Abra cada link em uma nova guia ou continue reutilizando uma única guia na outra janela. As outras guias nunca são alteradas.
 - **Fique onde está.** Escolha se quer ir para a nova guia e se a janela de destino deve vir para a frente.
-- **Janelas com nome**, para que “Janela 2” possa virar “Pesquisa”.
-- **Pausar tudo** com um clique quando os links devem abrir normalmente por um tempo.
-- **Listas de sites.** Permita ou bloqueie sites específicos, ou envie links apenas dos sites que estão na sua lista.
-- **Cliques normais continuam normais.** Ctrl+clique, Cmd+clique, clique com o botão do meio, clique com o botão direito e links de download funcionam como sempre.
 - **Abra sempre alguns links na outra janela.** Liste sites como `google.com/maps`, e os links para eles abrem na outra janela a partir de qualquer página, sem iniciar uma rota. Ou liste os sites em que todo link deve ir para lá.
 - **Alt+Shift+clique** (⌥⇧+clique no Mac) abre um único link na outra janela.
-- **Menu de clique direito opcional:** “Abrir link na janela da rota”.
-- **12 idiomas:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. A interface segue o idioma do seu navegador, ou você pode escolher um em Configurações.
-- **Modo claro e escuro** e seis cores para o ícone da barra de ferramentas.
+- **Listas de sites.** Permita ou bloqueie sites específicos, ou envie links apenas dos sites que estão na sua lista.
+- **Pausar tudo** com um clique quando os links devem abrir normalmente por um tempo.
+
+Há mais detalhes, incluindo as limitações conhecidas, no [guia completo](../../linkrelay/README.md) (em inglês).
 
 ## Privacidade e permissões
 

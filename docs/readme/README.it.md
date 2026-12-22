@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Fai clic su un link in una finestra del browser. Si apre nella finestra che scegli.<br>
+  Fai clic su un link in una finestra del browser. Si apre nella finestra che scegli, anche su un altro monitor.<br>
   La pagina su cui hai fatto clic resta dov’è.
 </p>
 
@@ -20,6 +20,7 @@
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licenza: MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome ed Edge 116 o successivi">
+  <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140+">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 lingue dell’interfaccia">
 </p>
@@ -45,7 +46,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay in azione: in “Window 1” il pannello di LinkRelay è impostato per inviare i link a “Window 2”; facendo clic su “How tide tables are made” in “Window 1”, la pagina si apre come nuova scheda in “Window 2” mentre “Window 1” resta com’è.">
 </p>
 
-Tieni i risultati di ricerca, una lista di lettura o la documentazione in una finestra e leggi ogni link in un’altra: su un secondo monitor, accanto ai tuoi appunti o nella finestra in cui stai già lavorando. LinkRelay è un’estensione per Chrome e Microsoft Edge. Funziona interamente nel tuo browser: nessun account, nessuna analisi e nessuna richiesta di rete propria.
+Tieni i risultati di ricerca, una lista di lettura o la documentazione in una finestra e leggi ogni link in un’altra: su un secondo monitor, accanto ai tuoi appunti o nella finestra in cui stai già lavorando. LinkRelay è un’estensione per Chrome, Microsoft Edge e Firefox. Funziona interamente nel tuo browser: nessun account, nessuna analisi e nessuna richiesta di rete propria.
 
 ## Installazione
 
@@ -57,12 +58,15 @@ Se in Chrome è attiva la protezione avanzata (Enhanced protection), durante l�
 
 **Componenti aggiuntivi di Firefox:** [Aggiungi LinkRelay a Firefox](https://addons.mozilla.org/firefox/addon/linkrelay/).
 
-**Dal codice sorgente** (Chrome o Edge 116 o successivi):
+<details>
+<summary>Dal codice sorgente (Chrome o Edge 116 o successivi)</summary>
 
 1. Scarica questo repository (Code → Download ZIP) e decomprimilo, oppure clonalo con `git clone`.
 2. Apri `chrome://extensions` (o `edge://extensions`) e attiva la **Modalità sviluppatore**.
 3. Fai clic su **Carica estensione non pacchettizzata** e seleziona la cartella `linkrelay` (quella con `manifest.json`).
 4. Blocca LinkRelay dal menu a forma di tessera di puzzle nella barra degli strumenti.
+
+</details>
 
 ## Come si usa
 
@@ -80,15 +84,12 @@ Se in Chrome è attiva la protezione avanzata (Enhanced protection), durante l�
 - **Una scheda o un’intera finestra.** Invia i link solo da questa scheda oppure da tutte le schede della finestra, comprese quelle che aprirai più tardi su siti consentiti.
 - **Nuova scheda o una sola scheda riutilizzata.** Apri ogni link in una nuova scheda, oppure riutilizza sempre la stessa scheda dell’altra finestra. Le altre schede non vengono mai toccate.
 - **Resta dove sei.** Scegli se passare alla nuova scheda e se portare quella finestra in primo piano.
-- **Finestre con un nome:** “Finestra 2” può diventare “Ricerca”.
-- **Pausa totale** con un clic, quando per un po’ i link devono aprirsi normalmente.
-- **Elenchi di siti.** Consenti o blocca siti specifici, oppure invia i link solo dai siti che hai inserito nell’elenco.
-- **I clic normali restano normali.** Ctrl+clic, Cmd+clic, clic con la rotellina, clic destro e link di download funzionano come sempre.
 - **Apri sempre alcuni link nell’altra finestra.** Inserisci nell’elenco siti come `google.com/maps` e i link che vi puntano si aprono nell’altra finestra da qualsiasi pagina, senza avviare un percorso. Oppure elenca i siti in cui ogni link deve andare lì.
 - **Alt+Shift+clic** (⌥⇧+clic su Mac) apre un singolo link nell’altra finestra.
-- **Menu contestuale facoltativo:** “Apri il link nella finestra del percorso”.
-- **12 lingue:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. L’interfaccia segue la lingua del browser, oppure ne scegli una nelle Impostazioni.
-- **Tema chiaro e scuro**, e sei colori per l’icona nella barra degli strumenti.
+- **Elenchi di siti.** Consenti o blocca siti specifici, oppure invia i link solo dai siti che hai inserito nell’elenco.
+- **Pausa totale** con un clic, quando per un po’ i link devono aprirsi normalmente.
+
+Altri dettagli, compresi i limiti noti, sono nella [guida completa](../../linkrelay/README.md) (in inglese).
 
 ## Privacy e autorizzazioni
 

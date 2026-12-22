@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Cliquez sur un lien dans une fenêtre du navigateur. Il s’ouvre dans la fenêtre que vous choisissez.<br>
+  Cliquez sur un lien dans une fenêtre du navigateur. Il s’ouvre dans la fenêtre que vous choisissez, même sur un autre écran.<br>
   La page sur laquelle vous avez cliqué reste en place.
 </p>
 
@@ -20,6 +20,7 @@
   <a href="https://addons.mozilla.org/firefox/addon/linkrelay/"><img src="https://img.shields.io/amo/v/linkrelay?label=Firefox%20Add-ons&color=2f6fed" alt="Firefox Add-ons"></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licence : MIT"></a>
   <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge-116%2B-2f6fed" alt="Chrome et Edge 116 ou version ultérieure">
+  <img src="https://img.shields.io/badge/Firefox-140%2B-2f6fed" alt="Firefox 140+">
   <img src="https://img.shields.io/badge/Manifest-V3-2f6fed" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-12-2f6fed" alt="12 langues d’interface">
 </p>
@@ -45,7 +46,7 @@
   <img src="../../docs/media/lr-demo.gif" width="720" alt="LinkRelay en action : dans « Window 1 », le panneau LinkRelay est réglé pour envoyer les liens vers « Window 2 ». Un clic sur « How tide tables are made » dans « Window 1 » ouvre la page dans un nouvel onglet de « Window 2 », tandis que « Window 1 » ne bouge pas.">
 </p>
 
-Gardez des résultats de recherche, une liste de lecture ou une documentation dans une fenêtre et lisez chaque lien dans une autre : sur un second écran, à côté de vos notes ou dans la fenêtre où vous travaillez déjà. LinkRelay est une extension pour Chrome et Microsoft Edge. Elle fonctionne entièrement dans votre navigateur : aucun compte, aucune analyse et aucune requête réseau propre.
+Gardez des résultats de recherche, une liste de lecture ou une documentation dans une fenêtre et lisez chaque lien dans une autre : sur un second écran, à côté de vos notes ou dans la fenêtre où vous travaillez déjà. LinkRelay est une extension pour Chrome, Microsoft Edge et Firefox. Elle fonctionne entièrement dans votre navigateur : aucun compte, aucune analyse et aucune requête réseau propre.
 
 ## Installation
 
@@ -57,12 +58,15 @@ Si la protection renforcée (Enhanced protection) de Chrome est activée, l’in
 
 **Modules complémentaires Firefox :** [Ajouter LinkRelay à Firefox](https://addons.mozilla.org/firefox/addon/linkrelay/).
 
-**Depuis les sources** (Chrome ou Edge 116 et versions ultérieures) :
+<details>
+<summary>Depuis les sources (Chrome ou Edge 116 et versions ultérieures)</summary>
 
 1. Téléchargez ce dépôt (Code → Download ZIP) et décompressez-le, ou clonez-le avec `git clone`.
 2. Ouvrez `chrome://extensions` (ou `edge://extensions`) et activez le **Mode développeur**.
 3. Cliquez sur **Charger l'extension non empaquetée** et sélectionnez le dossier `linkrelay` (celui qui contient `manifest.json`).
 4. Épinglez LinkRelay depuis le menu en forme de pièce de puzzle de la barre d’outils.
+
+</details>
 
 ## Utilisation
 
@@ -80,15 +84,12 @@ Si la protection renforcée (Enhanced protection) de Chrome est activée, l’in
 - **Un onglet ou toute une fenêtre.** Envoyez les liens de cet onglet seulement, ou de tous les onglets de la fenêtre, y compris ceux que vous ouvrirez plus tard sur des sites autorisés.
 - **Nouvel onglet ou un seul onglet réutilisé.** Ouvrez chaque lien dans un nouvel onglet, ou réutilisez toujours le même onglet de l’autre fenêtre. Les autres onglets ne sont jamais touchés.
 - **Restez où vous êtes.** Choisissez si l’on passe au nouvel onglet et si cette fenêtre passe au premier plan.
-- **Fenêtres nommées :** « Fenêtre 2 » peut devenir « Recherche ».
-- **Tout suspendre** en un clic quand les liens doivent s’ouvrir normalement pendant un moment.
-- **Listes de sites.** Autorisez ou bloquez des sites précis, ou n’envoyez les liens que depuis les sites de votre liste.
-- **Les clics normaux restent normaux.** Ctrl+clic, Cmd+clic, clic central, clic droit et liens de téléchargement fonctionnent comme d’habitude.
 - **Ouvrez toujours certains liens dans l’autre fenêtre.** Listez des sites comme `google.com/maps`, et les liens vers ces sites s’ouvrent dans l’autre fenêtre depuis n’importe quelle page, sans démarrer de redirection. Ou listez les sites dont tous les liens doivent y aller.
 - **Alt+Shift+clic** (⌥⇧+clic sur Mac) ouvre un seul lien dans l’autre fenêtre.
-- **Menu contextuel facultatif :** « Ouvrir le lien dans la fenêtre de la redirection ».
-- **12 langues :** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. L’interface suit la langue de votre navigateur, ou vous en choisissez une dans les Paramètres.
-- **Mode clair et mode sombre**, et six couleurs pour l’icône de la barre d’outils.
+- **Listes de sites.** Autorisez ou bloquez des sites précis, ou n’envoyez les liens que depuis les sites de votre liste.
+- **Tout suspendre** en un clic quand les liens doivent s’ouvrir normalement pendant un moment.
+
+Le [guide complet](../../linkrelay/README.md) (en anglais) en dit plus, y compris sur les limites connues.
 
 ## Confidentialité et autorisations
 

@@ -63,25 +63,22 @@ Click a link in one browser window and it opens in another window you choose. Ru
 The Chrome description, with Markdown formatting and the Firefox facts added (the right-click menu, shortcuts).
 
 ```
-LinkRelay opens the links you click in one browser window in another window you choose. The page you clicked on stays where it is.
+Click a link in one browser window and it opens in the window you choose, even on another monitor. Your page stays put.
 
-Keep a list of search results, articles or documentation in one window and read every link in a second window: on another monitor, beside your notes, or in the window you are already working in.
+Keep your search results, reading list or documentation in one window and read every link in another. Pick the window once, then click links as usual.
 
 **What it does**
 
-- Sends ordinary link clicks from one tab, or from every tab in a window, to the window you pick.
-- Opens each link in a new tab, or reuses one tab for every link.
-- Can switch to the new tab and bring that window to the front, or leave you where you are.
-- Lets you name windows so they are easy to tell apart.
-- Pause everything with one click when links should open normally for a while.
-- Allowed and blocked site lists, for when only some sites should send links.
-- Always open some links in the other window, without starting a route: list sites such as google.com/maps, and links to them open there from any page. Or list sites where every link should go there.
-- Alt+Shift-click (Option+Shift-click on a Mac) sends a single link to the other window.
-- Links inside embedded pages (iframes) are sent too, on sites LinkRelay can access.
-- The toolbar icon shows ON when links from the current tab are being sent.
+- Send links from one tab, or from every tab in the window.
+- Open each link in its own tab, or keep reusing one.
+- Stay where you are, or switch to the other window.
+- Remember your sites: list a site once, such as google.com/maps, and links to it always open in the other window.
+- Send just one link with Alt+Shift+click (Option+Shift+click on a Mac).
+- Allow or block the sites you name.
+- Pause in one click. Links open the usual way until you resume.
 - Ctrl-click, Cmd-click, middle-click and right-click keep working as usual.
-- Optional right-click menu item: "Open link in the route's window". It is off until you turn it on in Settings, and it works without a route too.
-- Keyboard shortcuts (open the panel: Alt+Shift+L; pause: set your own). Change them in Firefox's own shortcut manager: about:addons, the gear menu, Manage Extension Shortcuts.
+- Optional right-click menu item: "Open link in the route's window". It is off until you turn it on in Settings.
+- Keyboard shortcut to open the panel: Alt+Shift+L. Change it in about:addons, the gear menu, Manage Extension Shortcuts.
 - Available in 12 languages: English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文.
 
 **How to use it**

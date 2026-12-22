@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  Click a link in one browser window. It opens in the window you choose.<br>
-  The page you clicked on stays where it is.
+  Click a link in one browser window. It opens in the window you choose, even on another monitor.<br>
+  Your page stays put.
 </p>
 
 <p align="center">
@@ -44,7 +44,9 @@
   <img src="docs/media/lr-demo.gif" width="720" alt="LinkRelay in action: in Window 1 the LinkRelay panel is set to send links to Window 2; clicking “How tide tables are made” in Window 1 opens it as a new tab in Window 2 while Window 1 stays put.">
 </p>
 
-Keep search results, a reading list or documentation in one window and read every link in another: on a second monitor, beside your notes, or in the window you're already working in. LinkRelay is an extension for Chrome, Microsoft Edge and Firefox on desktop. It runs entirely in your browser: no account, no analytics, and no network requests of its own.
+Keep your search results, reading list or documentation in one window and read every link in another. Pick the window once, then click links as usual.
+
+LinkRelay is a free, open-source extension for Chrome, Microsoft Edge and Firefox on desktop. It has no account and no analytics, and it makes no network requests of its own.
 
 ## Install
 
@@ -55,6 +57,9 @@ If Chrome's Enhanced protection is on, installing may show "This extension is no
 **Microsoft Edge Add-ons:** [Get LinkRelay for Edge](https://microsoftedge.microsoft.com/addons/detail/hpdndacppbgpnhfgedpnjpehmbmjjhli).
 
 **Firefox Add-ons:** [Add LinkRelay to Firefox](https://addons.mozilla.org/firefox/addon/linkrelay/).
+
+<details>
+<summary>Install from source</summary>
 
 **From source, Chrome or Edge 116+:**
 
@@ -71,6 +76,8 @@ If Chrome's Enhanced protection is on, installing may show "This extension is no
 
 A temporary add-on is removed when Firefox quits.
 
+</details>
+
 ## How to use it
 
 1. Open two browser windows.
@@ -84,18 +91,15 @@ A temporary add-on is removed when Firefox quits.
 
 ## Features
 
-- **One tab or a whole window.** Send links from just this tab, or from every tab in the window, including tabs you open later on sites you've allowed.
-- **New tab or one reused tab.** Open each link in a new tab, or keep reusing one tab in the other window. Other tabs are never touched.
-- **Stay where you are.** Choose whether to switch to the new tab and whether to bring that window to the front.
-- **Named windows**, so "Window 2" can become "Research".
-- **Pause all** with one click when links should open normally for a while.
-- **Site lists.** Allow or block specific sites, or send links only from sites you've listed.
-- **Normal clicks stay normal.** Ctrl-click, Cmd-click, middle-click, right-click and download links work as usual.
-- **Always open some links in the other window.** List sites such as `google.com/maps`, and links to them open in the other window from any page, without starting a route. Or list sites where every link should go there.
-- **Alt+Shift+click** (⌥⇧-click on a Mac) opens a single link in the other window.
-- **Optional right-click menu:** "Open link in the route's window".
-- **12 languages:** English, Bahasa Indonesia, Deutsch, Español, Français, Italiano, Português (Brasil), Русский, 日本語, 한국어, 简体中文, 繁體中文. The interface follows your browser's language, or pick one in Settings.
-- **Light and dark mode**, and six toolbar icon colors.
+- **One tab or a whole window.** Send links from just this tab, or from every tab in the window.
+- **New tab or one reused tab.** Open each link in its own tab, or keep reusing one.
+- **Stay where you are.** Choose whether the other window comes forward.
+- **Remember your sites.** List a site once, such as `google.com/maps`, and links to it always open in the other window.
+- **Send just one link.** Alt+Shift+click it (⌥⇧-click on a Mac).
+- **Work where you want it.** Allow or block the sites you name.
+- **Pause in one click.** Links open the usual way until you resume.
+
+There is more in the [user guide](linkrelay/README.md): window names, a right-click menu, keyboard shortcuts and known limitations.
 
 ## Privacy and permissions
 
