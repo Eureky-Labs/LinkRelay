@@ -1,6 +1,6 @@
 # Firefox Add-ons (AMO) listing: LinkRelay
 
-> Last updated: 2026-12-21 (1.0.3 public)
+> Last updated: 2026-12-22 (1.0.3 live; the simplified English description is live)
 
 What LinkRelay tells addons.mozilla.org (AMO) for the Firefox version: the listing text, the reviewer notes and the privacy answers, kept here so anyone can check them against the code. It is the Firefox counterpart of [chrome-web-store.md](chrome-web-store.md). AMO descriptions accept a limited set of Markdown (not HTML), so the description below is written in Markdown.
 

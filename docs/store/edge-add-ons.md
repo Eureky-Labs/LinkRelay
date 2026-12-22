@@ -1,6 +1,6 @@
 # Microsoft Edge Add-ons listing: LinkRelay
 
-> Last updated: 2026-12-21 (1.0.3 live)
+> Last updated: 2026-12-22 (1.0.3 live; the simplified descriptions were submitted on 2026-12-22 and are in review)
 
 What LinkRelay tells the Microsoft Edge Add-ons store (Partner Center): the listing, the privacy answers and the certification notes, kept here so anyone can check them against the code. It is the Edge counterpart of [chrome-web-store.md](chrome-web-store.md); most text is shared with it.
 
